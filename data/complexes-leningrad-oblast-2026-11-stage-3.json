@@ -1,0 +1,1216 @@
+{
+  "version": 2,
+  "metadata": {
+    "prepared_on": "2026-11-23",
+    "region": "Ленинградская область",
+    "region_code": "47",
+    "coverage": "Подтверждённая выборка по официальным публикациям застройщиков и разрешениям. Полнота списка области и отдельных проектов не установлена.",
+    "source_registries": [
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+    ],
+    "notes": [
+      "Точные даты ввода указаны по проверенным разрешениям. Формулировка о вводе в описании может опираться на официальную публикацию застройщика без копии РВЭ."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:lo:gorod-zvezd",
+      "name": "Город Звёзд",
+      "location": {
+        "fias_id": "a5554286-fefd-4ae9-b846-8d21ed304c08"
+      },
+      "developer": "Setl Group",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в деревне Новосаратовка, рядом с Невским лесопарком. Корпуса 1–4 сданы, в следующих корпусах продолжается строительство.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, д. Новосаратовка, Яркая улица, дом 2",
+          "commissioningDate": "2025-10-27"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, д. Новосаратовка, Звёздный проспект, дом 2",
+          "commissioningDate": "2025-11-28"
+        },
+        {
+          "number": "3",
+          "address": "Ленинградская область, д. Новосаратовка, Звёздный проспект, дом 6",
+          "commissioningDate": "2026-04-13"
+        },
+        {
+          "number": "4",
+          "address": "Ленинградская область, д. Новосаратовка, Звёздный проспект, дом 8",
+          "commissioningDate": "2026-06-24"
+        },
+        {
+          "number": "5.1",
+          "address": "Ленинградская область, д. Новосаратовка, ЖК «Город Звёзд», корпус 5.1",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 1
+        },
+        {
+          "number": "5.2",
+          "address": "Ленинградская область, д. Новосаратовка, ЖК «Город Звёзд», корпус 5.2",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 1
+        },
+        {
+          "number": "6",
+          "address": "Ленинградская область, д. Новосаратовка, ЖК «Город Звёзд», корпус 6",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 3
+        },
+        {
+          "number": "7",
+          "address": "Ленинградская область, д. Новосаратовка, ЖК «Город Звёзд», корпус 7",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "8",
+          "address": "Ленинградская область, д. Новосаратовка, ЖК «Город Звёзд», корпус 8",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://setlgroup.ru/projects/gorod-zvezd",
+        "https://www.setlgroup.ru/projects/gorod-zvezd",
+        "https://4c2a0f87-603b-45cd-ae76-041fd66dd001.selstorage.ru/prod/media/66dfe6ff-3417-474b-b7ff-8765bf515a6c.pdf"
+      ],
+      "notes": "Для корпуса 1 проверено РВЭ 47-07-079-2025. Для остальных введённых корпусов указан подтверждённый статус в описании. Кварталы будущего ввода взяты из карточки застройщика."
+    },
+    {
+      "key": "ru:complex:lo:gorod-pervyh",
+      "name": "Город Первых",
+      "location": {
+        "fias_id": "a5554286-fefd-4ae9-b846-8d21ed304c08"
+      },
+      "developer": "Группа ЦДС",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилые кварталы Группы ЦДС в деревне Новосаратовка. Корпуса 1.1–1.4, 2.1–2.7 и 4.5–4.7 отмечены застройщиком как сданные.",
+      "buildings": [
+        {
+          "number": "1.1",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 2, корпус 1",
+          "commissioningDate": "2022-11-25"
+        },
+        {
+          "number": "1.2",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 2, корпус 2",
+          "commissioningDate": "2022-11-25"
+        },
+        {
+          "number": "1.3",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 2, корпус 3",
+          "commissioningDate": "2023-03-17"
+        },
+        {
+          "number": "1.4",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 2, корпус 4",
+          "commissioningDate": "2023-03-17"
+        },
+        {
+          "number": "2.1",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 4, корпус 1",
+          "commissioningDate": "2023-10-30"
+        },
+        {
+          "number": "2.2",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 4, корпус 2",
+          "commissioningDate": "2023-10-30"
+        },
+        {
+          "number": "2.3",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 4, корпус 3",
+          "commissioningDate": "2024-02-09"
+        },
+        {
+          "number": "2.4",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 4, корпус 4",
+          "commissioningDate": "2024-02-09"
+        },
+        {
+          "number": "2.5",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 4, корпус 5",
+          "commissioningDate": "2024-05-06"
+        },
+        {
+          "number": "2.6",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 4, корпус 6",
+          "commissioningDate": "2024-05-06"
+        },
+        {
+          "number": "2.7",
+          "address": "Ленинградская область, д. Новосаратовка, улица Первых, дом 4, корпус 7",
+          "commissioningDate": "2024-05-06"
+        },
+        {
+          "number": "4.5",
+          "address": "Ленинградская область, д. Новосаратовка, переулок Романтиков, дом 1",
+          "commissioningDate": "2025-09-15"
+        },
+        {
+          "number": "4.6",
+          "address": "Ленинградская область, д. Новосаратовка, переулок Романтиков, дом 3",
+          "commissioningDate": "2025-09-15"
+        },
+        {
+          "number": "4.7",
+          "address": "Ленинградская область, д. Новосаратовка, переулок Романтиков, дом 5",
+          "commissioningDate": "2025-11-21"
+        }
+      ],
+      "sources": [
+        "https://www.cds.spb.ru/complex/gorod-pervyh/",
+        "https://www.cds.spb.ru/complex/map/",
+        "https://www.cds.spb.ru/content/docs/rnv_gorod_pervyh_uch._2_etap_1.pdf",
+        "https://www.cds.spb.ru/complex/gorod-pervyh/owners/",
+        "https://www.cds.spb.ru/news/korpusa-4-5-i-4-6-v-gorode-pervyh-dosrochno-vvedeny-v-eksplu/",
+        "https://www.cds.spb.ru/news/gruppa-cds-dosrochno-vvela-v-ekspluatatsiyu-korpus-4-7-zhk-g/"
+      ],
+      "notes": "Даты ввода сверены по разрешениям из областных реестров за 2022–2025 годы. Строительные номера и адреса сопоставлены с данными ЦДС."
+    },
+    {
+      "key": "ru:complex:lo:murino-space",
+      "name": "Мурино Space",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "Группа ЦДС",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Сданный жилой комплекс в городе Мурино у шоссе в Лаврики. Включены два корпуса с проверенными разрешениями на ввод.",
+      "buildings": [
+        {
+          "number": "5",
+          "address": "Ленинградская область, г. Мурино, улица Шоссе в Лаврики, дом 53, корпус 2",
+          "commissioningDate": "2023-11-22"
+        },
+        {
+          "number": "6",
+          "address": "Ленинградская область, г. Мурино, улица Шоссе в Лаврики, дом 51",
+          "commissioningDate": "2023-11-22"
+        }
+      ],
+      "sources": [
+        "https://www.cds.spb.ru/complex/murino-space/",
+        "https://www.cds.spb.ru/content/docs/7657_gasn_mp5.pdf",
+        "https://www.cds.spb.ru/content/docs/7656_gasn_mp6.pdf"
+      ],
+      "notes": "Проверены РВЭ 47-07-141-2023 и 47-07-142-2023. Даты в самих разрешениях отличаются от дат размещения в каталоге ЦДС. Корпуса оформлены на отдельные юрлица Группы ЦДС."
+    },
+    {
+      "key": "ru:complex:lo:murinskiy-posad",
+      "name": "Муринский Посад",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "Группа ЦДС",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс у реки Охты в городе Мурино. Корпус 3 введён в эксплуатацию в 2020 году.",
+      "buildings": [
+        {
+          "number": "3",
+          "address": "Ленинградская область, г. Мурино, улица Шоссе в Лаврики, дом 57, корпус 3",
+          "commissioningDate": "2020-06-30"
+        }
+      ],
+      "sources": [
+        "https://www.cds.spb.ru/complex/murinskiy-posad/",
+        "https://www.cds.spb.ru/news/tsds-murinskiy-posad-korpus-3vveden-vekspluatatsiyu/"
+      ],
+      "notes": "Дата ввода по разрешению 47-RU47504307-049К-2017 из реестра за 2020 год."
+    },
+    {
+      "key": "ru:complex:lo:yasno-yanino",
+      "name": "Ясно.Янино",
+      "location": {
+        "fias_id": "6434dbe8-6886-48f7-8ce3-3a90288fc28f"
+      },
+      "developer": "ГК КВС",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Янино-1. Компания подтвердила ввод семейного корпуса и домов шестого квартала.",
+      "buildings": [
+        {
+          "number": "14.01",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 20, корпус 1",
+          "commissioningDate": "2023-12-20"
+        },
+        {
+          "number": "14.02",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 20, корпус 2",
+          "commissioningDate": "2023-12-20"
+        },
+        {
+          "number": "14.03",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 20, корпус 3",
+          "commissioningDate": "2023-12-20"
+        },
+        {
+          "number": "14.04",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 20, корпус 4",
+          "commissioningDate": "2023-12-20"
+        },
+        {
+          "number": "14.05",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 20, корпус 5"
+        },
+        {
+          "number": "14.06",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 20, корпус 6",
+          "commissioningDate": "2025-07-31"
+        },
+        {
+          "number": "14.07",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 20, корпус 7",
+          "commissioningDate": "2026-07-28"
+        },
+        {
+          "number": "14.08",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 20, корпус 8",
+          "commissioningDate": "2026-07-28"
+        },
+        {
+          "number": "14.09",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 20, корпус 9",
+          "commissioningDate": "2026-07-28"
+        },
+        {
+          "number": "19",
+          "address": "Ленинградская область, гп. Янино-1, Ясная улица, дом 15",
+          "commissioningDate": "2024-07-25"
+        }
+      ],
+      "sources": [
+        "https://kvsspb.ru/obekty/yasno-yanino/",
+        "https://kvsspb.ru/novosti/kvs-poluchila-razreshenie-na-vvod-semeynogo-korpusa-v-zhk-yasno-yanino-/",
+        "https://kvsspb.ru/novosti/semeynyy-korpus-v-zhk-yasno-yanino-postavlen-na-kadastrovyy-uchet/",
+        "https://kvsspb.ru/novosti/gk-kvs-dosrochno-vvela-v-ekspluatatsiyu-vtoroy-etap-kvartala-6-v-zhk-yasno-yanino-/",
+        "https://kvsspb.ru/novosti/dva-doma-v-zhk-yasno-yanino-postavleny-na-kadastrovyy-uchet/",
+        "https://kvsspb.ru/novosti/otkryta-zapis-na-priemku-kvartir-i-kommercheskikh-pomeshcheniy-v-zhk-yasno-yanino0710/",
+        "https://kvsspb.ru/novosti/gk-kvs-vozglavila-reyting-po-vvodu-zhilya-v-leningradskoy-oblasti/",
+        "https://kvsspb.ru/upload/iblock/75a/bu13x3ahkd8xa0okbafd3qdr9gwcbolt.pdf"
+      ],
+      "notes": "Адреса сопоставлены по разрешениям и сообщениям КВС. Точная дата корпуса 14.05 требует сверки."
+    },
+    {
+      "key": "ru:complex:lo:patio",
+      "name": "Патио. Уютный квартал",
+      "location": {
+        "fias_id": "79b806cd-e36c-48fc-b82c-8cbb5cfd9450"
+      },
+      "developer": "ГК КВС",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал во Всеволожском районе, рядом с микрорайоном Новое Сертолово. Оба жилых корпуса введены в эксплуатацию в 2026 году.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, г. Сертолово, ЖК «Патио. Уютный квартал», корпус 1"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, г. Сертолово, ЖК «Патио. Уютный квартал», корпус 2"
+        }
+      ],
+      "sources": [
+        "https://kvsspb.ru/obekty/patio/",
+        "https://kvsspb.ru/novosti/gk-kvs-poluchila-razreshenie-na-vvod-v-ekspluatatsiyu-korpusa-1-v-patio-uyutnom-kvartale/",
+        "https://kvsspb.ru/novosti/kvs-poluchila-razreshenie-na-vvod-korpusa-2-v-patio-uyutnom-kvartale/"
+      ],
+      "notes": "Ввод подтверждён двумя официальными публикациями «КВС». Точные даты выдачи разрешений требуют отдельной сверки."
+    },
+    {
+      "key": "ru:complex:lo:lesart",
+      "name": "ЛесАрт",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "developer": "ГК ЕДИНО",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Новоселье на Большой Балтийской улице. Пять жилых корпусов введены в эксплуатацию в 2023–2026 годах.",
+      "buildings": [
+        {
+          "number": "10.1",
+          "address": "Ленинградская область, гп. Новоселье, Большая Балтийская улица, дом 10, корпус 1",
+          "commissioningDate": "2023-10-26"
+        },
+        {
+          "number": "10.2",
+          "address": "Ленинградская область, гп. Новоселье, Большая Балтийская улица, дом 10, корпус 2",
+          "commissioningDate": "2024-11-05"
+        },
+        {
+          "number": "10.3",
+          "address": "Ленинградская область, гп. Новоселье, Большая Балтийская улица, дом 10, корпус 3",
+          "commissioningDate": "2025-11-26"
+        },
+        {
+          "number": "10.4",
+          "address": "Ленинградская область, гп. Новоселье, Большая Балтийская улица, дом 10, корпус 4",
+          "commissioningDate": "2025-11-26"
+        },
+        {
+          "number": "10.5",
+          "address": "Ленинградская область, гп. Новоселье, Большая Балтийская улица, дом 10, корпус 5",
+          "commissioningDate": "2026-08-12"
+        }
+      ],
+      "sources": [
+        "https://zhk-lesart.ru/",
+        "https://edino.group/tpost/lmna8vvrz1-lesart-uvedomleniya-o-peredache-klyuchei"
+      ],
+      "notes": "Даты ввода жилых корпусов сверены по разрешениям областного Госстройнадзора."
+    },
+    {
+      "key": "ru:complex:lo:tishin",
+      "name": "Тишин",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "developer": "ГК ЕДИНО",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой комплекс в Новоселье. Корпуса центрального квартала включают жилые дома переменной этажности и дворовую инфраструктуру.",
+      "buildings": [
+        {
+          "number": "Центральный квартал 1",
+          "address": "Ленинградская область, гп. Новоселье, ЖК «Тишин», центральный квартал, корпус 1",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "Центральный квартал 2",
+          "address": "Ленинградская область, гп. Новоселье, ЖК «Тишин», центральный квартал, корпус 2",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "Центральный квартал 3",
+          "address": "Ленинградская область, гп. Новоселье, ЖК «Тишин», центральный квартал, корпус 3",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://tishinathome.com/",
+        "https://tishinathome.com/press/start-prodazh-novyh-korpusov-v-tsentralnom-kvartale"
+      ],
+      "notes": "План ввода трёх корпусов взят из публикации застройщика. Номер уточнён названием квартала."
+    },
+    {
+      "key": "ru:complex:lo:novyy-piter",
+      "name": "Новый Питер",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "developer": "ГК ТРЕСТ",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в Новоселье. В 2021–2025 годах в эксплуатацию ввели лоты нескольких этапов. В квартале строится шестой лот второго этапа с жилым домом переменной этажности.",
+      "buildings": [
+        {
+          "number": "Лот 8",
+          "address": "Ленинградская область, г. Новоселье, Невская улица, дом 4",
+          "commissioningDate": "2021-03-15"
+        },
+        {
+          "number": "Лот 9",
+          "address": "Ленинградская область, г. Новоселье, Невская улица, дом 6",
+          "commissioningDate": "2021-03-15"
+        },
+        {
+          "number": "Лот 11",
+          "address": "Ленинградская область, г. Новоселье, Невская улица, дом 1",
+          "commissioningDate": "2022-01-24"
+        },
+        {
+          "number": "Лот 12",
+          "address": "Ленинградская область, г. Новоселье, Невская улица, дом 3",
+          "commissioningDate": "2022-09-08"
+        },
+        {
+          "number": "Лот 13",
+          "address": "Ленинградская область, г. Новоселье, Невская улица, дом 5/7",
+          "commissioningDate": "2022-01-24"
+        },
+        {
+          "number": "Лот 14",
+          "address": "Ленинградская область, г. Новоселье, Адмиралтейская улица, дом 9",
+          "commissioningDate": "2022-12-19"
+        },
+        {
+          "number": "Лот 15",
+          "address": "Ленинградская область, г. Новоселье, Адмиралтейская улица, дом 11",
+          "commissioningDate": "2023-06-02"
+        },
+        {
+          "number": "Лот 16",
+          "address": "Ленинградская область, г. Новоселье, Красносельское шоссе, дом 16",
+          "commissioningDate": "2023-01-23"
+        },
+        {
+          "number": "Лот 2 (2024)",
+          "address": "Ленинградская область, г. Новоселье, бульвар Белых Ночей, дом 8",
+          "commissioningDate": "2024-12-10"
+        },
+        {
+          "number": "Лот 1 (2 этап)",
+          "address": "Ленинградская область, г. Новоселье, бульвар Белых Ночей, дом 3",
+          "commissioningDate": "2025-03-28"
+        },
+        {
+          "number": "Лот 6 (2026)",
+          "address": "Ленинградская область, г. Новоселье, Петропавловская улица, участок 1, лот 6",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://trest-group.ru/projects/zhk-newpiter/",
+        "https://trest-group.ru/company/news/2021/vosmoy-i-devyatyy-loty-zhk-newpiter-vvedeny-v-ekspluatatsiyu/",
+        "https://trest-group.ru/company/news/2022/stroitelnyy-trest-dosrochno-vvel-v-ekspluatatsiyu-11-i-13-loty-zhk-newpiter-/",
+        "https://trest-group.ru/company/news/2022/obedinenie-stroitelnyy-trest-otkrylo-fontan-v-zhk-newpiter-na-bulvare-belykh-nochey-/",
+        "https://trest-group.ru/company/news/2022/12-lot-zhk-newpiter-vveden-v-ekspluatatsiyu/",
+        "https://trest-group.ru/company/news/2022/novyy-14-lot-zhk-newpiter-vveden-v-ekspluatatsiyu/",
+        "https://trest-group.ru/company/news/2023/15-lot-zhilogo-kvartala-newpiter-vveden-v-ekspluatatsiyu/",
+        "https://trest-group.ru/company/news/2023/16-lot-zhk-newpiter-vveden-v-ekspluatatsiyu/",
+        "https://trest-group.ru/company/news/2024/v-zhilom-kvartale-newpiter-vvedyen-v-ekspluatatsiyu-vtoroy-lot/",
+        "https://trest-group.ru/company/news/2025/v-zhk-newpiter-vvedyen-v-ekspluatatsiyu-pervyy-lot/",
+        "https://trest-group.ru/company/news/2026/otkryty-prodazhi-kvartir-v-shestom-lote-zhilogo-kvartala-novyy-piter/",
+        "https://trest-group.ru/company/news/2026/shkola-v-zhk-novyy-piter-i-zhk-rechnoy-kvartal-vyshli-v-final-premii-urban/",
+        "https://trest-group.ru/docs/"
+      ],
+      "notes": "Даты ввода сверены по областным реестрам разрешений за 2021–2025 годы. Номера совпадающих лотов разных этапов уточнены годом или этапом."
+    },
+    {
+      "key": "ru:complex:lo:yuzhnaya-neva",
+      "name": "Южная Нева",
+      "location": {
+        "fias_id": "a5554286-fefd-4ae9-b846-8d21ed304c08"
+      },
+      "developer": "ООО СЗ Проект-Страна-18 (Самолёт)",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в деревне Новосаратовка. Первый жилой корпус введён в эксплуатацию в январе 2026 года, следующие корпуса строятся.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, д. Новосаратовка, улица Открытий, дом 3",
+          "commissioningDate": "2026-01-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/53377",
+        "https://partner.samolet.ru/tenders/16322/lots",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-07-007-2026."
+    },
+    {
+      "key": "ru:complex:lo:edelveys-yanino",
+      "name": "Эдельвейс.Янино",
+      "location": {
+        "fias_id": "6434dbe8-6886-48f7-8ce3-3a90288fc28f"
+      },
+      "developer": "ООО СЗ Адонис",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Среднеэтажный жилой дом со встроенными помещениями в Янино-1. Дом введён в эксплуатацию в сентябре 2026 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, гп. Янино-1, Шоссейная улица, дом 47а",
+          "commissioningDate": "2026-09-02"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/59678",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-07-067-2026. Городской посёлок уточнён по адресу в разрешении."
+    },
+    {
+      "key": "ru:complex:lo:novaya-istoriya",
+      "name": "Новая история",
+      "location": {
+        "fias_id": "79b806cd-e36c-48fc-b82c-8cbb5cfd9450"
+      },
+      "developer": "ООО СЗ Таймс-С",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Малоэтажный жилой комплекс в микрорайоне Чёрная Речка города Сертолово. В 2026 году введены в эксплуатацию корпуса 8.1 и 8.2.",
+      "buildings": [
+        {
+          "number": "8.1",
+          "address": "Ленинградская область, г. Сертолово, Златоглавая улица, дом 6, корпус 1",
+          "commissioningDate": "2026-06-24"
+        },
+        {
+          "number": "8.2",
+          "address": "Ленинградская область, г. Сертолово, Златоглавая улица, дом 6, корпус 2",
+          "commissioningDate": "2026-06-24"
+        }
+      ],
+      "sources": [
+        "https://sertolovo47.ru/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-08-045-2026."
+    },
+    {
+      "key": "ru:complex:lo:akvilon-stories",
+      "name": "Аквилон Stories",
+      "location": {
+        "fias_id": "98cd19c4-e172-4fa3-a81d-7caedeec669b"
+      },
+      "developer": "Группа Аквилон",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Солнечной улице в Кудрово. Застройщик ведёт очереди в общей карточке проекта.",
+      "buildings": [
+        {
+          "number": "1 очередь, корпус 1",
+          "address": "Ленинградская область, г. Кудрово, Солнечная улица, дом 10, корпус 1",
+          "commissioningDate": "2024-01-10"
+        },
+        {
+          "number": "1 очередь, корпус 2",
+          "address": "Ленинградская область, г. Кудрово, Солнечная улица, дом 10, корпус 2",
+          "commissioningDate": "2024-01-10"
+        },
+        {
+          "number": "2 очередь, этап 1",
+          "address": "Ленинградская область, г. Кудрово, Солнечная улица, дом 4",
+          "commissioningDate": "2024-12-27"
+        },
+        {
+          "number": "2 очередь, этап 2",
+          "address": "Ленинградская область, г. Кудрово, Солнечная улица, дом 4",
+          "commissioningDate": "2025-11-24"
+        }
+      ],
+      "sources": [
+        "https://group-akvilon.ru/project/akvilon-stories/",
+        "https://group-akvilon.ru/about/news/2535/",
+        "https://group-akvilon.ru/about/news/2936/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Сгруппированы очереди одного ЖК. Для Солнечной, 4, этапы обозначают части одного дома с отдельными разрешениями на ввод."
+    },
+    {
+      "key": "ru:complex:lo:grafika",
+      "name": "Графика",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО СЗ ГрафСтрой",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Три жилых корпуса переменной этажности на Екатерининской улице в Мурино. Корпуса вводили в эксплуатацию поэтапно с 2023 по 2026 год.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, г. Мурино, Екатерининская улица, дом 16/5",
+          "commissioningDate": "2023-06-05"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, г. Мурино, Екатерининская улица, дом 18/3",
+          "commissioningDate": "2024-04-16"
+        },
+        {
+          "number": "3",
+          "address": "Ленинградская область, г. Мурино, Екатерининская улица, дом 20/1",
+          "commissioningDate": "2026-05-15"
+        }
+      ],
+      "sources": [
+        "https://grafikadom.ru/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Разрешения на ввод 47-07-054-2023, 47-07-026-2024 и 47-07-030-2026."
+    },
+    {
+      "key": "ru:complex:lo:veren-nort-sertolovo",
+      "name": "Верен Норт Сертолово",
+      "location": {
+        "fias_id": "79b806cd-e36c-48fc-b82c-8cbb5cfd9450"
+      },
+      "developer": "ВЕРЕН",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на улице Дмитрия Кожемякина в Сертолово. Первая очередь получила разрешение на ввод в июне 2026 года.",
+      "buildings": [
+        {
+          "number": "1 очередь, корпус 1",
+          "address": "Ленинградская область, г. Сертолово, улица Дмитрия Кожемякина, дом 3, корпус 1",
+          "commissioningDate": "2026-06-25"
+        },
+        {
+          "number": "1 очередь, корпус 2",
+          "address": "Ленинградская область, г. Сертолово, улица Дмитрия Кожемякина, дом 3, корпус 2",
+          "commissioningDate": "2026-06-25"
+        },
+        {
+          "number": "1 очередь, корпус 3",
+          "address": "Ленинградская область, г. Сертолово, улица Дмитрия Кожемякина, дом 3, корпус 3",
+          "commissioningDate": "2026-06-25"
+        },
+        {
+          "number": "1 очередь, корпус 4",
+          "address": "Ленинградская область, г. Сертолово, улица Дмитрия Кожемякина, дом 3, корпус 4",
+          "commissioningDate": "2026-06-25"
+        }
+      ],
+      "sources": [
+        "https://veren-group.ru/projects/veren-nort-sertolovo/",
+        "https://verennort.ru/docs/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-08-046-2026. Включены подтверждённые жилые адреса первой очереди."
+    },
+    {
+      "key": "ru:complex:lo:yanila-drayv",
+      "name": "Янила Драйв",
+      "location": {
+        "fias_id": "6434dbe8-6886-48f7-8ce3-3a90288fc28f"
+      },
+      "developer": "ГК Ленстройтрест",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в Янино-1. Первые дома введены в эксплуатацию в 2020–2021 годах. Четвёртая очередь сдана в 2025 году.",
+      "buildings": [
+        {
+          "number": "Тюльпанов 1",
+          "address": "Ленинградская область, гп. Янино-1, улица Тюльпанов, дом 1",
+          "commissioningDate": "2020-09-08"
+        },
+        {
+          "number": "Тюльпанов 1к2",
+          "address": "Ленинградская область, гп. Янино-1, улица Тюльпанов, дом 1, корпус 2",
+          "commissioningDate": "2021-08-05"
+        },
+        {
+          "number": "Тюльпанов 1к3",
+          "address": "Ленинградская область, гп. Янино-1, улица Тюльпанов, дом 1, корпус 3",
+          "commissioningDate": "2021-08-05"
+        },
+        {
+          "number": "4 очередь, корпус 1",
+          "address": "Ленинградская область, гп. Янино-1, Лесная улица, дом 9, корпус 1",
+          "commissioningDate": "2025-08-13"
+        },
+        {
+          "number": "4 очередь, корпус 2",
+          "address": "Ленинградская область, гп. Янино-1, Лесная улица, дом 9, корпус 2",
+          "commissioningDate": "2025-08-13"
+        },
+        {
+          "number": "4 очередь, корпус 3",
+          "address": "Ленинградская область, гп. Янино-1, Лесная улица, дом 9, корпус 3",
+          "commissioningDate": "2025-08-13"
+        },
+        {
+          "number": "4 очередь, корпус 4",
+          "address": "Ленинградская область, гп. Янино-1, Лесная улица, дом 9, корпус 4",
+          "commissioningDate": "2025-08-13"
+        },
+        {
+          "number": "4 очередь, корпус 5",
+          "address": "Ленинградская область, гп. Янино-1, Лесная улица, дом 9, корпус 5",
+          "commissioningDate": "2025-08-13"
+        },
+        {
+          "number": "4 очередь, корпус 6",
+          "address": "Ленинградская область, гп. Янино-1, Лесная улица, дом 9, корпус 6",
+          "commissioningDate": "2025-08-13"
+        }
+      ],
+      "sources": [
+        "https://6543210.ru/kvartaly/yanila_drive/",
+        "https://6543210.ru/kompaniya/press_centr/dva_novykh_korpusa_yanila_drayv_vvedeny_v_ekspluatatsiyu/",
+        "https://6543210.ru/kompaniya/press_centr/lenstroytrest_poluchil_razreshenie_na_vvod_v_ekspluatatsiyu_zhilogo_kvartala_yanila_drayv/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Даты по областным реестрам. Для первой части использованы номера почтовых адресов."
+    },
+    {
+      "key": "ru:complex:lo:yaninskiy-les",
+      "name": "Янинский лес",
+      "location": {
+        "fias_id": "6434dbe8-6886-48f7-8ce3-3a90288fc28f"
+      },
+      "developer": "ООО СЗ Экстраград (ПИК)",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс ПИК в Янино-1. Дома на Голландской улице введены в эксплуатацию в 2023–2025 годах. Строительство следующих корпусов продолжается.",
+      "buildings": [
+        {
+          "number": "Голландская 18к1",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 18, корпус 1",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Голландская 18к2",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 18, корпус 2",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Голландская 18к3",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 18, корпус 3",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Голландская 18к4",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 18, корпус 4",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Голландская 18к5",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 18, корпус 5",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Голландская 14к1",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 14, корпус 1",
+          "commissioningDate": "2025-11-26"
+        },
+        {
+          "number": "Голландская 14к2",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 14, корпус 2",
+          "commissioningDate": "2025-11-26"
+        },
+        {
+          "number": "Голландская 14к3",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 14, корпус 3",
+          "commissioningDate": "2025-11-26"
+        },
+        {
+          "number": "Голландская 14к4",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 14, корпус 4",
+          "commissioningDate": "2025-11-26"
+        },
+        {
+          "number": "Голландская 14к5",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 14, корпус 5",
+          "commissioningDate": "2025-11-26"
+        },
+        {
+          "number": "Голландская 16",
+          "address": "Ленинградская область, гп. Янино-1, Голландская улица, дом 16",
+          "commissioningDate": "2024-09-09"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/69312",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Застройщик и адреса сданных домов сопоставлены по региональным разрешениям, населённый пункт определён по почтовым адресам сданных домов."
+    },
+    {
+      "key": "ru:complex:lo:polis-novosele",
+      "name": "Полис Новоселье",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "developer": "ГК Полис",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Центральной улице в Новоселье. Два жилых корпуса первой очереди введены в эксплуатацию в июне 2025 года. Следующие дома строятся.",
+      "buildings": [
+        {
+          "number": "1 очередь, корпус 1",
+          "address": "Ленинградская область, гп. Новоселье, Центральная улица, дом 30, корпус 1",
+          "commissioningDate": "2025-06-18"
+        },
+        {
+          "number": "1 очередь, корпус 2",
+          "address": "Ленинградская область, гп. Новоселье, Центральная улица, дом 30, корпус 2",
+          "commissioningDate": "2025-06-18"
+        }
+      ],
+      "sources": [
+        "https://polis-dom.ru/novosele",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/47479",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+        "https://domrfbank.ru/press/construction-and-housing/v-leningradskoy-oblasti-vvedena-v-ekspluatatsiyu-pervaya-ochered-zhilogo-kompleksa-v-novosele/"
+      ],
+      "notes": "Разрешение на ввод 47-14-029-2025."
+    },
+    {
+      "key": "ru:complex:lo:kvartal-lagolovo",
+      "name": "Квартал Лаголово",
+      "location": {
+        "fias_id": "bca11ea6-0773-42a6-9a49-ec8bc4cf63d5"
+      },
+      "developer": "ООО СЗ Самолёт Северо-Запад",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в деревне Лаголово Ломоносовского района. Корпус 2 введён в эксплуатацию в декабре 2025 года. В последующих очередях продолжается строительство.",
+      "buildings": [
+        {
+          "number": "2",
+          "address": "Ленинградская область, д. Лаголово, Полковая улица, ЖК «Квартал Лаголово», корпус 2",
+          "commissioningDate": "2025-12-25"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55447",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/50899",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-14-113-2025."
+    },
+    {
+      "key": "ru:complex:lo:id-kudrovo",
+      "name": "iD Kudrovo",
+      "location": {
+        "fias_id": "98cd19c4-e172-4fa3-a81d-7caedeec669b"
+      },
+      "developer": "Евроинвест Девелопмент",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в Кудрово. В реестр внесён многоквартирный дом на Солнечной улице, сданный весной 2024 года.",
+      "buildings": [
+        {
+          "number": "Солнечная 2",
+          "address": "Ленинградская область, г. Кудрово, Солнечная улица, дом 2",
+          "commissioningDate": "2024-05-31"
+        }
+      ],
+      "sources": [
+        "https://id-kudrovo.ru/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-07-039-2024. Проект iD Kudrovo II имеет отдельную карточку застройщика."
+    },
+    {
+      "key": "ru:complex:lo:novye-gorizonty",
+      "name": "Новые Горизонты",
+      "location": {
+        "fias_id": "7db77c8e-fb17-4f25-999b-95732a3baef5"
+      },
+      "developer": "Группа ЦДС",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой комплекс в Буграх. В карточке собраны дома на Гаражном проезде и Тихой улице с подтверждёнными адресами и датами ввода.",
+      "buildings": [
+        {
+          "number": "Гаражный проезд, 27к1",
+          "address": "Ленинградская область, г. Бугры, Гаражный проезд, дом 27, корпус 1",
+          "commissioningDate": "2022-07-22"
+        },
+        {
+          "number": "Гаражный проезд, 27к2",
+          "address": "Ленинградская область, г. Бугры, Гаражный проезд, дом 27, корпус 2",
+          "commissioningDate": "2022-07-22"
+        },
+        {
+          "number": "Гаражный проезд, 23к1",
+          "address": "Ленинградская область, г. Бугры, Гаражный проезд, дом 23, корпус 1",
+          "commissioningDate": "2022-11-03"
+        },
+        {
+          "number": "Гаражный проезд, 23к2",
+          "address": "Ленинградская область, г. Бугры, Гаражный проезд, дом 23, корпус 2",
+          "commissioningDate": "2022-11-03"
+        },
+        {
+          "number": "Гаражный проезд, 23к3",
+          "address": "Ленинградская область, г. Бугры, Гаражный проезд, дом 23, корпус 3",
+          "commissioningDate": "2022-11-03"
+        },
+        {
+          "number": "Тихая улица, 5к1",
+          "address": "Ленинградская область, г. Бугры, Тихая улица, дом 5, корпус 1",
+          "commissioningDate": "2023-05-30"
+        },
+        {
+          "number": "Тихая улица, 5к4",
+          "address": "Ленинградская область, г. Бугры, Тихая улица, дом 5, корпус 4",
+          "commissioningDate": "2023-05-30"
+        },
+        {
+          "number": "Тихая улица, 3к3",
+          "address": "Ленинградская область, г. Бугры, Тихая улица, дом 3, корпус 3",
+          "commissioningDate": "2023-10-11"
+        },
+        {
+          "number": "Тихая улица, 5к3",
+          "address": "Ленинградская область, г. Бугры, Тихая улица, дом 5, корпус 3",
+          "commissioningDate": "2023-10-11"
+        },
+        {
+          "number": "Тихая улица, 7к3",
+          "address": "Ленинградская область, г. Бугры, Тихая улица, дом 7, корпус 3",
+          "commissioningDate": "2024-07-10"
+        },
+        {
+          "number": "Тихая улица, 7к4",
+          "address": "Ленинградская область, г. Бугры, Тихая улица, дом 7, корпус 4",
+          "commissioningDate": "2024-07-10"
+        },
+        {
+          "number": "Тихая улица, 7к5",
+          "address": "Ленинградская область, г. Бугры, Тихая улица, дом 7, корпус 5",
+          "commissioningDate": "2024-07-10"
+        },
+        {
+          "number": "Тихая улица, 9к3",
+          "address": "Ленинградская область, г. Бугры, Тихая улица, дом 9, корпус 3",
+          "commissioningDate": "2024-10-28"
+        },
+        {
+          "number": "Тихая улица, 9к5",
+          "address": "Ленинградская область, г. Бугры, Тихая улица, дом 9, корпус 5",
+          "commissioningDate": "2024-10-28"
+        }
+      ],
+      "sources": [
+        "https://www.cds.spb.ru/complex/novye-gorizonty/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/37300",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/51077",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/"
+      ],
+      "notes": "Номера корпусов заданы по почтовым адресам. Дом 5 корпус 2 на Тихой улице требует проверки из-за двух записей реестра с разными датами."
+    },
+    {
+      "key": "ru:complex:lo:murino-klab",
+      "name": "Мурино Клаб",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "MIRAMAR Development",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный жилой дом со встроенно-пристроенным гаражом на улице Шувалова в Мурино.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, г. Мурино, улица Шувалова, дом 34",
+          "commissioningDate": "2024-11-25"
+        }
+      ],
+      "sources": [
+        "https://murinoclub.ru/",
+        "https://miramar.ru/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-07-101-2024."
+    },
+    {
+      "key": "ru:complex:lo:novoe-sertolovo",
+      "name": "Новое Сертолово",
+      "location": {
+        "fias_id": "79b806cd-e36c-48fc-b82c-8cbb5cfd9450"
+      },
+      "developer": "ГК КВС",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Малоэтажный микрорайон КВС в Сертолово-2. В карточку включены дома на Тихвинской улице, введённые в 2020–2021 годах, и два корпуса на улице Мира, введённые в 2023 году.",
+      "buildings": [
+        {
+          "number": "Тихвинская 10к1",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 10, корпус 1",
+          "commissioningDate": "2020-09-07"
+        },
+        {
+          "number": "Тихвинская 10к2",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 10, корпус 2",
+          "commissioningDate": "2020-09-07"
+        },
+        {
+          "number": "Тихвинская 10к3",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 10, корпус 3",
+          "commissioningDate": "2020-09-07"
+        },
+        {
+          "number": "Тихвинская 10к4",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 10, корпус 4",
+          "commissioningDate": "2020-09-07"
+        },
+        {
+          "number": "Тихвинская 10к5",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 10, корпус 5",
+          "commissioningDate": "2020-09-07"
+        },
+        {
+          "number": "Тихвинская 10к6",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 10, корпус 6",
+          "commissioningDate": "2020-09-07"
+        },
+        {
+          "number": "Тихвинская 12к1",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 12, корпус 1",
+          "commissioningDate": "2021-10-07"
+        },
+        {
+          "number": "Тихвинская 12к2",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 12, корпус 2",
+          "commissioningDate": "2021-10-07"
+        },
+        {
+          "number": "Тихвинская 12к3",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 12, корпус 3",
+          "commissioningDate": "2021-10-07"
+        },
+        {
+          "number": "Тихвинская 12к4",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 12, корпус 4",
+          "commissioningDate": "2021-10-07"
+        },
+        {
+          "number": "Тихвинская 12к5",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 12, корпус 5",
+          "commissioningDate": "2021-10-07"
+        },
+        {
+          "number": "Тихвинская 12к6",
+          "address": "Ленинградская область, г. Сертолово, Тихвинская улица, дом 12, корпус 6",
+          "commissioningDate": "2021-10-07"
+        },
+        {
+          "number": "Мира 7к1",
+          "address": "Ленинградская область, г. Сертолово, улица Мира, дом 7, корпус 1",
+          "commissioningDate": "2023-12-06"
+        },
+        {
+          "number": "Мира 7к2",
+          "address": "Ленинградская область, г. Сертолово, улица Мира, дом 7, корпус 2",
+          "commissioningDate": "2023-12-06"
+        }
+      ],
+      "sources": [
+        "https://kvsspb.ru/obekty/novoe-sertolovo/",
+        "https://kvsspb.ru/novosti/kvs-sdala-kvartal-atmosfera-v-mikrogorode-novoe-sertolovo-/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/"
+      ],
+      "notes": "Учтены разрешения 47-RU47504107-013К-2017, 47-RU47504107-014К-2017 и 47-08-147-2023."
+    },
+    {
+      "key": "ru:complex:lo:iq-gatchina",
+      "name": "IQ Гатчина",
+      "location": {
+        "fias_id": "d193a2f8-4ea1-406a-ba9a-698ae19caeb7"
+      },
+      "developer": "ГК Ленстройтрест",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал «IQ Гатчина» на улице Чехова. Застройщик также использует название «Ю Гатчина». Пятая очередь введена в 2025 году, шестая строится. ЕИСЖС указывает плановый ввод в IV квартале 2027 года.\n\nШестая очередь: ID ЕИСЖС 69420, юридический застройщик ООО «СЗ УК Петрокоминвест».",
+      "buildings": [
+        {
+          "number": "Чехова 43к1",
+          "address": "Ленинградская область, г. Гатчина, улица Чехова, дом 43, корпус 1",
+          "commissioningDate": "2020-12-25"
+        },
+        {
+          "number": "Чехова 43",
+          "address": "Ленинградская область, г. Гатчина, улица Чехова, дом 43",
+          "commissioningDate": "2021-04-21"
+        },
+        {
+          "number": "Чехова 41к1",
+          "address": "Ленинградская область, г. Гатчина, улица Чехова, дом 41, корпус 1",
+          "commissioningDate": "2022-09-23"
+        },
+        {
+          "number": "Чехова 41к3",
+          "address": "Ленинградская область, г. Гатчина, улица Чехова, дом 41, корпус 3",
+          "commissioningDate": "2022-09-23"
+        },
+        {
+          "number": "Чехова 41",
+          "address": "Ленинградская область, г. Гатчина, улица Чехова, дом 41",
+          "commissioningDate": "2023-05-05"
+        },
+        {
+          "number": "Чехова 41к2",
+          "address": "Ленинградская область, г. Гатчина, улица Чехова, дом 41, корпус 2",
+          "commissioningDate": "2023-05-05"
+        },
+        {
+          "number": "5 очередь, РВЭ 061",
+          "address": "Ленинградская область, г. Гатчина, улица Чехова, ЖК «IQ Гатчина», пятая очередь",
+          "commissioningDate": "2025-09-11"
+        },
+        {
+          "number": "6 очередь",
+          "address": "Ленинградская область, г. Гатчина, улица Чехова, ЖК «IQ Гатчина», шестая очередь",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4,
+          "keyHandoverDate": "2028-12-27"
+        }
+      ],
+      "sources": [
+        "https://iq-gatchina.ru/",
+        "https://6543210.ru/kompaniya/press_centr/gk_lenstroytrest_otkryvaet_prodazhi_v_finalnoy_ocheredi_zhk_iq_gatchina/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/69420"
+      ],
+      "notes": "Даты сданных домов сверены по реестрам. Номер пятой очереди уточнён реквизитами разрешения 47-25-061-2025. Плановый ввод и дата выдачи ключей шестой очереди сверены по ЕИСЖС, дом 69420."
+    },
+    {
+      "key": "ru:complex:lo:orlovskiy-bulvar",
+      "name": "Орловский бульвар",
+      "location": {
+        "fias_id": "d193a2f8-4ea1-406a-ba9a-698ae19caeb7"
+      },
+      "developer": "ООО СЗ Русь",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Красносельском шоссе в Гатчине. В первой очереди два многоквартирных дома сданы в декабре 2024 года. Дом в шестой позиции введён в сентябре 2026 года.",
+      "buildings": [
+        {
+          "number": "Красносельское 4А",
+          "address": "Ленинградская область, г. Гатчина, Красносельское шоссе, дом 4А",
+          "commissioningDate": "2024-12-24"
+        },
+        {
+          "number": "Красносельское 4Ак1",
+          "address": "Ленинградская область, г. Гатчина, Красносельское шоссе, дом 4А, корпус 1",
+          "commissioningDate": "2024-12-24"
+        },
+        {
+          "number": "Позиция 6",
+          "address": "Ленинградская область, г. Гатчина, Красносельское шоссе, дом 4",
+          "commissioningDate": "2026-09-18"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/новостройки/комфорт-класса/гатчина/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Разрешения на ввод 47-25-125-2024 и 47-25-072-2026."
+    }
+  ]
+}
