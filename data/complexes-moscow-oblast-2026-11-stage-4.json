@@ -1,0 +1,987 @@
+{
+  "version": 2,
+  "metadata": {
+    "prepared_on": "2026-11-23",
+    "region": "Московская область",
+    "region_code": "50",
+    "coverage": "Подтверждённая выборка по реестру и публикациям Минжилполитики Московской области и застройщиков. Полнота по области и корпусам отдельных ЖК не установлена.",
+    "notes": [
+      "Точные даты фактического ввода взяты из реестра РВЭ. Плановый ввод указан с точностью до квартала."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:mo:novyy-zelenograd",
+      "name": "Новый Зеленоград",
+      "location": {
+        "fias_id": "a6d0816c-9d2b-494b-bb17-c396d5345803"
+      },
+      "developer": "IKON Development",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в деревне Рузино городского округа Химки. Корпус 5 введён в эксплуатацию в октябре 2026 года.",
+      "buildings": [
+        {
+          "number": "5",
+          "address": "Московская область, д. Рузино, микрорайон Кутузовский, дом 4, корпус 5",
+          "commissioningDate": "2026-10-20"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-zhk-novyi-zelenograd-vveden-v-ekspluataciyu-5-korpus"
+      ],
+      "notes": "Дата и адрес подтверждены записью РВЭ RU50-09-39691-2026."
+    },
+    {
+      "key": "ru:complex:mo:pirogovskaya-rivera",
+      "name": "Пироговская Ривьера",
+      "location": {
+        "fias_id": "d87362b9-4c1f-4e8e-baa5-f3090fb6dc4f"
+      },
+      "developer": "ООО СЗ Комфортинвест",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на берегу Пироговского водохранилища. Дом по позиции 4 введён в эксплуатацию в сентябре 2026 года.",
+      "buildings": [
+        {
+          "number": "4",
+          "address": "Московская область, г.о. Мытищи, д. Пирогово, ЖК «Пироговская Ривьера», позиция 4",
+          "commissioningDate": "2026-09-04"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-zhk-pirogovskaya-rivera-postroili-novyi-dom"
+      ],
+      "notes": "Отобран жилой дом по записи РВЭ RU50-12-39145-2026."
+    },
+    {
+      "key": "ru:complex:mo:odinburg",
+      "name": "Одинбург",
+      "location": {
+        "fias_id": "6ae8ad9e-aa6c-4849-92d8-8e637059c9b0"
+      },
+      "developer": "AFI Development",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в Одинцове рядом с Подушкинским и Дубковским лесами. Корпус «Луч-4» введён в эксплуатацию в 2025 году.",
+      "buildings": [
+        {
+          "number": "Луч-4",
+          "address": "Московская область, г. Одинцово, ЖК «Одинбург», корпус «Луч-4»"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/korpus-luc-4-semeinogo-kvartala-odinburg-vveden-v-ekspluataciiu"
+      ],
+      "notes": "Статус ввода подтверждён сообщением ведомства. Точная дата разрешения требует сверки."
+    },
+    {
+      "key": "ru:complex:mo:katuar",
+      "name": "Катуар",
+      "location": {
+        "fias_id": "23df5edf-4b2f-4d77-a574-a616bf17ef86"
+      },
+      "developer": "ООО СЗ Катуар Девелопмент",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Малоэтажный жилой комплекс в деревне Сухарево. Пять домов третьей очереди второго этапа введены в эксплуатацию в ноябре 2026 года.",
+      "buildings": [
+        {
+          "number": "3 очередь, дом 1",
+          "address": "Московская область, д. Сухарево, улица Егорова, дом 3Б, корпус 1",
+          "commissioningDate": "2026-11-05"
+        },
+        {
+          "number": "3 очередь, дом 2",
+          "address": "Московская область, д. Сухарево, улица Егорова, дом 3А, корпус 2",
+          "commissioningDate": "2026-11-05"
+        },
+        {
+          "number": "3 очередь, дом 3",
+          "address": "Московская область, д. Сухарево, улица Егорова, дом 3, корпус 3",
+          "commissioningDate": "2026-11-05"
+        },
+        {
+          "number": "3 очередь, дом 4",
+          "address": "Московская область, д. Сухарево, улица Егорова, дом 5, корпус 4",
+          "commissioningDate": "2026-11-05"
+        },
+        {
+          "number": "3 очередь, дом 5",
+          "address": "Московская область, д. Сухарево, улица Егорова, дом 7, корпус 5",
+          "commissioningDate": "2026-11-05"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/novye-doma-v-zhk-katuar-postavleny-na-kadastr"
+      ],
+      "notes": "РВЭ RU50-12-39882-2026 охватывает дома 1–5. Почтовые адреса взяты из публикации Минжилполитики."
+    },
+    {
+      "key": "ru:complex:mo:novaya-scherbinka",
+      "name": "Новая Щербинка",
+      "location": {
+        "fias_id": "c1814458-a854-4006-933a-7e2a7273ebe6"
+      },
+      "developer": "ООО СЗ Квартал-Инвестстрой",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в деревне Борисовка городского округа Подольск. Включены подтверждённые дома на улице Рахманинова.",
+      "buildings": [
+        {
+          "number": "17",
+          "address": "Московская область, г.о. Подольск, д. Борисовка, улица Рахманинова, дом 17",
+          "commissioningDate": "2026-07-10"
+        },
+        {
+          "number": "18",
+          "address": "Московская область, г.о. Подольск, д. Борисовка, улица Рахманинова, дом 18"
+        },
+        {
+          "number": "19",
+          "address": "Московская область, г.о. Подольск, д. Борисовка, улица Рахманинова, дом 19",
+          "commissioningDate": "2026-09-28"
+        },
+        {
+          "number": "20",
+          "address": "Московская область, г.о. Подольск, д. Борисовка, улица Рахманинова, дом 20"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/novyi-dom-v-zhk-novaya-sherbinka-postavlen-na-kadastr",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-zk-novaia-shherbinka-budet-blagoustroeno-2700-kv-metrov-territorii"
+      ],
+      "notes": "Даты домов 17 и 19 подтверждены РВЭ RU50-27-38549-2026 и RU50-27-39388-2026. Дома 18 и 20 отмечены введёнными в публикации министерства."
+    },
+    {
+      "key": "ru:complex:mo:pervyy-donskoy",
+      "name": "1-й Донской",
+      "location": {
+        "fias_id": "9a7d0b4d-20c6-4e65-9395-c9be8b2b5ecd"
+      },
+      "developer": "1-й ДСК",
+      "real_estate_class": "Комфорт+",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Ленинском городском округе. Дом № 4 введён в эксплуатацию в июне 2026 года.",
+      "buildings": [
+        {
+          "number": "4",
+          "address": "Московская область, Ленинский г.о., д. Сапроново, ЖК «1-й Донской», дом 4",
+          "commissioningDate": "2026-06-30"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/vozvedenie-konstruktiva-parkinga-v-zhk-1-i-donskoi-zaversheno"
+      ],
+      "notes": "Номер и дата жилого дома взяты из РВЭ RU50-21-38345-2026. В карточке указан бренд девелопера."
+    },
+    {
+      "key": "ru:complex:mo:pervyy-yuzhnyy",
+      "name": "1-й Южный",
+      "location": {
+        "fias_id": "a3c62e83-42e6-4cf9-ae71-a4874814f3d2"
+      },
+      "developer": "1-й ДСК",
+      "real_estate_class": "Комфорт+",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал на улице Фруктовые Сады в Ленинском городском округе. Дом 1.3 введён в эксплуатацию в марте 2026 года.",
+      "buildings": [
+        {
+          "number": "1.3",
+          "address": "Московская область, Ленинский г.о., д. Тарычево, улица Фруктовые Сады, ЖК «1-й Южный», дом 1.3",
+          "commissioningDate": "2026-03-31"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://www.dsk1.ru/about/news/v-zhk-1-j-yuzhnyj-vyveden-v-prodazhu-novyj-korpus",
+        "https://www.dsk1.ru/1-uzhnyj/pdf"
+      ],
+      "notes": "Дата подтверждена РВЭ RU50-21-37284-2026. Деревня Тарычево указана в названии объекта в реестре и в карточке девелопера. Адресный столбец реестра также упоминает посёлок Ленинский."
+    },
+    {
+      "key": "ru:complex:mo:zhavoronki-klab",
+      "name": "Жаворонки Клаб",
+      "location": {
+        "fias_id": "a60c8e37-be12-4124-98de-7e72dcc734d6"
+      },
+      "developer": "ООО СЗ Магэл Строй",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Малоэтажный жилой комплекс в деревне Митькино Одинцовского округа. Дом 3А введён в эксплуатацию в марте 2026 года.",
+      "buildings": [
+        {
+          "number": "3А",
+          "address": "Московская область, Одинцовский г.о., д. Митькино, Цветочная улица, дом 7",
+          "commissioningDate": "2026-03-31"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://fsk.ru/about/news/gk-fsk-i-fsk-family-zapuskayut-novyj-sovmestnyj-zagorodnyj-proekt-zhavoronki-klab"
+      ],
+      "notes": "Дата и адрес подтверждены записью РВЭ RU50-20-37275-2026."
+    },
+    {
+      "key": "ru:complex:mo:bazaeva-11",
+      "name": "Базаева 11",
+      "location": {
+        "fias_id": "1f88d908-f65d-4732-a198-b8a6c0302586"
+      },
+      "developer": "ГК Садовое кольцо",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся пятиэтажный жилой дом в посёлке Шаховская. Минжилполитики опубликовало данные о ходе работ.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Московская область, пгт. Шаховская, улица Базаева, ЖК «Базаева 11»"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/stroitelnaya-gotovnost-zhk-bazaeva-11-dostigla",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-podmoskove-stroiat-zk-bazaeva"
+      ],
+      "notes": "Номер 1 обозначает единственный жилой дом проекта. Ожидаемое окончание работ — II квартал 2027 года. Дата ввода отдельно не подтверждена."
+    },
+    {
+      "key": "ru:complex:mo:aprelevka-klab",
+      "name": "Апрелевка Клаб",
+      "location": {
+        "fias_id": "17b4ba8a-4300-44e4-bbf7-5f0a8118ddf5"
+      },
+      "developer": "ФСК Family",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой комплекс на берегу Десны. В проекте есть среднеэтажные многоквартирные дома.",
+      "buildings": [
+        {
+          "number": "4",
+          "address": "Московская область, г. Апрелевка, ЖК «Апрелевка Клаб», дом 4",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 2
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-zhk-aprelevka-klab-postroyat-sobstvennuyu-kotelnuyu",
+        "https://aprelevka.fskfamily.ru/kvartiry/"
+      ],
+      "notes": "Плановый квартал ввода дома 4 опубликован в каталоге девелопера."
+    },
+    {
+      "key": "ru:complex:mo:pehra",
+      "name": "Пехра",
+      "location": {
+        "fias_id": "27c5bc66-61bf-4a17-b0cd-ca0eb64192d6"
+      },
+      "developer": "ГК Гранель",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Балашихе. Для первого корпуса зафиксировано начало передачи ключей. Корпуса 8 и 8.1 построены в 2026 году.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Московская область, г. Балашиха, ЖК «Пехра», корпус 1"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-korpuse-1-zk-pexra-nacalas-vydaca-kliucei-ot-kvartir",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/postroeny-dva-korpusa-v-zhk-granel-pekhra"
+      ],
+      "notes": "Включён корпус с подтверждённым началом передачи квартир. Корпуса 8 и 8.1 описаны в источнике, их даты РВЭ требуют сверки."
+    },
+    {
+      "key": "ru:complex:mo:geroev",
+      "name": "Героев",
+      "location": {
+        "fias_id": "27c5bc66-61bf-4a17-b0cd-ca0eb64192d6"
+      },
+      "developer": "Главстрой-Регионы",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой квартал рядом с Ольгинским лесопарком в микрорайоне Железнодорожный Балашихи. В 2026 году введены корпуса 411, 412 и 413.",
+      "buildings": [
+        {
+          "number": "411",
+          "address": "Московская область, г. Балашиха, мкр. Железнодорожный, Автозаводская улица, корпус 411",
+          "commissioningDate": "2026-07-07"
+        },
+        {
+          "number": "412",
+          "address": "Московская область, г. Балашиха, мкр. Железнодорожный, улица Корнилаева, дом 7",
+          "commissioningDate": "2026-01-27"
+        },
+        {
+          "number": "413",
+          "address": "Московская область, г. Балашиха, мкр. Железнодорожный, Автозаводская улица, корпус 413",
+          "commissioningDate": "2026-05-22"
+        }
+      ],
+      "sources": [
+        "https://kvartal-geroev.ru/",
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://mosreg.ru/sobytiya/novosti/myn-obrazovaniya/balashiha/novyi-korpus-zhk-v-balashikhe-postavlen-na-kadastrovyi-uchet"
+      ],
+      "notes": "Разрешения на ввод RU50-50-38494-2026, RU50-50-36535-2026 и RU50-50-37930-2026. Почтовый адрес корпуса 412 приведён по сообщению о кадастровом учёте."
+    },
+    {
+      "key": "ru:complex:mo:pervyy-kvartal",
+      "name": "Первый квартал",
+      "location": {
+        "fias_id": "9a7d0b4d-20c6-4e65-9395-c9be8b2b5ecd"
+      },
+      "developer": "Брусника",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в деревне Сапроново, в Ленинском городском округе. Дом на Калиновой улице введён в эксплуатацию в феврале 2026 года.",
+      "buildings": [
+        {
+          "number": "6 очередь",
+          "address": "Московская область, д. Сапроново, Калиновая улица, дом 11",
+          "commissioningDate": "2026-02-16"
+        }
+      ],
+      "sources": [
+        "https://moskva.brusnika.ru/projects/perviy/",
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://mosreg.ru/sobytiya/novosti/myn-obrazovaniya/leninskii-gorodskoi-okrug/novostroiku-v-zhk-pervyi-kvartal-leninskogo-okruga-postavili-na-kadastr"
+      ],
+      "notes": "Разрешение на ввод RU50-21-36738-2026. Название проекта и адрес подтверждены Минжилполитики."
+    },
+    {
+      "key": "ru:complex:mo:legenda-korenevo",
+      "name": "Легенда Коренёво",
+      "location": {
+        "fias_id": "36ce34f2-c23b-424b-86a6-58f7bcb3c982"
+      },
+      "developer": "ООО СЗ Коренево Девелопмент",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на улице Лорха в Краскове. Пять многоквартирных домов введены в эксплуатацию в апреле 2026 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Московская область, пгт Красково, улица Лорха, ЖК «Легенда Коренёво», корпус 1",
+          "commissioningDate": "2026-04-02"
+        },
+        {
+          "number": "2",
+          "address": "Московская область, пгт Красково, улица Лорха, ЖК «Легенда Коренёво», корпус 2",
+          "commissioningDate": "2026-04-02"
+        },
+        {
+          "number": "3",
+          "address": "Московская область, пгт Красково, улица Лорха, ЖК «Легенда Коренёво», корпус 3",
+          "commissioningDate": "2026-04-02"
+        },
+        {
+          "number": "4",
+          "address": "Московская область, пгт Красково, улица Лорха, ЖК «Легенда Коренёво», корпус 4",
+          "commissioningDate": "2026-04-02"
+        },
+        {
+          "number": "5",
+          "address": "Московская область, пгт Красково, улица Лорха, ЖК «Легенда Коренёво», корпус 5",
+          "commissioningDate": "2026-04-02"
+        }
+      ],
+      "sources": [
+        "https://legendakorenevo.ru/o-proekte",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/58481",
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/api/ext/file/726E762E646F63756D65674733A74D669B8F1954582AEE458B1DD0E0A79"
+      ],
+      "notes": "Разрешение на ввод RU50-22-37325-2026, раздел 6 содержит перечень жилых корпусов."
+    },
+    {
+      "key": "ru:complex:mo:prigorod-lesnoe",
+      "name": "Пригород Лесное",
+      "location": {
+        "fias_id": "7db80ba8-f2f2-416e-aef5-e4cdc1deff33"
+      },
+      "developer": "ООО СЗ Пригород Лесное (Самолёт)",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой квартал в Ленинском городском округе в районе Мисайлова и Дальних Прудищ. Корпуса 14.1 и 14.2 введены в эксплуатацию в июне 2026 года.",
+      "buildings": [
+        {
+          "number": "14.1",
+          "address": "Московская область, Ленинский городской округ, район Мисайлова и Дальних Прудищ, ЖК «Пригород Лесное», корпус 14.1",
+          "commissioningDate": "2026-06-11"
+        },
+        {
+          "number": "14.2",
+          "address": "Московская область, Ленинский городской округ, район Мисайлова и Дальних Прудищ, ЖК «Пригород Лесное», корпус 14.2",
+          "commissioningDate": "2026-06-11"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://partner.samolet.ru/tenders/13314/lots",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/07-12-2023-12-55-17-dva-novykh-korpusa-zhk-prigorod-lesnoe-postavleny"
+      ],
+      "notes": "Разрешения на ввод RU50-21-38174-2026 и RU50-21-38175-2026. Адреса перенесены из строительного описания, почтовая нумерация не подтверждена."
+    },
+    {
+      "key": "ru:complex:mo:kvartal-aviatorov",
+      "name": "Квартал Авиаторов",
+      "location": {
+        "fias_id": "27c5bc66-61bf-4a17-b0cd-ca0eb64192d6"
+      },
+      "developer": "ООО СЗ Реновация-Балашиха (Самолёт)",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс Самолёта в микрорайоне Авиаторов Балашихи. Три дома на улице Колдунова введены в эксплуатацию в октябре 2026 года.",
+      "buildings": [
+        {
+          "number": "Колдунова 3",
+          "address": "Московская область, г. Балашиха, мкр. Авиаторов, улица Колдунова, дом 3",
+          "commissioningDate": "2026-10-30"
+        },
+        {
+          "number": "Колдунова 5",
+          "address": "Московская область, г. Балашиха, мкр. Авиаторов, улица Колдунова, дом 5",
+          "commissioningDate": "2026-10-30"
+        },
+        {
+          "number": "Колдунова 7",
+          "address": "Московская область, г. Балашиха, мкр. Авиаторов, улица Колдунова, дом 7",
+          "commissioningDate": "2026-10-30"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/novye-doma-v-zhk-kvartal-aviatorov-postavleny-na-kadastr",
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/56673"
+      ],
+      "notes": "Разрешение на ввод RU50-15-39833-2026. В разрешении перечислены строительные позиции 2, 3 и 7. В карточке использованы почтовые номера."
+    },
+    {
+      "key": "ru:complex:mo:tomilino-park",
+      "name": "Томилино Парк",
+      "location": {
+        "fias_id": "52cc5532-4cb5-4550-8967-03faaf581e53"
+      },
+      "developer": "ООО СЗ Самолёт-Томилино",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс рядом с Томилинским лесопарком. Корпус 6.3 введён в эксплуатацию в марте 2026 года, строительство следующих домов продолжается.",
+      "buildings": [
+        {
+          "number": "6.3",
+          "address": "Московская область, г.о. Люберцы, пгт Мирный, ЖК «Томилино Парк», корпус 6.3",
+          "commissioningDate": "2026-03-31"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-zhk-tomilino-park-zavershili-monolit-i-kamennuyu-kladku-novogo-korpusa",
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55420"
+      ],
+      "notes": "Разрешение на ввод RU50-22-37276-2026. В разрешении указан строительный адрес в районе Томилина."
+    },
+    {
+      "key": "ru:complex:mo:kuzminskiy-les",
+      "name": "Кузьминский лес",
+      "location": {
+        "fias_id": "67488a01-ccb7-4638-bcad-117db0fbe9a3"
+      },
+      "developer": "АО Компания Атол (ПИК)",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в микрорайоне Белая Дача в Котельниках, рядом с Кузьминским лесопарком. Корпуса 9–12 введены в эксплуатацию в декабре 2024 года.",
+      "buildings": [
+        {
+          "number": "9",
+          "address": "Московская область, г. Котельники, мкр. Белая Дача, Кузьминская улица, ЖК «Кузьминский лес», корпус 9",
+          "commissioningDate": "2024-12-28"
+        },
+        {
+          "number": "10",
+          "address": "Московская область, г. Котельники, мкр. Белая Дача, Кузьминская улица, ЖК «Кузьминский лес», корпус 10",
+          "commissioningDate": "2024-12-28"
+        },
+        {
+          "number": "11",
+          "address": "Московская область, г. Котельники, мкр. Белая Дача, Кузьминская улица, ЖК «Кузьминский лес», корпус 11",
+          "commissioningDate": "2024-12-28"
+        },
+        {
+          "number": "12",
+          "address": "Московская область, г. Котельники, мкр. Белая Дача, Кузьминская улица, ЖК «Кузьминский лес», корпус 12",
+          "commissioningDate": "2024-12-28"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/15462923",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/единый-реестр-застройщиков/застройщик/4063",
+        "https://kotelniki.ru/files/2023/07/06/%D0%A1%D1%85%D0%B5%D0%BC%D0%B0%20%D0%A2%D0%A1%20%D0%9E%D0%9C_%D0%93%D0%9E%20%D0%9A%D0%BE%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B8%202023.pdf"
+      ],
+      "notes": "Разрешения на ввод RU50-22-30581-2024 и RU50-22-30582-2024. Использованы строительные номера корпусов."
+    },
+    {
+      "key": "ru:complex:mo:novaya-alekseevskaya-roscha",
+      "name": "Новая Алексеевская роща",
+      "location": {
+        "fias_id": "27c5bc66-61bf-4a17-b0cd-ca0eb64192d6"
+      },
+      "developer": "ГК Гранель",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в северной части Балашихи, рядом с национальным парком «Лосиный Остров». Первый корпус введён в эксплуатацию в декабре 2025 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Московская область, г. Балашиха, улица Дмитриева, дом 3",
+          "commissioningDate": "2025-12-24"
+        }
+      ],
+      "sources": [
+        "https://granelle.ru/press/news/korpusa-1-2-3-zhk-novaya-alekseevskaya-rosha-postavleny-na-kadastrovyj-uchet/",
+        "https://minzhil.mosreg.ru/download/document/16260652"
+      ],
+      "notes": "Разрешение на ввод RU50-15-36028-2025. Номер и адрес корпуса сверены по публикации застройщика."
+    },
+    {
+      "key": "ru:complex:mo:kashtanovaya-roscha",
+      "name": "Каштановая роща",
+      "location": {
+        "fias_id": "6ae8ad9e-aa6c-4849-92d8-8e637059c9b0"
+      },
+      "developer": "ООО СЗ Измалково Недвижимость",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Одинцове на улице Маршала Василия Казакова. Четыре корпуса первой очереди введены в эксплуатацию в ноябре 2026 года.",
+      "buildings": [
+        {
+          "number": "1.1",
+          "address": "Московская область, г. Одинцово, улица Маршала Василия Казакова, ЖК «Каштановая роща», корпус 1.1",
+          "commissioningDate": "2026-11-19"
+        },
+        {
+          "number": "1.2",
+          "address": "Московская область, г. Одинцово, улица Маршала Василия Казакова, ЖК «Каштановая роща», корпус 1.2",
+          "commissioningDate": "2026-11-19"
+        },
+        {
+          "number": "1.4",
+          "address": "Московская область, г. Одинцово, улица Маршала Василия Казакова, ЖК «Каштановая роща», корпус 1.4",
+          "commissioningDate": "2026-11-19"
+        },
+        {
+          "number": "1.5",
+          "address": "Московская область, г. Одинцово, улица Маршала Василия Казакова, ЖК «Каштановая роща», корпус 1.5",
+          "commissioningDate": "2026-11-19"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/54038",
+        "https://uznai.mos.ru/catalog/5768_kashtanovaya_roscha"
+      ],
+      "notes": "Разрешение на ввод RU50-20-40075-2026. Номер земельного участка и перечень корпусов сверены по областному реестру."
+    },
+    {
+      "key": "ru:complex:mo:kvartal-ivakino",
+      "name": "Квартал Ивакино",
+      "location": {
+        "fias_id": "d76255c8-3173-4db5-a39b-badd3ebdf851"
+      },
+      "developer": "ООО СЗ Самолёт-Олимп",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой квартал в Химках возле канала имени Москвы. Дома 2–4 получили разрешения на ввод в 2024–2025 годах, строительство следующих домов продолжается.",
+      "buildings": [
+        {
+          "number": "2",
+          "address": "Московская область, г. Химки, квартал Ивакино, ЖК «Квартал Ивакино», жилой дом 2",
+          "commissioningDate": "2024-12-28"
+        },
+        {
+          "number": "3",
+          "address": "Московская область, г. Химки, квартал Ивакино, ЖК «Квартал Ивакино», жилой дом 3",
+          "commissioningDate": "2025-03-07"
+        },
+        {
+          "number": "4",
+          "address": "Московская область, г. Химки, квартал Ивакино, ЖК «Квартал Ивакино», жилой дом 4",
+          "commissioningDate": "2025-12-30"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/15462923",
+        "https://minzhil.mosreg.ru/download/document/16260652",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/49920",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/48535",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-podmoskove-vozvodyat-novyi-korpus-v-zhk-kvartal-ivakino-na-988-kvartir/amp"
+      ],
+      "notes": "Разрешения на ввод RU50-10-30568-2024, RU50-10-31270-2025 и RU50-10-36262-2025."
+    },
+    {
+      "key": "ru:complex:mo:anikeevskiy",
+      "name": "Аникеевский",
+      "location": {
+        "fias_id": "2bdb92a8-00d3-4740-b50e-4083bd32107d"
+      },
+      "developer": "ООО СЗ Гранель Город",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Малоэтажный жилой комплекс Гранель в селе Николо-Урюпино. Дома 21 и 22 введены в эксплуатацию в декабре 2024 года.",
+      "buildings": [
+        {
+          "number": "21",
+          "address": "Московская область, г.о. Красногорск, с. Николо-Урюпино, ЖК «Аникеевский», дом 21",
+          "commissioningDate": "2024-12-28"
+        },
+        {
+          "number": "22",
+          "address": "Московская область, г.о. Красногорск, с. Николо-Урюпино, ЖК «Аникеевский», дом 22",
+          "commissioningDate": "2024-12-28"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/15462923",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/51366",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/51365"
+      ],
+      "notes": "Разрешение на ввод RU50-11-30559-2024. В разрешении использовано проектное название «Лесобережный». Коммерческое название подтверждено карточками ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:yuzhnaya-bitca",
+      "name": "Южная Битца",
+      "location": {
+        "fias_id": "656a2c9e-05dd-467d-b395-c78658db6389"
+      },
+      "developer": "1-й ДСК (ГК ФСК)",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой район в посёлке Битца Ленинского городского округа. Дома на Южном бульваре вводились поэтапно. Корпуса 4 и 5 введены в 2021 году, корпус 6 — в 2022 году.",
+      "buildings": [
+        {
+          "number": "4",
+          "address": "Московская область, пос. Битца, мкр. Южная Битца, Южный бульвар, дом 4",
+          "commissioningDate": "2021-05-25"
+        },
+        {
+          "number": "5",
+          "address": "Московская область, пос. Битца, мкр. Южная Битца, Южный бульвар, дом 5",
+          "commissioningDate": "2021-12-30"
+        },
+        {
+          "number": "6",
+          "address": "Московская область, пос. Битца, мкр. Южная Битца, Южный бульвар, дом 6",
+          "commissioningDate": "2022-04-01"
+        }
+      ],
+      "sources": [
+        "https://www.dsk1.ru/about/news/1089",
+        "https://www.dsk1.ru/uznaa-bitca/news/1135",
+        "https://msk.novostroy-gid.ru/media/documents/zhk_1694/a_o2.pdf",
+        "https://msk.novostroy-gid.ru/media/documents/zhk_1694/a_o3.pdf",
+        "https://cdn.mskguru.ru/uploads/docs/4273/b33b9670-b421-11ec-a6f0-b13c90522e99.pdf"
+      ],
+      "notes": "Даты взяты из разрешений на ввод Минжилполитики Московской области. Включены только жилые дома."
+    },
+    {
+      "key": "ru:complex:mo:rimskiy",
+      "name": "Римский",
+      "location": {
+        "fias_id": "194877b9-830a-4c28-8e05-94825de0b816"
+      },
+      "developer": "ГК ФСК",
+      "real_estate_class": "Комфорт+",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал на Римском проезде в посёлке Развилка. Все заявленные застройщиком корпуса сданы. В карточку включены три дома, введённые в эксплуатацию в январе 2021 года.",
+      "buildings": [
+        {
+          "number": "3",
+          "address": "Московская область, пос. Развилка, Римский проезд, ЖК «Римский», корпус 3",
+          "commissioningDate": "2021-01-11"
+        },
+        {
+          "number": "5",
+          "address": "Московская область, пос. Развилка, Римский проезд, ЖК «Римский», корпус 5",
+          "commissioningDate": "2021-01-11"
+        },
+        {
+          "number": "6",
+          "address": "Московская область, пос. Развилка, Римский проезд, ЖК «Римский», корпус 6",
+          "commissioningDate": "2021-01-11"
+        }
+      ],
+      "sources": [
+        "https://fsk.ru/rimskiy",
+        "https://minzhil.mosreg.ru/download/document/10078997"
+      ],
+      "notes": "Разрешение на ввод RU50-21-17430-2021. Застройщик относит проект к классу «Комфорт+»."
+    },
+    {
+      "key": "ru:complex:mo:mytishchi-park",
+      "name": "Мытищи Парк",
+      "location": {
+        "fias_id": "5f290be7-14ff-4ccd-8bc8-2871a9ca9d5f"
+      },
+      "developer": "ООО СЗ Самолёт-Мытищи",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой комплекс на Силикатной улице в Мытищах. Жилой квартал 5 ввели в эксплуатацию в июне 2026 года, следующие дома строятся.",
+      "buildings": [
+        {
+          "number": "Квартал 5",
+          "address": "Московская область, г. Мытищи, Силикатная улица, ЖК «Мытищи Парк», квартал 5",
+          "commissioningDate": "2026-06-11"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55701",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-zhk-mytishi-park-stroyat-korpus-na-1278-kvartir-s-panoramnymi-balkonami-i-vidom-na-lesopark"
+      ],
+      "notes": "Разрешение на ввод RU50-12-38159-2026. Номер взят из наименования объекта в реестре."
+    },
+    {
+      "key": "ru:complex:mo:yaroslavskiy",
+      "name": "Ярославский",
+      "location": {
+        "fias_id": "5f290be7-14ff-4ccd-8bc8-2871a9ca9d5f"
+      },
+      "developer": "ПИК",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в Мытищах. По сообщению Минжилполитики в ноябре 2026 года на площадке корпусов 15.2–15.4 идут земляные и монолитные работы.",
+      "buildings": [
+        {
+          "number": "15.2",
+          "address": "Московская область, г. Мытищи, ЖК «Ярославский», корпус 15.2"
+        },
+        {
+          "number": "15.3",
+          "address": "Московская область, г. Мытищи, ЖК «Ярославский», корпус 15.3"
+        },
+        {
+          "number": "15.4",
+          "address": "Московская область, г. Мытищи, ЖК «Ярославский», корпус 15.4"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-podmoskove-stroyat-novye-korpusa-v-yaroslavskom"
+      ],
+      "notes": "Включены корпуса с подтверждённым ходом строительства. Точные сроки ввода в публикации министерства не указаны."
+    },
+    {
+      "key": "ru:complex:mo:novaya-riga",
+      "name": "Новая Рига",
+      "location": {
+        "fias_id": "82093189-0903-4f5d-a2ab-468e82a4fe43"
+      },
+      "developer": "ООО СЗ Гранель П",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в деревне Глухово городского округа Красногорск. Корпус 1.7 введён в эксплуатацию в 2024 году, корпус 1.8 — в 2025 году.",
+      "buildings": [
+        {
+          "number": "1.7",
+          "address": "Московская область, д. Глухово, Романовская улица, дом 23",
+          "commissioningDate": "2024-11-21"
+        },
+        {
+          "number": "1.8",
+          "address": "Московская область, д. Глухово, Романовская улица, дом 21",
+          "commissioningDate": "2025-09-11"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/15462923",
+        "https://minzhil.mosreg.ru/download/document/16260652",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/49632",
+        "https://granelle.ru/press/news/korpus-17-zhk-novaya-riga-postavlen-na-kadastrovyj-uchet/",
+        "https://granelle.ru/press/news/korpus-18-zhk-novaya-riga-vveden-v-ekspluataciyu/"
+      ],
+      "notes": "Разрешения на ввод RU50-11-29885-2024 и RU50-11-34272-2025."
+    },
+    {
+      "key": "ru:complex:mo:gorki-park",
+      "name": "Горки Парк",
+      "location": {
+        "fias_id": "591b4407-4653-4749-9908-5e183b1e9558"
+      },
+      "developer": "ООО СЗ Самолёт-Коробово",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой комплекс в деревне Коробово Ленинского городского округа. Корпуса 5.1 и 5.2 получили разрешения на ввод в 2024 году, урбан-блок 6 — в августе 2026 года.",
+      "buildings": [
+        {
+          "number": "5.1",
+          "address": "Московская область, Ленинский г.о., д. Коробово, ЖК «Горки Парк», корпус 5.1",
+          "commissioningDate": "2024-03-26"
+        },
+        {
+          "number": "5.2",
+          "address": "Московская область, Ленинский г.о., д. Коробово, ЖК «Горки Парк», корпус 5.2",
+          "commissioningDate": "2024-02-29"
+        },
+        {
+          "number": "6.1",
+          "address": "Московская область, Ленинский г.о., д. Коробово, ЖК «Горки Парк», корпус 6.1",
+          "commissioningDate": "2026-08-31"
+        },
+        {
+          "number": "6.2",
+          "address": "Московская область, Ленинский г.о., д. Коробово, ЖК «Горки Парк», корпус 6.2",
+          "commissioningDate": "2026-08-31"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/15462923",
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://media.samolet.ru/invest_document/file/2021_Annual_Report_Rus.pdf",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/cetyre-korpusa-proekta-gorki-park-naxodyatsya-na-finalnom-etape-stroitelstva"
+      ],
+      "notes": "Разрешения на ввод RU50-21-27114-2024, RU50-21-26846-2024 и RU50-21-39075-2026. Последнее разрешение перечисляет корпуса 6.1 и 6.2."
+    },
+    {
+      "key": "ru:complex:mo:pribrezhnyy-park",
+      "name": "Прибрежный Парк",
+      "location": {
+        "fias_id": "440f2362-da41-436b-929d-a3c19a4a7e8f"
+      },
+      "developer": "ООО СЗ Прибрежный Парк",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой комплекс в селе Ям городского округа Домодедово. Урбан-блок 6 получил разрешение на ввод в 2024 году, урбан-блоки 7 и 10 — в апреле 2026 года.",
+      "buildings": [
+        {
+          "number": "6.1",
+          "address": "Московская область, г.о. Домодедово, с. Ям, ЖК «Прибрежный Парк», корпус 6.1",
+          "commissioningDate": "2024-11-29"
+        },
+        {
+          "number": "6.2",
+          "address": "Московская область, г.о. Домодедово, с. Ям, ЖК «Прибрежный Парк», корпус 6.2",
+          "commissioningDate": "2024-11-29"
+        },
+        {
+          "number": "7.1",
+          "address": "Московская область, г.о. Домодедово, с. Ям, ЖК «Прибрежный Парк», корпус 7.1",
+          "commissioningDate": "2026-04-30"
+        },
+        {
+          "number": "7.2",
+          "address": "Московская область, г.о. Домодедово, с. Ям, ЖК «Прибрежный Парк», корпус 7.2",
+          "commissioningDate": "2026-04-30"
+        },
+        {
+          "number": "10.1",
+          "address": "Московская область, г.о. Домодедово, с. Ям, ЖК «Прибрежный Парк», корпус 10.1",
+          "commissioningDate": "2026-04-30"
+        },
+        {
+          "number": "10.2",
+          "address": "Московская область, г.о. Домодедово, с. Ям, ЖК «Прибрежный Парк», корпус 10.2",
+          "commissioningDate": "2026-04-30"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/15462923",
+        "https://minzhil.mosreg.ru/download/document/17025250",
+        "https://media.samolet.ru/invest_document/file/2021_Annual_Report_Rus.pdf"
+      ],
+      "notes": "Разрешения на ввод RU50-28-29992-2024, RU50-28-37680-2026 и RU50-28-37679-2026. Корпуса перечислены в наименованиях объектов в реестре."
+    },
+    {
+      "key": "ru:complex:mo:onegin-podolsk",
+      "name": "Онегин",
+      "location": {
+        "fias_id": "b22cf685-e391-42c8-aab5-a9aadb9193d4"
+      },
+      "developer": "ООО СЗ ГК Развитие",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой комплекс на Садовой улице в микрорайоне Красная Горка в Подольске. В проекте два многоквартирных корпуса.",
+      "buildings": [
+        {
+          "number": "1А",
+          "address": "Московская область, г. Подольск, Садовая улица, дом 3, корпус 1А"
+        }
+      ],
+      "sources": [
+        "https://onegin.rzv.ru/",
+        "https://rzv.ru/objects/v-realizatsii/onegin/",
+        "https://minzhil.mosreg.ru/sobytiya/novosti-ministerstva/v-podmoskove-stroyat-zhk-onegin",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55028",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55029"
+      ],
+      "notes": "Включён корпус, адрес которого прямо указан на сайте проекта. Точная дата ввода в реестре на дату сверки не установлена."
+    },
+    {
+      "key": "ru:complex:mo:grand-komfort",
+      "name": "Гранд Комфорт",
+      "location": {
+        "fias_id": "fd91f393-4820-437f-a50c-907e9856c374"
+      },
+      "developer": "ООО СЗ Зелёный сад — Премьер",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой комплекс на улице Гудкова в Жуковском на берегу Быковки. Строительство комплекса продолжается.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Московская область, г. Жуковский, улица Гудкова, ЖК «Гранд Комфорт», первая очередь",
+          "commissioningYear": 2026,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://www.green-garden.ru/catalog/zhukovsky/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/51560",
+        "https://gusn.mosreg.ru/sobytiya/novosti-ministerstva/detskii-sad-s-izostudiei-otkroetsya-v-zhukovskom-letom-2027-goda"
+      ],
+      "notes": "IV квартал 2026 года — плановый срок первого дома по странице застройщика."
+    },
+    {
+      "key": "ru:complex:mo:olimp-khotkovo",
+      "name": "Олимп",
+      "location": {
+        "fias_id": "6cdcecfe-4d41-426c-bac4-034348f7068b"
+      },
+      "developer": "ООО СЗ Энергия-9",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на улице Михеенко в Хотькове. Корпуса 4 и 5 введены в эксплуатацию в 2023 году, корпуса 6 и 7 — в 2024 году.",
+      "buildings": [
+        {
+          "number": "4",
+          "address": "Московская область, г. Хотьково, улица Михеенко, дом 25, корпус 4",
+          "commissioningDate": "2023-10-04"
+        },
+        {
+          "number": "5",
+          "address": "Московская область, г. Хотьково, улица Михеенко, дом 25, корпус 5",
+          "commissioningDate": "2023-10-04"
+        },
+        {
+          "number": "6",
+          "address": "Московская область, г. Хотьково, улица Михеенко, дом 25, корпус 6",
+          "commissioningDate": "2024-07-16"
+        },
+        {
+          "number": "7",
+          "address": "Московская область, г. Хотьково, улица Михеенко, дом 25, корпус 7",
+          "commissioningDate": "2024-07-16"
+        }
+      ],
+      "sources": [
+        "https://minzhil.mosreg.ru/download/document/15894751",
+        "https://minzhil.mosreg.ru/download/document/15462923",
+        "https://xn--80ae0bii.xn--p1ai/projects",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/47684"
+      ],
+      "notes": "Разрешения на ввод RU50-05-25105-2023 и RU50-05-28260-2024."
+    }
+  ]
+}

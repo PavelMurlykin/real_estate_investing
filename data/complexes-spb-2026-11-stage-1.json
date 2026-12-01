@@ -1,0 +1,195 @@
+{
+  "version": 2,
+  "metadata": {
+    "prepared_on": "2026-11-23",
+    "region": "Санкт-Петербург",
+    "region_code": "78",
+    "coverage": "Подтверждённые проекты из выборки Setl Group. Полнота по региону не установлена.",
+    "notes": [
+      "Фактические даты взяты из разрешений на ввод. Для строящихся корпусов указаны кварталы из карточек проектов.",
+      "ФИАС указывает Санкт-Петербург или Стрельну. Адреса площадок приведены в записях корпусов."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:spb:amber-club",
+      "name": "Amber Club",
+      "location": {
+        "fias_id": "c2deb16a-0330-4f05-821f-1d09c93331e6"
+      },
+      "developer": "ООО СЗ Остров Сити",
+      "real_estate_class": "Комфорт+",
+      "real_estate_type": "Новостройка",
+      "description": "Сданный жилой комплекс на Уральской улице Васильевского острова. Включает два жилых корпуса с подземными автостоянками.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Санкт-Петербург, Уральская улица, дом 25, строение 1",
+          "commissioningDate": "2024-12-04"
+        },
+        {
+          "number": "2",
+          "address": "Санкт-Петербург, Уральская улица, дом 23, строение 1",
+          "commissioningDate": "2024-12-04"
+        }
+      ],
+      "sources": [
+        "https://setlgroup.ru/projects/amber-club",
+        "https://setlgroup.ru/news/2714",
+        "https://4c2a0f87-603b-45cd-ae76-041fd66dd001.selstorage.ru/prod/media/b462c1bc-2c03-42d6-9f3c-9c71b1a813b2.pdf"
+      ],
+      "notes": "Ввод обоих жилых корпусов подтверждён разрешением 78-02-11-2024, раздел 3.1."
+    },
+    {
+      "key": "ru:complex:spb:astra-marine",
+      "name": "Astra Marine",
+      "location": {
+        "fias_id": "c2deb16a-0330-4f05-821f-1d09c93331e6"
+      },
+      "developer": "ООО СЗ Сэтл Стандарт",
+      "real_estate_class": "Комфорт+",
+      "real_estate_type": "Новостройка",
+      "description": "Сданный жилой комплекс на проспекте Обуховской Обороны в Невском районе, у берега Невы.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Санкт-Петербург, проспект Обуховской Обороны, дом 36, строение 1",
+          "commissioningDate": "2024-12-19"
+        }
+      ],
+      "sources": [
+        "https://setlgroup.ru/projects/astra-marine",
+        "https://4c2a0f87-603b-45cd-ae76-041fd66dd001.selstorage.ru/prod/media/bb06ce81-5dd9-4e23-81d1-19b5e204638f.pdf"
+      ],
+      "notes": "Номер корпуса указан в карточке застройщика. Ввод подтверждён разрешением 78-12-21-2024."
+    },
+    {
+      "key": "ru:complex:spb:prime-primorsky",
+      "name": "Прайм Приморский",
+      "location": {
+        "fias_id": "c2deb16a-0330-4f05-821f-1d09c93331e6"
+      },
+      "developer": "ООО СЗ Новый стиль",
+      "real_estate_class": "Комфорт+",
+      "real_estate_type": "Новостройка",
+      "description": "Сданный жилой комплекс на Парашютной улице в Приморском районе, рядом с Шуваловским карьером.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Санкт-Петербург, Парашютная улица, дом 77, корпус 1, строение 1",
+          "commissioningDate": "2025-10-06"
+        },
+        {
+          "number": "2",
+          "address": "Санкт-Петербург, Парашютная улица, ЖК «Прайм Приморский», корпус 2",
+          "commissioningDate": "2025-10-06"
+        },
+        {
+          "number": "3",
+          "address": "Санкт-Петербург, Парашютная улица, ЖК «Прайм Приморский», корпус 3",
+          "commissioningDate": null
+        }
+      ],
+      "sources": [
+        "https://www.setlgroup.ru/projects/praim-primorskii",
+        "https://www.setlgroup.ru/news/2908",
+        "https://4c2a0f87-603b-45cd-ae76-041fd66dd001.selstorage.ru/prod/media/98969708-793f-4ac1-a861-bccdf62fc797.pdf"
+      ],
+      "notes": "Разрешение 78-15-21-2025 подтверждает ввод корпусов 1 и 2. Корпус 3 отмечен сданным в карточке проекта, дата разрешения требует отдельной проверки."
+    },
+    {
+      "key": "ru:complex:spb:aristokrat",
+      "name": "Аристократ",
+      "location": {
+        "fias_id": "c2deb16a-0330-4f05-821f-1d09c93331e6"
+      },
+      "developer": "Setl Group",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой комплекс на 26-й линии Васильевского острова. Проект предусматривает клуб резидентов и благоустройство территории у Масляного канала.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Санкт-Петербург, 26-я линия Васильевского острова, ЖК «Аристократ», корпус 1",
+          "commissioningYear": 2030,
+          "commissioningQuarter": 2
+        },
+        {
+          "number": "3",
+          "address": "Санкт-Петербург, 26-я линия Васильевского острова, ЖК «Аристократ», корпус 3",
+          "commissioningYear": 2030,
+          "commissioningQuarter": 2
+        },
+        {
+          "number": "4",
+          "address": "Санкт-Петербург, 26-я линия Васильевского острова, ЖК «Аристократ», корпус 4",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 2
+        }
+      ],
+      "sources": [
+        "https://www.setlgroup.ru/projects/aristokrat"
+      ],
+      "notes": "Плановые кварталы и номера корпусов взяты из раздела «Сроки сдачи». Адреса обозначают площадку строительства."
+    },
+    {
+      "key": "ru:complex:spb:crystal-hall",
+      "name": "Кристалл Холл",
+      "location": {
+        "fias_id": "c2deb16a-0330-4f05-821f-1d09c93331e6"
+      },
+      "developer": "Setl Group",
+      "real_estate_class": "Элит",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой комплекс на Рижском проспекте в Адмиралтейском районе. Проект совмещает реконструкцию зданий и новое строительство.",
+      "buildings": [
+        {
+          "number": "2",
+          "address": "Санкт-Петербург, Рижский проспект, дом 26, литера Б, ЖК «Кристалл Холл», корпус 2",
+          "commissioningYear": 2030,
+          "commissioningQuarter": 2
+        }
+      ],
+      "sources": [
+        "https://www.setlgroup.ru/projects/crystal-hall",
+        "https://www.setlgroup.ru/news/13298"
+      ],
+      "notes": "Класс застройщика «Премиум» соответствует категории «Элит» в справочнике приложения. Квартал ввода корпуса 2 плановый."
+    },
+    {
+      "key": "ru:complex:spb:setl-palace",
+      "name": "Сэтл Дворцовый",
+      "location": {
+        "fias_id": "3eece910-1326-4602-aa21-e4ee117275ad"
+      },
+      "developer": "Setl Group",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой комплекс в посёлке Стрельна Петродворцового района Санкт-Петербурга.",
+      "buildings": [
+        {
+          "number": "1.2",
+          "address": "Санкт-Петербург, посёлок Стрельна, ЖК «Сэтл Дворцовый», корпус 1.2",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 2
+        },
+        {
+          "number": "1.3",
+          "address": "Санкт-Петербург, посёлок Стрельна, ЖК «Сэтл Дворцовый», корпус 1.3",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 2
+        },
+        {
+          "number": "1.4",
+          "address": "Санкт-Петербург, посёлок Стрельна, ЖК «Сэтл Дворцовый», корпус 1.4",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 2
+        }
+      ],
+      "sources": [
+        "https://www.setlgroup.ru/projects/setl-palace"
+      ],
+      "notes": "Включены корпуса, для которых застройщик опубликовал плановый срок сдачи."
+    }
+  ]
+}

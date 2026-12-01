@@ -1,0 +1,411 @@
+{
+  "version": 2,
+  "metadata": {
+    "prepared_on": "2026-11-25",
+    "region": "Ленинградская область",
+    "coverage": "Дополнительная сверка отсутствующих в каталоге ЖК с ЕИСЖС и региональным реестром разрешений. Подтверждены ввод с 2020 года или стадия строительства.",
+    "source_registries": [
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/",
+      "https://xn--80az8a.xn--d1aqf.xn--p1ai/"
+    ],
+    "notes": [
+      "Включены только проверенные дома. Плановые сроки строящихся домов указаны кварталом.",
+      "Разрешения относятся к отдельным домам или очередям. Всего в каталоге создаётся одна карточка на ЖК."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:lo:tri-kita-2",
+      "name": "Три Кита 2",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Бригантина",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Вторая очередь жилого комплекса в Мурино. В реестре ввода указано пять корпусов.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, Мурино, Петровский бульвар, дом 2, корпус 1",
+          "commissioningDate": "2020-03-27"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, Мурино, Екатерининская улица, дом 8, корпус 1",
+          "commissioningDate": "2020-03-27"
+        },
+        {
+          "number": "3",
+          "address": "Ленинградская область, Мурино, Екатерининская улица, дом 8, корпус 2",
+          "commissioningDate": "2020-03-27"
+        },
+        {
+          "number": "4",
+          "address": "Ленинградская область, Мурино, Петровский бульвар, дом 2, корпус 3",
+          "commissioningDate": "2020-03-27"
+        },
+        {
+          "number": "5",
+          "address": "Ленинградская область, Мурино, Петровский бульвар, дом 2, корпус 2",
+          "commissioningDate": "2020-03-27"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/26434",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/"
+      ],
+      "notes": "Разрешение на ввод 47-RU47504307-19-2014 от 27.03.2020."
+    },
+    {
+      "key": "ru:complex:lo:urbanist",
+      "name": "Урбанист",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Стройтек",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс у Ручьёвского проспекта и Екатерининской улицы. Подтверждены корпуса из нескольких этапов строительства.",
+      "buildings": [
+        {
+          "number": "Ручьёвский 6",
+          "address": "Ленинградская область, Мурино, Ручьёвский проспект, дом 6",
+          "commissioningDate": "2023-02-20"
+        },
+        {
+          "number": "Екатерининская 19",
+          "address": "Ленинградская область, Мурино, Екатерининская улица, дом 19",
+          "commissioningDate": "2023-11-22"
+        },
+        {
+          "number": "Шувалова 38",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 38",
+          "commissioningDate": "2026-06-24"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/21141",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/21140",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/",
+        "https://www.fotografdom.ru/upload/iblock/15d/gt9sq168chzsj4lct2gcftomb5aktth6.pdf"
+      ],
+      "notes": "Разрешения на ввод 47-07-019-2023, 47-07-140-2023, 47-07-043-2026. Очереди объединены в одну карточку."
+    },
+    {
+      "key": "ru:complex:lo:lampo",
+      "name": "Лампо",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО СЗ Петрострой-Мурино",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс у Графской и Екатерининской улиц. Жилые корпуса подтверждены двумя разрешениями на ввод 2024 года.",
+      "buildings": [
+        {
+          "number": "Графская 6к4",
+          "address": "Ленинградская область, Мурино, Графская улица, дом 6, корпус 4",
+          "commissioningDate": "2024-03-26"
+        },
+        {
+          "number": "Графская 6к3",
+          "address": "Ленинградская область, Мурино, Графская улица, дом 6, корпус 3",
+          "commissioningDate": "2024-03-26"
+        },
+        {
+          "number": "Графская 6к1",
+          "address": "Ленинградская область, Мурино, Графская улица, дом 6, корпус 1",
+          "commissioningDate": "2024-07-03"
+        },
+        {
+          "number": "Екатерининская 11",
+          "address": "Ленинградская область, Мурино, Екатерининская улица, дом 11",
+          "commissioningDate": "2024-07-03"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://lampo.spb.ru/"
+      ],
+      "notes": "Разрешения на ввод 47-07-017-2024 и 47-07-049-2024."
+    },
+    {
+      "key": "ru:complex:lo:veter-peremen-2",
+      "name": "Ветер перемен 2",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "developer": "ООО СЗ Норд-Вест Констант",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в восточной части Новоселья. Дом на Петропавловской улице введён в эксплуатацию в 2024 году.",
+      "buildings": [
+        {
+          "number": "70",
+          "address": "Ленинградская область, Новоселье, Петропавловская улица, дом 13",
+          "commissioningDate": "2024-08-09"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://novis.pro/spb/novostroiki/veter_peremen-2/about"
+      ],
+      "notes": "Разрешение на ввод 47-14-068-2024 от 09.08.2024. Корпус 70."
+    },
+    {
+      "key": "ru:complex:lo:rzhevskiy-park",
+      "name": "Ржевский парк",
+      "location": {
+        "fias_id": "e5c62df7-a3cb-457e-872c-995db0a25e44"
+      },
+      "developer": "ООО СЗ ЛСР. ЛО",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в посёлке Ковалево. В файл включены корпуса первой очереди, подтверждённые реестром ввода.",
+      "buildings": [
+        {
+          "number": "1к1",
+          "address": "Ленинградская область, Ковалево, улица Александра Разгонина, дом 1, корпус 1",
+          "commissioningDate": "2025-05-15"
+        },
+        {
+          "number": "1к2",
+          "address": "Ленинградская область, Ковалево, улица Александра Разгонина, дом 1, корпус 2",
+          "commissioningDate": "2025-05-15"
+        },
+        {
+          "number": "1к3",
+          "address": "Ленинградская область, Ковалево, улица Александра Разгонина, дом 1, корпус 3",
+          "commissioningDate": "2025-05-15"
+        },
+        {
+          "number": "2к1",
+          "address": "Ленинградская область, Ковалево, улица Александра Разгонина, дом 2, корпус 1",
+          "commissioningDate": "2025-05-15"
+        },
+        {
+          "number": "2к2",
+          "address": "Ленинградская область, Ковалево, улица Александра Разгонина, дом 2, корпус 2",
+          "commissioningDate": "2025-05-15"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/68435",
+        "https://zhk-lsr-rzhevskiy-park-spb-i.cian.ru/"
+      ],
+      "notes": "Разрешение на ввод 47-07-018-2025 от 15.05.2025. Другие очереди есть в ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:enfield",
+      "name": "Энфилд",
+      "location": {
+        "fias_id": "7db77c8e-fb17-4f25-999b-95732a3baef5"
+      },
+      "developer": "ООО Арсенал-10",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в Буграх. Подтверждены два введённых дома на Чайной улице.",
+      "buildings": [
+        {
+          "number": "Чайная 2",
+          "address": "Ленинградская область, Бугры, Чайная улица, дом 2",
+          "commissioningDate": "2022-12-30"
+        },
+        {
+          "number": "Чайная 4",
+          "address": "Ленинградская область, Бугры, Чайная улица, дом 4",
+          "commissioningDate": "2023-09-22"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/47500",
+        "https://arsenalservice.com/chaynaya-d2"
+      ],
+      "notes": "Разрешения на ввод 47-07-068-2022 и 47-07-106-2023."
+    },
+    {
+      "key": "ru:complex:lo:id-murino-2",
+      "name": "iD Murino II",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО СЗ Евроинвест Мурино",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал на Романовской улице и улице Шувалова. Подтверждены три введённых дома.",
+      "buildings": [
+        {
+          "number": "Романовская 2",
+          "address": "Ленинградская область, Мурино, Романовская улица, дом 2",
+          "commissioningDate": "2023-02-01"
+        },
+        {
+          "number": "5",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 39/21",
+          "commissioningDate": "2024-03-22"
+        },
+        {
+          "number": "7",
+          "address": "Ленинградская область, Мурино, Романовская улица, дом 4",
+          "commissioningDate": "2024-11-11"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://zhk-id-murino-ii-spb-i.cian.ru/genplan/",
+        "https://eid.spb.ru/assets/buklet_ID_murino2_7.pdf"
+      ],
+      "notes": "Разрешения на ввод 47-07-006-2023, 47-07-016-2024, 47-07-096-2024."
+    },
+    {
+      "key": "ru:complex:lo:id-murino-3",
+      "name": "iD Murino III",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО СЗ Евроинвест Лаврики",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в западной части Мурино. Дом на Романовской улице введён в эксплуатацию в марте 2026 года.",
+      "buildings": [
+        {
+          "number": "Романовская 21",
+          "address": "Ленинградская область, Мурино, Романовская улица, дом 21",
+          "commissioningDate": "2026-03-03"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/",
+        "https://idmurino3.ru/"
+      ],
+      "notes": "Разрешение на ввод 47-07-015-2026 от 03.03.2026."
+    },
+    {
+      "key": "ru:complex:lo:yaanila-forest",
+      "name": "Янила Форест",
+      "location": {
+        "fias_id": "6434dbe8-6886-48f7-8ce3-3a90288fc28f"
+      },
+      "developer": "ООО СЗ ЛСТ Девелопмент",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой квартал в Янино-1. Для указанного дома в ЕИСЖС указан срок ввода в III квартале 2028 года.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 69125",
+          "address": "Ленинградская область, Янино-1, ЖК «Янила Форест», дом ЕИСЖС 69125",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 3
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/69125",
+        "https://jaanila-forest.ru/"
+      ],
+      "notes": "Указан идентификатор строящегося дома. Адрес квартала указан по материалам застройщика."
+    },
+    {
+      "key": "ru:complex:lo:schastye-2",
+      "name": "Счастье 2.0",
+      "location": {
+        "fias_id": "ee598bbe-20c2-46f3-9e1a-13cfef927346"
+      },
+      "developer": "ООО СЗ ЛенСтройГрад",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Малоэтажный жилой квартал в Фёдоровском. Подтверждены введённые корпуса первой и третьей очередей.",
+      "buildings": [
+        {
+          "number": "1-1",
+          "address": "Ленинградская область, Фёдоровское, Счастливая улица, дом 3, корпус 1",
+          "commissioningDate": "2022-07-27"
+        },
+        {
+          "number": "1-2",
+          "address": "Ленинградская область, Фёдоровское, Счастливая улица, дом 3, корпус 2",
+          "commissioningDate": "2022-07-27"
+        },
+        {
+          "number": "1-3",
+          "address": "Ленинградская область, Фёдоровское, Счастливая улица, дом 3, корпус 3",
+          "commissioningDate": "2022-07-27"
+        },
+        {
+          "number": "3-1",
+          "address": "Ленинградская область, Фёдоровское, Счастливая улица, дом 5, корпус 1",
+          "commissioningDate": "2024-12-24"
+        },
+        {
+          "number": "3-2",
+          "address": "Ленинградская область, Фёдоровское, Счастливая улица, дом 5, корпус 2",
+          "commissioningDate": "2024-12-24"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://www.novostroy-spb.ru/baza/mjk_schaste_20"
+      ],
+      "notes": "Разрешения на ввод 47-RU47517108-066К-2020 от 27.07.2022 и 47-26-123-2024 от 24.12.2024."
+    },
+    {
+      "key": "ru:complex:lo:lendler",
+      "name": "Лендлер",
+      "location": {
+        "fias_id": "98cd19c4-e172-4fa3-a81d-7caedeec669b"
+      },
+      "developer": "ООО СЗ Аметист",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой комплекс рядом с Центральной и Австрийской улицами. В ЕИСЖС для дома указан срок ввода в I квартале 2028 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, Кудрово, Австрийская улица, ЖК «Лендлер», корпус 1",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 1
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/67738",
+        "https://lendler.ru/"
+      ],
+      "notes": "Дом ЕИСЖС 67738. В файле указан строительный адрес."
+    },
+    {
+      "key": "ru:complex:lo:aviator",
+      "name": "Авиатор",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Максима",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс у Ручьёвского проспекта. Включён корпус 7, введённый в эксплуатацию в ноябре 2022 года.",
+      "buildings": [
+        {
+          "number": "7",
+          "address": "Ленинградская область, Мурино, проспект Авиаторов Балтики, дом 25",
+          "commissioningDate": "2022-11-09"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/19193",
+        "https://mavis.ru/about/news/isg-mavis-zanyala-2-e-mesto-po-obemu-vvoda-zhilya-v-lenoblasti-v-2022-godu/"
+      ],
+      "notes": "Дата и адрес из регионального реестра и карточки ЕИСЖС 19193. Номер разрешения в источниках отличается по коду района."
+    }
+  ]
+}

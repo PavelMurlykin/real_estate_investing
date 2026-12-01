@@ -1,0 +1,122 @@
+{
+  "version": 2,
+  "metadata": {
+    "region": "Московская область",
+    "prepared_on": "2026-11-25",
+    "coverage": "Жилые комплексы, подтверждённые итоговой сверкой и отсутствовавшие в каталоге RealtyFlow.",
+    "source_registries": [
+      "https://xn--80az8a.xn--d1aqf.xn--p1ai/",
+      "https://minzhil.mosreg.ru/dokumenty/gosudarstvennye-uslugi/vydannye-razresheniya"
+    ],
+    "notes": [
+      "Партия содержит корпуса, по которым удалось подтвердить ввод с 2020 года или текущее строительство.",
+      "Точные даты ввода взяты из разрешений. Плановые сроки указаны кварталом при наличии актуального подтверждения."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:mo:ilinoys",
+      "name": "Ильинойс",
+      "location": {
+        "fias_id": "63fcf18a-365e-451f-baee-8d09ac50b773"
+      },
+      "developer": "ООО СЗ Оферта",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Красногорске, в Ильинском тупике.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Московская область, Красногорск, Ильинский тупик, ЖК «Ильинойс», жилой дом № 1",
+          "commissioningDate": "2024-10-22"
+        },
+        {
+          "number": "2",
+          "address": "Московская область, Красногорск, Ильинский тупик, ЖК «Ильинойс», жилой дом № 2",
+          "commissioningDate": "2025-12-25"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44515",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/51416",
+        "https://granelle.ru/press/news/gk-granel-sdala-v-ekspluataciyu-zhiloj-dom-2-zhk-ilinojs/",
+        "https://minzhil.mosreg.ru/download/document/15462923",
+        "https://minzhil.mosreg.ru/download/document/16260652"
+      ],
+      "notes": "Даты ввода по разрешениям RU50-11-29488-2024 и RU50-11-36067-2025."
+    },
+    {
+      "key": "ru:complex:mo:serebritsa",
+      "name": "Серебрица",
+      "location": {
+        "fias_id": "63fcf18a-365e-451f-baee-8d09ac50b773"
+      },
+      "developer": "ООО СЗ Опалиха-Сити",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в микрорайоне Опалиха города Красногорска.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Московская область, Красногорск, микрорайон Опалиха, ЖК «Серебрица», корпус 1",
+          "commissioningDate": "2022-06-15"
+        },
+        {
+          "number": "5",
+          "address": "Московская область, Красногорск, микрорайон Опалиха, ЖК «Серебрица», корпус 5",
+          "commissioningDate": "2022-06-15"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/31791",
+        "https://city21.ru/news/korpusa-vtoroj-ocheredi-minipolisa-serebricza-poluchili-razreshenie-na-vvod-v-ekspluatacziyu/",
+        "https://minzhil.mosreg.ru/download/document/12827983"
+      ],
+      "notes": "Разрешение RU50-11-21699-2022 относится к двум жилым корпусам."
+    },
+    {
+      "key": "ru:complex:mo:rafinad",
+      "name": "Рафинад",
+      "location": {
+        "fias_id": "d76255c8-3173-4db5-a39b-badd3ebdf851"
+      },
+      "developer": "ООО СЗ Рафинад-Сити",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в квартале Свистуха городского округа Химки.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Московская область, городской округ Химки, город Химки, квартал Свистуха, дом 1",
+          "commissioningDate": "2023-03-23"
+        },
+        {
+          "number": "2",
+          "address": "Московская область, городской округ Химки, город Химки, квартал Свистуха, дом 2",
+          "commissioningDate": "2023-03-23"
+        },
+        {
+          "number": "3",
+          "address": "Московская область, городской округ Химки, город Химки, квартал Свистуха, дом 3",
+          "commissioningDate": "2023-03-23"
+        },
+        {
+          "number": "4",
+          "address": "Московская область, городской округ Химки, город Химки, квартал Свистуха, дом 4",
+          "commissioningDate": "2023-03-23"
+        },
+        {
+          "number": "5",
+          "address": "Московская область, городской округ Химки, город Химки, квартал Свистуха, дом 5",
+          "commissioningDate": "2023-03-23"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/34071",
+        "https://dom-rafinad.ru/upload/iblock/5fe/9qi6thrx1jkml8k3oif3s1n8d1un46m8.pdf",
+        "https://minzhil.mosreg.ru/download/document/15894751"
+      ],
+      "notes": "Почтовые номера и даты ввода пяти многоквартирных домов по разрешению RU50-10-23564-2023."
+    }
+  ]
+}

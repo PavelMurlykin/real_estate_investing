@@ -1,0 +1,581 @@
+{
+  "version": 2,
+  "metadata": {
+    "region": "Ленинградская область",
+    "prepared_on": "2026-11-25",
+    "coverage": "Дополнительная выборка жилых комплексов класса «Типовой» по ЕИСЖС и региональному реестру выданных разрешений.",
+    "source_registries": [
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+    ],
+    "notes": [
+      "Подтверждённые разрешения относятся к перечисленным корпусам. Идентификация ЖК выполнена по наименованиям, застройщикам и адресам."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:lo:vysshiy-pilotazh-3",
+      "name": "Высший пилотаж 3",
+      "location": {
+        "fias_id": "d193a2f8-4ea1-406a-ba9a-698ae19caeb7"
+      },
+      "developer": "ООО «Специализированный застройщик „Лидер“»",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный дом в микрорайоне Аэродром. Введён в марте 2022 года.",
+      "buildings": [
+        {
+          "number": "5/18",
+          "address": "Ленинградская область, Гатчина, бульвар Авиаторов, дом 5/18",
+          "commissioningDate": "2022-03-10"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/38781",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+        "https://3.xn--80adlciagfn4aivt1fzb.xn--p1ai/docs/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/единый-реестр-застройщиков/застройщик/6153"
+      ],
+      "notes": "Разрешение на ввод 47-RU47506102-109К-2018. ИНН застройщика 7805378503, ОГРН 1057812388380. Класс по ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:vysshiy-pilotazh-2",
+      "name": "Высший пилотаж 2",
+      "location": {
+        "fias_id": "d193a2f8-4ea1-406a-ba9a-698ae19caeb7"
+      },
+      "developer": "ООО «Специализированный застройщик „Лидер“»",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный дом на бульваре Авиаторов. Введён в сентябре 2021 года.",
+      "buildings": [
+        {
+          "number": "9",
+          "address": "Ленинградская область, Гатчина, бульвар Авиаторов, дом 9",
+          "commissioningDate": "2021-09-02"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/34956",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/"
+      ],
+      "notes": "Разрешение на ввод 47-RU47506102-111К-2018. Самостоятельный проект в ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:kudrovskiy-park",
+      "name": "Кудровский парк",
+      "location": {
+        "fias_id": "98cd19c4-e172-4fa3-a81d-7caedeec669b"
+      },
+      "developer": "ООО СЗ Экстраград (ПИК)",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный жилой комплекс на Центральной улице. Подтверждён ввод в 2023 году.",
+      "buildings": [
+        {
+          "number": "Центральная 8",
+          "address": "Ленинградская область, Кудрово, Центральная улица, дом 8",
+          "commissioningDate": "2023-04-28"
+        },
+        {
+          "number": "Центральная 8к1",
+          "address": "Ленинградская область, Кудрово, Центральная улица, дом 8, корпус 1",
+          "commissioningDate": "2023-04-28"
+        },
+        {
+          "number": "Центральная 30к1",
+          "address": "Ленинградская область, Кудрово, Центральная улица, дом 30, корпус 1",
+          "commissioningDate": "2023-12-12"
+        },
+        {
+          "number": "Центральная 30к2",
+          "address": "Ленинградская область, Кудрово, Центральная улица, дом 30, корпус 2",
+          "commissioningDate": "2023-12-12"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/40229",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/46346",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/"
+      ],
+      "notes": "Разрешения на ввод 47-07-036-2023 и 47-07-153-2023."
+    },
+    {
+      "key": "ru:complex:lo:parkland",
+      "name": "ПаркЛэнд",
+      "location": {
+        "fias_id": "98cd19c4-e172-4fa3-a81d-7caedeec669b"
+      },
+      "developer": "ООО ТИН Групп",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный дом на Пражской улице. Введён в октябре 2020 года.",
+      "buildings": [
+        {
+          "number": "4",
+          "address": "Ленинградская область, Кудрово, Пражская улица, дом 4",
+          "commissioningDate": "2020-10-08"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/7941",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/"
+      ],
+      "notes": "Разрешение на ввод 47-RU47504109-069К-2017."
+    },
+    {
+      "key": "ru:complex:lo:moy-mir",
+      "name": "Мой мир",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Мурино 117",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Три жилых корпуса на Воронцовском бульваре. Введены по одному разрешению в марте 2022 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, Мурино, Воронцовский бульвар, дом 21, корпус 3",
+          "commissioningDate": "2022-03-30"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, Мурино, Воронцовский бульвар, дом 21, корпус 2",
+          "commissioningDate": "2022-03-30"
+        },
+        {
+          "number": "3",
+          "address": "Ленинградская область, Мурино, Воронцовский бульвар, дом 21, корпус 1",
+          "commissioningDate": "2022-03-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/33328",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/33329",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-RU47504307-187К-2016."
+    },
+    {
+      "key": "ru:complex:lo:territoriya",
+      "name": "Территория",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Янтарь",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс у улицы Шувалова. Включены два корпуса первого этапа с подтверждённым вводом в июле 2022 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 18/8",
+          "commissioningDate": "2022-07-25"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 20, корпус 1",
+          "commissioningDate": "2022-07-25"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/37312",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/37313",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/"
+      ],
+      "notes": "Разрешение на ввод первого этапа 47-RU47504307-34-2014. ЕИСЖС подтверждает название и класс проекта."
+    },
+    {
+      "key": "ru:complex:lo:tsveta-radugi",
+      "name": "Цвета Радуги",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Максима",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на улице Шувалова. Региональный реестр подтверждает ввод четырёх домов в 2020–2022 годах.",
+      "buildings": [
+        {
+          "number": "46",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 46",
+          "commissioningDate": "2020-03-18"
+        },
+        {
+          "number": "44",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 44",
+          "commissioningDate": "2020-07-24"
+        },
+        {
+          "number": "42",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 42",
+          "commissioningDate": "2021-11-30"
+        },
+        {
+          "number": "40",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 40",
+          "commissioningDate": "2022-06-15"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/23136",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/"
+      ],
+      "notes": "В реестре один номер 47-RU47504307-101-2014 приведён для нескольких домов с отдельными датами ввода."
+    },
+    {
+      "key": "ru:complex:lo:novo-antropshino",
+      "name": "Ново-Антропшино",
+      "location": {
+        "fias_id": "459dca99-04ff-44fb-af9f-7e2100ec28ac"
+      },
+      "developer": "ООО СЗ СЗЛК-Юг",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в массиве Ижора города Коммунар. Подтверждены три дома и очереди ввода с 2023 года.",
+      "buildings": [
+        {
+          "number": "Участок 4",
+          "address": "Ленинградская область, Коммунар, массив Ижора, участок 4, ЖК «Ново-Антропшино»",
+          "commissioningDate": "2023-02-20"
+        },
+        {
+          "number": "Ново-Антропшинская 3",
+          "address": "Ленинградская область, Коммунар, Ново-Антропшинская улица, дом 3",
+          "commissioningDate": "2024-02-09"
+        },
+        {
+          "number": "Самойловская 2",
+          "address": "Ленинградская область, Коммунар, Самойловская улица, дом 2",
+          "commissioningDate": "2025-08-04"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44019",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44022",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/53945",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Разрешения 47-24-020-2023, 47-24-008-2024 и 47-24-042-2025. Разрешение для дома на Самойловской улице выдано ООО СЗ СЗЛК-Ижора."
+    },
+    {
+      "key": "ru:complex:lo:novoe-gorelovo",
+      "name": "Новое Горелово",
+      "location": {
+        "fias_id": "d0433df5-fa04-4c32-8baa-52739c09f235"
+      },
+      "developer": "ООО СЗ Лиговский канал",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный жилой квартал в Новогорелово. Включены дома, введённые в 2021–2022 годах.",
+      "buildings": [
+        {
+          "number": "10/6",
+          "address": "Ленинградская область, Новогорелово, бульвар Десантника Вадима Чугунова, дом 10/6",
+          "commissioningDate": "2021-03-16"
+        },
+        {
+          "number": "17/2",
+          "address": "Ленинградская область, Новогорелово, улица Современников, дом 17/2",
+          "commissioningDate": "2021-07-30"
+        },
+        {
+          "number": "17к1",
+          "address": "Ленинградская область, Новогорелово, улица Современников, дом 17, корпус 1",
+          "commissioningDate": "2021-12-28"
+        },
+        {
+          "number": "15к3",
+          "address": "Ленинградская область, Новогорелово, улица Современников, дом 15, корпус 3",
+          "commissioningDate": "2022-11-11"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/36441",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/"
+      ],
+      "notes": "Разрешения 47-RU47511104-116К-2017, 47-RU47511104-043К-2019, 47-RU47511104-062К-2020 и 47-14-023-2022."
+    },
+    {
+      "key": "ru:complex:lo:veter-peremen",
+      "name": "Ветер перемен",
+      "location": {
+        "fias_id": "d0433df5-fa04-4c32-8baa-52739c09f235"
+      },
+      "developer": "ООО Интер Альянс",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный жилой комплекс в Новогорелово. Включены введённые в эксплуатацию дома на бульваре Десантника Вадима Чугунова и улице Современников.",
+      "buildings": [
+        {
+          "number": "Бульвар 7",
+          "address": "Ленинградская область, Новогорелово, бульвар Десантника Вадима Чугунова, дом 7",
+          "commissioningDate": "2020-01-10"
+        },
+        {
+          "number": "Бульвар 5",
+          "address": "Ленинградская область, Новогорелово, бульвар Десантника Вадима Чугунова, дом 5",
+          "commissioningDate": "2020-12-01"
+        },
+        {
+          "number": "5.1",
+          "address": "Ленинградская область, Новогорелово, улица Современников, дом 1, корпус 1",
+          "commissioningDate": "2022-07-26"
+        },
+        {
+          "number": "5.2",
+          "address": "Ленинградская область, Новогорелово, улица Современников, дом 1, корпус 2",
+          "commissioningDate": "2022-07-26"
+        },
+        {
+          "number": "5.3",
+          "address": "Ленинградская область, Новогорелово, улица Современников, дом 1, корпус 3",
+          "commissioningDate": "2022-07-26"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/10417",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/32286",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/36954",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/36956",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/"
+      ],
+      "notes": "Разрешения 47-RU47511302-43-2014, 47-RU47511104-084К-2018 и 47-RU47511104-083К-2018."
+    },
+    {
+      "key": "ru:complex:lo:severnyy-vals",
+      "name": "Северный вальс",
+      "location": {
+        "fias_id": "c70a5280-c482-4f6e-801a-cdd6851eab50"
+      },
+      "developer": "ООО Петрострой",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Три корпуса на шоссе Дорога Жизни. Введены в эксплуатацию в 2021–2024 годах.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, Всеволожск, шоссе Дорога Жизни, дом 7, корпус 1",
+          "commissioningDate": "2021-09-08"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, Всеволожск, шоссе Дорога Жизни, дом 7, корпус 2",
+          "commissioningDate": "2023-02-21"
+        },
+        {
+          "number": "3",
+          "address": "Ленинградская область, Всеволожск, шоссе Дорога Жизни, дом 7, корпус 3",
+          "commissioningDate": "2024-06-28"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/30528",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/30530",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/"
+      ],
+      "notes": "Разрешения 47-RU47504101-134К-2015, 47-07-021-2023 и 47-07-047-2024. Номер для третьего корпуса взят из регионального реестра."
+    },
+    {
+      "key": "ru:complex:lo:chistyy-ruchey",
+      "name": "Чистый ручей",
+      "location": {
+        "fias_id": "79b806cd-e36c-48fc-b82c-8cbb5cfd9450"
+      },
+      "developer": "ООО Петрострой",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Центральной улице в Сертолово-1. Подтверждён ввод двух корпусов в 2021 и 2023 годах.",
+      "buildings": [
+        {
+          "number": "4",
+          "address": "Ленинградская область, Сертолово, микрорайон Сертолово-1, Центральная улица, дом 14, корпус 4",
+          "commissioningDate": "2021-03-31"
+        },
+        {
+          "number": "5 по проекту",
+          "address": "Ленинградская область, Сертолово, микрорайон Сертолово-1, Центральная улица, дом 14, корпус 3",
+          "commissioningDate": "2023-02-06"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/30854",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/30855",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/"
+      ],
+      "notes": "Разрешения 47-RU47504107-129К-2016 и 47-08-008-2023. Номер корпуса по проекту отличается от номера в почтовом адресе."
+    },
+    {
+      "key": "ru:complex:lo:zemlyanino",
+      "name": "ЗемлЯнино",
+      "location": {
+        "fias_id": "6434dbe8-6886-48f7-8ce3-3a90288fc28f"
+      },
+      "developer": "ООО ПАТРИОТ-Северо-Запад",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Комплекс малоэтажных многоквартирных домов на Голландской улице. Подтверждён ввод шести корпусов.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, Янино-1, Голландская улица, дом 15, корпус 1",
+          "commissioningDate": "2021-02-19"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, Янино-1, Голландская улица, дом 15, корпус 2",
+          "commissioningDate": "2021-02-19"
+        },
+        {
+          "number": "3",
+          "address": "Ленинградская область, Янино-1, Голландская улица, дом 15, корпус 3",
+          "commissioningDate": "2021-02-19"
+        },
+        {
+          "number": "4",
+          "address": "Ленинградская область, Янино-1, Голландская улица, дом 15, корпус 4",
+          "commissioningDate": "2021-02-19"
+        },
+        {
+          "number": "5",
+          "address": "Ленинградская область, Янино-1, Голландская улица, дом 15, корпус 5",
+          "commissioningDate": "2021-02-19"
+        },
+        {
+          "number": "6",
+          "address": "Ленинградская область, Янино-1, Голландская улица, дом 15, корпус 6",
+          "commissioningDate": "2021-02-19"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/3945",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/"
+      ],
+      "notes": "Разрешение на ввод 47-RU47504303-078К-2016."
+    },
+    {
+      "key": "ru:complex:lo:italyanskiy-kvartal",
+      "name": "Итальянский квартал",
+      "location": {
+        "fias_id": "b2fa82b5-f00b-4565-8e86-e319e1e6e6ca"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на шоссе Дорога Жизни в посёлке Романовка. Два дома введены в августе 2024 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, Романовка, шоссе Дорога Жизни, дом 145, корпус 1",
+          "commissioningDate": "2024-08-01"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, Романовка, шоссе Дорога Жизни, дом 145, корпус 2",
+          "commissioningDate": "2024-08-01"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17796",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-07-062-2024."
+    },
+    {
+      "key": "ru:complex:lo:tandem",
+      "name": "Тандем",
+      "location": {
+        "fias_id": "9441a644-199e-4172-9234-9ad6658c7d5a"
+      },
+      "developer": "ООО СЗ Арманд",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Западном проезде. Два корпуса введены в декабре 2024 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, имени Свердлова, Западный проезд, дом 10/1, корпус 1",
+          "commissioningDate": "2024-12-18"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, имени Свердлова, Западный проезд, дом 10/1, корпус 2",
+          "commissioningDate": "2024-12-18"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/34356",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-07-116-2024."
+    },
+    {
+      "key": "ru:complex:lo:rubezh",
+      "name": "Рубеж",
+      "location": {
+        "fias_id": "9441a644-199e-4172-9234-9ad6658c7d5a"
+      },
+      "developer": "ООО СЗ Альтернатива",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный дом в Западном проезде. Введён в ноябре 2025 года.",
+      "buildings": [
+        {
+          "number": "16",
+          "address": "Ленинградская область, имени Свердлова, Западный проезд, дом 16",
+          "commissioningDate": "2025-11-24"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/50031",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Разрешение на ввод 47-07-087-2025."
+    },
+    {
+      "key": "ru:complex:lo:yaninskiy-kaskad",
+      "name": "Янинский каскад",
+      "location": {
+        "fias_id": "6434dbe8-6886-48f7-8ce3-3a90288fc28f"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Янино-1. Подтверждён ввод домов на Кольцевой улице и 7-й Линии.",
+      "buildings": [
+        {
+          "number": "Кольцевая 12",
+          "address": "Ленинградская область, Янино-1, Кольцевая улица, дом 12",
+          "commissioningDate": "2023-07-31"
+        },
+        {
+          "number": "5 по проекту",
+          "address": "Ленинградская область, Янино-1, улица 7-я Линия, дом 1",
+          "commissioningDate": "2024-05-28"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/23117",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/23494",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/"
+      ],
+      "notes": "Разрешения 47-07-081-2023 и 47-07-035-2024. Второй дом введён ООО А-Лекс под названием «Янинский каскад-5»."
+    }
+  ]
+}

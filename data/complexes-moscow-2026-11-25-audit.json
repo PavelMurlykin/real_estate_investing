@@ -1,0 +1,119 @@
+{
+  "version": 2,
+  "metadata": {
+    "region": "Москва",
+    "prepared_on": "2026-11-25",
+    "coverage": "Жилые комплексы, подтверждённые итоговой сверкой и отсутствовавшие в каталоге RealtyFlow.",
+    "source_registries": [
+      "https://xn--80az8a.xn--d1aqf.xn--p1ai/",
+      "https://www.mos.ru/mgsn/"
+    ],
+    "notes": [
+      "Партия содержит корпуса, по которым удалось подтвердить ввод с 2020 года или текущее строительство.",
+      "Точные даты ввода взяты из разрешений. Плановые сроки указаны кварталом при наличии актуального подтверждения."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:msk:ostrov",
+      "name": "Остров",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ ТПУ Терехово 7",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Донстрой» в Мнёвниковской пойме, район Хорошёво-Мнёвники.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 44151",
+          "address": "Москва, район Хорошёво-Мнёвники, улица Нижние Мнёвники, дом 16, корпус 5",
+          "commissioningDate": "2024-12-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44151",
+        "https://donstroy.moscow/press/news/ostrov-pervyy-sdan/",
+        "https://donstroy.moscow/press/media/obitaemyy-ostrov-gotovye-doma-v-klubnom-kvartale-samogo-zelenogo-proekta-stolitsy/"
+      ],
+      "notes": "Разрешение 77-08-012416-2024. Застройщик и класс указаны по карточке включённого дома."
+    },
+    {
+      "key": "ru:complex:msk:prokshino",
+      "name": "Прокшино",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ А101",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс у станции метро «Прокшино» в районе Коммунарка. В составе комплекса есть введённые и строящиеся дома.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 53978",
+          "address": "Москва, район Коммунарка, ЖК «Прокшино», дом ЕИСЖС 53978",
+          "commissioningDate": "2025-12-30"
+        },
+        {
+          "number": "ЕИСЖС 67507",
+          "address": "Москва, район Коммунарка, ЖК «Прокшино», дом ЕИСЖС 67507",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/53978",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/67507",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/проверка-новостроек/жк-прокшино-67507/",
+        "https://a101.ru/news/srazu-devyat-korpusov-vvedeny-v-ekspluataciyu-v-prokshino/"
+      ],
+      "notes": "Для дома 53978 учтено разрешение 77-17-012979-2025. Класс и квартал планового ввода дома 67507 указаны по ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:msk:lyublinskiy-park",
+      "name": "Люблинский парк",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Люблино Девелопмент",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Люблинской улице в районе Люблино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 27246",
+          "address": "Москва, район Люблино, Люблинская улица, дом ЕИСЖС 27246",
+          "commissioningDate": "2024-12-23"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/27246",
+        "https://www.mos.ru/upload/documents/files/43/SpisokspisokzastroishikovpolychivshihZOSK.pdf"
+      ],
+      "notes": "Дата ввода по разрешению 77-04-012301-2024."
+    },
+    {
+      "key": "ru:complex:msk:salarevo-park",
+      "name": "Саларьево парк",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Тирон",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Саларьево парк». В партии учтён дом в районе Коммунарка, введённый в 2026 году.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 57033",
+          "address": "Москва, район Коммунарка, ЖК «Саларьево парк», дом ЕИСЖС 57033",
+          "commissioningDate": "2026-08-06"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/57033",
+        "https://pik.ru/salarevo"
+      ],
+      "notes": "Дата ввода по разрешению 77-17-013312-2026."
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "version": 2,
+  "metadata": {
+    "prepared_on": "2026-11-25",
+    "region": "Москва",
+    "coverage": "Дополнительная сверка жилых комплексов. Подтверждены участие в строительстве или ввод с 2020 года по указанным источникам.",
+    "source_registries": [
+      "https://xn--80az8a.xn--d1aqf.xn--p1ai/новостройки/москва/?place=0-1",
+      "https://xn--80az8a.xn--d1aqf.xn--p1ai/новостройки/сданные-в-2020/москва/"
+    ],
+    "notes": [
+      "Разрешения на ввод приведены по карточкам объектов или документам. Где реестр содержит только квартал, день не вычисляется.",
+      "Если номер корпуса не подтверждён, использовано обозначение этапа либо идентификатор дома из ЕИСЖС.",
+      "Количество зданий в файле отражает проверенные корпуса."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:msk:aalto",
+      "name": "Аалто",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "АО Эталон Перспектива",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Старом Петровско-Разумовском проезде. Дом введён в эксплуатацию в марте 2020 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Москва, Старый Петровско-Разумовский проезд, владение 2, строение 1, литера А",
+          "commissioningDate": "2020-03-03"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/1551"
+      ],
+      "notes": "Разрешение на ввод № 77-187000-009407-2020."
+    },
+    {
+      "key": "ru:complex:msk:discovery",
+      "name": "Discovery",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО ТПУ Ховрино",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на улице Дыбенко в Ховрине. В ЕИСЖС объект числится введённым в IV квартале 2020 года.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 15991",
+          "address": "Москва, район Ховрино, улица Дыбенко, владение 1",
+          "commissioningYear": 2020,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/15991"
+      ],
+      "notes": "Декларация № 77-000489. Объект выделен по идентификатору дома в реестре."
+    },
+    {
+      "key": "ru:complex:msk:d1",
+      "name": "D1",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ТПУ Дмитровская",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Дмитровском проезде. ЕИСЖС указывает ввод дома в III квартале 2021 года.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 17937",
+          "address": "Москва, Дмитровский проезд, ЖК D1",
+          "commissioningYear": 2021,
+          "commissioningQuarter": 3
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17937",
+        "https://cre.mr-group.ru/d1-723",
+        "https://www.vedomosti.ru/press_releases/2021/09/16/zhk-d1-poluchil-razreshenie-na-vvod-v-ekspluatatsiyu"
+      ],
+      "notes": "Ввод подтверждён ЕИСЖС и пресс-релизом MR Group. Указана запись дома в ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:msk:level-amurskaya",
+      "name": "Level Амурская",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "АО МСМ №4",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Амурской улице. Корпуса А, Б, В, Г и Д введены в эксплуатацию в 2020 году.",
+      "buildings": [
+        {
+          "number": "А",
+          "address": "Москва, Амурская улица, владение 3, строительный корпус А",
+          "commissioningDate": "2020-03-24"
+        },
+        {
+          "number": "Б",
+          "address": "Москва, Амурская улица, владение 3, строительный корпус Б",
+          "commissioningDate": "2020-03-24"
+        },
+        {
+          "number": "Г",
+          "address": "Москва, Амурская улица, владение 3, строительный корпус Г",
+          "commissioningDate": "2020-03-24"
+        },
+        {
+          "number": "В",
+          "address": "Москва, Амурская улица, владение 3, строительный корпус В",
+          "commissioningDate": "2020-12-31"
+        },
+        {
+          "number": "Д",
+          "address": "Москва, Амурская улица, владение 3, строительный корпус Д",
+          "commissioningDate": "2020-12-31"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/34741",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/34742",
+        "https://level.ru/media/document/%D0%90%D0%9C-%D0%94%D0%94%D0%9F-%D0%9C%D0%9C_100.pdf"
+      ],
+      "notes": "Разрешения на ввод № 77-125000-009439-2020 и № 77-125000-009870-2020. Номера корпусов строительные."
+    },
+    {
+      "key": "ru:complex:msk:aviatika",
+      "name": "Авиатика",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Хорошевский",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на улице Маргелова в Хорошёвском районе. Пять жилых корпусов введены в декабре 2022 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Москва, улица Маргелова, дом 3, корпус 1",
+          "commissioningDate": "2022-12-13"
+        },
+        {
+          "number": "2",
+          "address": "Москва, улица Маргелова, дом 3, корпус 2",
+          "commissioningDate": "2022-12-13"
+        },
+        {
+          "number": "3",
+          "address": "Москва, улица Маргелова, дом 3, корпус 3",
+          "commissioningDate": "2022-12-13"
+        },
+        {
+          "number": "4",
+          "address": "Москва, улица Маргелова, дом 3, корпус 4",
+          "commissioningDate": "2022-12-13"
+        },
+        {
+          "number": "5",
+          "address": "Москва, улица Маргелова, дом 3, корпус 5",
+          "commissioningDate": "2022-12-13"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/36565",
+        "https://aviatika-dom.ru/news/47/"
+      ],
+      "notes": "Разрешение № 77-09-011117-2022. Почтовые адреса корпусов опубликованы застройщиком."
+    },
+    {
+      "key": "ru:complex:msk:city-bay",
+      "name": "City Bay",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "АО СЗ ТПУ Лесопарковая",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой комплекс на Волоколамском шоссе в Покровском-Стрешневе. Корпуса 2 и 3 сданы в 2023 году, корпуса 1 и 6 — в 2024 году.",
+      "buildings": [
+        {
+          "number": "2",
+          "address": "Москва, Волоколамское шоссе, строительный корпус 2",
+          "commissioningYear": 2023,
+          "commissioningQuarter": 2
+        },
+        {
+          "number": "3",
+          "address": "Москва, Волоколамское шоссе, строительный корпус 3",
+          "commissioningYear": 2023,
+          "commissioningQuarter": 2
+        },
+        {
+          "number": "1",
+          "address": "Москва, Волоколамское шоссе, строительный корпус 1",
+          "commissioningYear": 2024,
+          "commissioningQuarter": 2
+        },
+        {
+          "number": "6",
+          "address": "Москва, Волоколамское шоссе, строительный корпус 6",
+          "commissioningYear": 2024,
+          "commissioningQuarter": 2
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/36249",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/новостройки/?devId=9364&place=0"
+      ],
+      "notes": "Проверены группы домов 2/3 и 1/6 в реестре застройщика. В этой партии только указанные корпуса."
+    },
+    {
+      "key": "ru:complex:msk:seliger-city",
+      "name": "Селигер Сити",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО Рублёвский Парк",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой комплекс в Ильменском проезде в Западном Дегунине. Одна из групп домов введена в январе 2020 года.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 11737",
+          "address": "Москва, Ильменский проезд, владение 14, ЖК «Селигер Сити»",
+          "commissioningDate": "2020-01-09"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/11737",
+        "https://www.mos.ru/upload/documents/files/6400/RNSdlyaJK.pdf"
+      ],
+      "notes": "Разрешение № 77-131000-009332-2020. Адрес относится к строительной площадке в Ильменском проезде."
+    },
+    {
+      "key": "ru:complex:msk:afi-park-vorontsovskiy",
+      "name": "AFI Park Воронцовский",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Аквамаре Уно",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал у Воронцовского парка, на пересечении Старокалужского шоссе и улицы Академика Челомея. Жилой объект введён в марте 2024 года.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 38163",
+          "address": "Москва, улица Академика Челомея, ЖК «AFI Park Воронцовский»",
+          "commissioningDate": "2024-03-25"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/38163",
+        "https://afi-development.com/news/zhk-afi-park-vorontsovskiy-vveden-v-ekspluatatsiyu"
+      ],
+      "notes": "Разрешение № 77-06-011966-2024. Указана запись ЕИСЖС, по которой опубликовано разрешение."
+    },
+    {
+      "key": "ru:complex:msk:mednyy-314",
+      "name": "Медный 3.14",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Аккордъ",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Донской улице в районе Якиманка. Корпус 1 введён в июне 2021 года.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Москва, Донская улица, владение 14, строительный корпус 1",
+          "commissioningDate": "2021-06-02"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/15742"
+      ],
+      "notes": "Разрешение на ввод № 77-224000-010089-2021."
+    },
+    {
+      "key": "ru:complex:msk:level-akademicheskaya",
+      "name": "Левел Академическая",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Левел Академическая",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс рядом со станцией «Академическая». Дом введён в эксплуатацию в декабре 2025 года.",
+      "buildings": [
+        {
+          "number": "2/22",
+          "address": "Москва, Профсоюзная улица, дом 2/22",
+          "commissioningDate": "2025-12-29"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/49564",
+        "https://level.ru/projects/akademicheskaya/",
+        "https://level.ru/news/akadem-polucheno-razreshenie-na-vvod-v-ekspluataciyu/"
+      ],
+      "notes": "Разрешение на ввод № 77-06-012934-2025."
+    },
+    {
+      "key": "ru:complex:msk:level-michurinskiy",
+      "name": "Левел Мичуринский",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "Level Group",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Озёрной улице в Очаково-Матвеевском. В октябре 2025 года застройщик сообщил о получении разрешения для корпусов 1–3.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Москва, район Очаково-Матвеевское, Озёрная улица, ЖК «Левел Мичуринский», корпус 1",
+          "commissioningYear": 2025,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "2",
+          "address": "Москва, район Очаково-Матвеевское, Озёрная улица, ЖК «Левел Мичуринский», корпус 2",
+          "commissioningYear": 2025,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "3",
+          "address": "Москва, район Очаково-Матвеевское, Озёрная улица, ЖК «Левел Мичуринский», корпус 3",
+          "commissioningYear": 2025,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://level.ru/projects/michurinskiy/",
+        "https://level.ru/news/level-michurinskij-etap-1-razreshenie-na-vvod/"
+      ],
+      "notes": "Дата публикации 22.10.2025 подтверждает квартал ввода. Точная дата самого разрешения не указана."
+    },
+    {
+      "key": "ru:complex:msk:level-yuzhnoportovaya",
+      "name": "Левел Южнопортовая",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "Level Group",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Южнопортовой улице в Печатниках. В феврале 2026 года застройщик сообщил о вводе корпусов 4–7.",
+      "buildings": [
+        {
+          "number": "4",
+          "address": "Москва, Южнопортовая улица, владение 28–28А, строительный корпус 4",
+          "commissioningYear": 2026,
+          "commissioningQuarter": 1
+        },
+        {
+          "number": "5",
+          "address": "Москва, Южнопортовая улица, владение 28–28А, строительный корпус 5",
+          "commissioningYear": 2026,
+          "commissioningQuarter": 1
+        },
+        {
+          "number": "6",
+          "address": "Москва, Южнопортовая улица, владение 28–28А, строительный корпус 6",
+          "commissioningYear": 2026,
+          "commissioningQuarter": 1
+        },
+        {
+          "number": "7",
+          "address": "Москва, Южнопортовая улица, владение 28–28А, строительный корпус 7",
+          "commissioningYear": 2026,
+          "commissioningQuarter": 1
+        }
+      ],
+      "sources": [
+        "https://level.ru/projects/southport/",
+        "https://business.level.ru/projects/southport/",
+        "https://level.ru/news/level-yuzhnoportovaya-etap-111-my-poluchili-razreshenie-na-vvod-v-ekspluataciyu/"
+      ],
+      "notes": "Дата публикации 26.02.2026. Отличается от ЖК «Портленд» застройщиком и площадкой."
+    },
+    {
+      "key": "ru:complex:msk:altufevskoe-53",
+      "name": "Алтуфьевское 53",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Перспективные решения",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой комплекс у Алтуфьевского шоссе. По проверенной записи ЕИСЖС ввод запланирован на IV квартал 2028 года.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 64596",
+          "address": "Москва, Алтуфьевский район, Алтуфьевское шоссе, ЖК «Алтуфьевское 53»",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/64596",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/новостройки/строящиеся/москва/?limit=100&status=objGuarantyEscrowFlg&subject=47"
+      ],
+      "notes": "Указан идентификатор проверенной карточки строящегося дома."
+    },
+    {
+      "key": "ru:complex:msk:strogino-360",
+      "name": "Строгино 360",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Луч",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Строящиеся жилые дома в районе Строгино. Ввод двух проверенных домов запланирован на IV квартал 2028 года.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 68831",
+          "address": "Москва, район Строгино, ЖК «Строгино 360»",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "ЕИСЖС 69386",
+          "address": "Москва, район Строгино, ЖК «Строгино 360»",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/68831",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/проверка-новостроек/жк-строгино-360-69386/"
+      ],
+      "notes": "Дома объединены в одну карточку комплекса по названию, застройщику и району. Сроки плановые."
+    },
+    {
+      "key": "ru:complex:msk:fili-city",
+      "name": "Фили Сити",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Латириус",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Багратионовском проезде в районе Филёвский Парк. Корпус 3 введён в сентябре 2021 года.",
+      "buildings": [
+        {
+          "number": "3",
+          "address": "Москва, Багратионовский проезд, ЖК «Фили Сити», строительный корпус 3",
+          "commissioningDate": "2021-09-23"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/10126"
+      ],
+      "notes": "Разрешение на ввод № 77-208000-010307-2021."
+    },
+    {
+      "key": "ru:complex:msk:dynasty",
+      "name": "Династия",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО Монолитное домостроение",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс из трёх домов на Хорошёвском шоссе. Два дома сданы в 2020 году, завершающий — в 2023 году.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 16913",
+          "address": "Москва, Хорошёвское шоссе, дом 25, ЖК «Династия»",
+          "commissioningDate": "2020-12-30"
+        },
+        {
+          "number": "ЕИСЖС 16914",
+          "address": "Москва, Хорошёвское шоссе, дом 25, ЖК «Династия»",
+          "commissioningDate": "2023-01-18"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/16913",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/16914",
+        "https://sezar-group.ru/news/v-poslednem-korpuse-zhk-dinastiya-nachalas-peredac"
+      ],
+      "notes": "Разрешения на ввод № 77-213000-009855-2020 и № 77-09-011239-2023. Включены две сверенные реестровые записи."
+    },
+    {
+      "key": "ru:complex:msk:onezhskiy-val",
+      "name": "Онежский вал",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "ООО СЗ Прометейсити",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой комплекс в Западном Дегунине. В реестре для проверенного дома указан плановый ввод в 2028 году.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 68513",
+          "address": "Москва, район Западное Дегунино, ЖК «Онежский вал»"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/68513",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/проверка-новостроек/жк-онежский-вал-68513/"
+      ],
+      "notes": "Проектная декларация № 77-003259. День и квартал не перенесены без подтверждения."
+    },
+    {
+      "key": "ru:complex:msk:metropolia",
+      "name": "Метрополия",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "MR Group",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоочередной жилой комплекс на Волгоградском проспекте. В проверенных карточках ЕИСЖС зарегистрирован ввод в 2021 и 2024 годах.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 17953",
+          "address": "Москва, Волгоградский проспект, ЖК «Метрополия»",
+          "commissioningDate": "2021-08-06"
+        },
+        {
+          "number": "ЕИСЖС 34120",
+          "address": "Москва, Волгоградский проспект, ЖК «Метрополия»",
+          "commissioningDate": "2024-01-16"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17953",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/34120"
+      ],
+      "notes": "Разрешения на ввод № 77-223000-010204-2021 и № 77-04-011897-2024. Класс указан по карточке ЕИСЖС 34120."
+    }
+  ]
+}

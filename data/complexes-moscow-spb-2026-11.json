@@ -1562,6 +1562,162 @@
       ],
       "updated_on": "2026-11-08",
       "followup_report": ".documentation/complex-schedule-followup-2026-11-08.md"
+    },
+    "registry_reconciliation": {
+      "checked_on": "2026-11-27",
+      "notes": "Дополнительные региональные партии содержат подтверждённые ЖК, отсутствовавшие в базе перед этой сверкой. Каждый файл загружается через форму импорта отдельно.",
+      "additional_catalogs": [
+        {
+          "region": "Москва",
+          "path": "complexes-moscow-2026-11-25-registry.json"
+        },
+        {
+          "region": "Санкт-Петербург",
+          "path": "complexes-spb-2026-11-25-registry.json"
+        },
+        {
+          "region": "Ленинградская область",
+          "path": "complexes-leningrad-oblast-2026-11-25-registry.json"
+        },
+        {
+          "region": "Московская область",
+          "path": "complexes-moscow-oblast-2026-11-25-registry.json"
+        },
+        {
+          "region": "Ленинградская область",
+          "path": "complexes-leningrad-oblast-2026-11-25-typical.json"
+        },
+        {
+          "region": "Московская область",
+          "path": "complexes-moscow-oblast-2026-11-25-typical.json"
+        },
+        {
+          "region": "Санкт-Петербург",
+          "path": "complexes-spb-2026-11-25-audit.json"
+        },
+        {
+          "region": "Москва",
+          "path": "complexes-moscow-2026-11-25-audit.json"
+        },
+        {
+          "region": "Ленинградская область",
+          "path": "complexes-leningrad-oblast-2026-11-25-audit.json"
+        },
+        {
+          "region": "Московская область",
+          "path": "complexes-moscow-oblast-2026-11-25-audit.json"
+        },
+        {
+          "region": "Москва",
+          "path": "complexes-moscow-2026-11-26-registry.json"
+        },
+        {
+          "region": "Санкт-Петербург",
+          "path": "complexes-spb-2026-11-26-registry.json"
+        },
+        {
+          "region": "Ленинградская область",
+          "path": "complexes-leningrad-oblast-2026-11-27-registry.json"
+        },
+        {
+          "region": "Московская область",
+          "path": "complexes-moscow-oblast-2026-11-27-registry.json"
+        },
+        {
+          "region": "Москва",
+          "path": "complexes-moscow-2026-11-27-eiszh.json"
+        },
+        {
+          "region": "Санкт-Петербург",
+          "path": "complexes-spb-2026-11-27-eiszh.json"
+        },
+        {
+          "region": "Ленинградская область",
+          "path": "complexes-leningrad-oblast-2026-11-27-eiszh.json"
+        },
+        {
+          "region": "Московская область",
+          "path": "complexes-moscow-oblast-2026-11-27-eiszh.json"
+        }
+      ]
+    },
+    "regional_update": {
+      "checked_on": "2026-11-23",
+      "region": "Санкт-Петербург",
+      "additional_catalog": "complexes-spb-2026-11-stage-1.json",
+      "updates": {
+        "ru:complex:astra": {
+          "planned_commissioning": {
+            "4": "2028-Q2",
+            "5.2": "2029-Q4",
+            "6.1": "2030-Q2",
+            "6.2": "2030-Q2"
+          },
+          "source": "https://www.setlgroup.ru/projects/astra-kontinental"
+        },
+        "ru:complex:rivera": {
+          "planned_commissioning": {
+            "1.1": "2028-Q1",
+            "2.1": "2029-Q4",
+            "2.2": "2029-Q4"
+          },
+          "source": "https://setlgroup.ru/projects/setl-rivera"
+        },
+        "ru:complex:senat": {
+          "addresses": {
+            "1.1": "https://www.setlgroup.ru/projects/senat",
+            "1.2": "https://setlgroup.ru/news/2843"
+          }
+        }
+      }
+    },
+    "moscow_update": {
+      "checked_on": "2026-11-23",
+      "region": "Москва",
+      "additional_catalog": "complexes-moscow-2026-11-stage-2.json",
+      "updates": {
+        "ru:complex:portland": {
+          "building_numbers": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "commissioning_date": "2026-02-03",
+          "permit": "77-04-013030-2026",
+          "source": "https://admin-forma.forma.ru/static/output/documents/Portland/160/1770112535616-RVE_ot_03.02.2026_PORTLAND.pdf",
+          "notes": "Корпуса 1–4 перечислены в разделе 3.1. В разделе 3.3 указан общий почтовый адрес объекта."
+        },
+        "ru:complex:pave": {
+          "building_numbers": [
+            "6"
+          ],
+          "planned_handover_date": "2029-02-28",
+          "source": "https://pave.forma.ru/news/otkrylis-prodazhi-kvartir-vshestom-korpuse/",
+          "notes": "Указанный в новости предел передачи ключей относится к корпусу 6."
+        }
+      }
+    },
+    "leningrad_oblast_update": {
+      "checked_on": "2026-11-23",
+      "region": "Ленинградская область",
+      "additional_catalog": "complexes-leningrad-oblast-2026-11-stage-3.json"
+    },
+    "moscow_oblast_update": {
+      "checked_on": "2026-11-23",
+      "region": "Московская область",
+      "additional_catalog": "complexes-moscow-oblast-2026-11-stage-4.json",
+      "updates": {
+        "ru:complex:mys": {
+          "building_numbers": [
+            "1",
+            "2"
+          ],
+          "locality": "д. Ликино",
+          "source": "https://mys.moscow/",
+          "notes": "Уточнена деревня в адресе корпуса 1. Добавлен корпус 2 из карточки ЕИСЖС 65525, проектная декларация 50-004154. План ввода III квартал 2028 года."
+        }
+      }
     }
   },
   "complexes": [
@@ -1665,6 +1821,30 @@
           "keyHandoverDate": "2027-03-31",
           "keyHandoverYear": null,
           "keyHandoverQuarter": null
+        },
+        {
+          "number": "4",
+          "address": "Санкт-Петербург, проспект Большой Смоленский, ЖК «Астра Континенталь», корпус 4",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 2
+        },
+        {
+          "number": "5.2",
+          "address": "Санкт-Петербург, проспект Большой Смоленский, ЖК «Астра Континенталь», корпус 5.2",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "6.1",
+          "address": "Санкт-Петербург, проспект Большой Смоленский, ЖК «Астра Континенталь», корпус 6.1",
+          "commissioningYear": 2030,
+          "commissioningQuarter": 2
+        },
+        {
+          "number": "6.2",
+          "address": "Санкт-Петербург, проспект Большой Смоленский, ЖК «Астра Континенталь», корпус 6.2",
+          "commissioningYear": 2030,
+          "commissioningQuarter": 2
         }
       ],
       "metro": [
@@ -2199,13 +2379,19 @@
       "buildings": [
         {
           "number": "1",
-          "address": "Московская область, Одинцовский городской округ, ЖК «Мыс», корпус 1",
+          "address": "Московская область, Одинцовский городской округ, д. Ликино, ЖК «Мыс», корпус 1",
           "commissioningYear": 2028,
           "commissioningQuarter": 3,
           "keyHandoverYear": null,
           "keyHandoverQuarter": null,
           "commissioningDate": null,
           "keyHandoverDate": "2028-12-31"
+        },
+        {
+          "number": "2",
+          "address": "Московская область, Одинцовский городской округ, д. Ликино, ЖК «Мыс», корпус 2",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 3
         }
       ],
       "metro": [
@@ -2231,7 +2417,8 @@
       ],
       "primary_photo": 0,
       "sources": [
-        "https://mys.moscow/"
+        "https://mys.moscow/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/65525"
       ],
       "notes": "Обогащение существующей записи. Перечень корпусов отражает доступные записи, без заявления о полноте проекта.  Исправлена привязка к Московской области. МЦД-4 указан как рельсовый транспорт. Адреса отражают площадку ЖК; почтовый адрес отдельного корпуса не заявляется без подтверждения. Сверка сроков от 07.11.2026: см. metadata.schedule_verification; null означает неподтверждённый срок.",
       "match_city": "Москва"
@@ -2399,13 +2586,28 @@
       "buildings": [
         {
           "number": "1",
-          "address": "Москва, Печатники, Южнопортовая улица, ЖК «Портленд», корпус 1",
+          "address": "Москва, Южнопортовая улица, дом 52, корпус 2",
           "commissioningYear": null,
           "commissioningQuarter": null,
           "keyHandoverYear": null,
           "keyHandoverQuarter": null,
           "commissioningDate": "2026-02-03",
           "keyHandoverDate": "2026-06-30"
+        },
+        {
+          "number": "2",
+          "address": "Москва, Южнопортовая улица, дом 52, корпус 2",
+          "commissioningDate": "2026-02-03"
+        },
+        {
+          "number": "3",
+          "address": "Москва, Южнопортовая улица, дом 52, корпус 2",
+          "commissioningDate": "2026-02-03"
+        },
+        {
+          "number": "4",
+          "address": "Москва, Южнопортовая улица, дом 52, корпус 2",
+          "commissioningDate": "2026-02-03"
         }
       ],
       "metro": [
@@ -2431,7 +2633,8 @@
       ],
       "primary_photo": 0,
       "sources": [
-        "https://portland.forma.ru/"
+        "https://portland.forma.ru/",
+        "https://admin-forma.forma.ru/static/output/documents/Portland/160/1770112535616-RVE_ot_03.02.2026_PORTLAND.pdf"
       ],
       "notes": "Обогащение существующей записи. Перечень корпусов отражает доступные записи, без заявления о полноте проекта.  Адреса отражают площадку ЖК; почтовый адрес отдельного корпуса не заявляется без подтверждения. Сверка сроков от 07.11.2026: см. metadata.schedule_verification; null означает неподтверждённый срок."
     },
@@ -2456,6 +2659,11 @@
           "keyHandoverYear": null,
           "keyHandoverQuarter": null,
           "commissioningDate": null,
+          "keyHandoverDate": "2029-02-28"
+        },
+        {
+          "number": "6",
+          "address": "Москва, 2-й Павелецкий проезд, владение 4/6, ЖК «Пейв», корпус 6",
           "keyHandoverDate": "2029-02-28"
         }
       ],
@@ -2482,7 +2690,8 @@
       ],
       "primary_photo": 0,
       "sources": [
-        "https://pave.forma.ru/"
+        "https://pave.forma.ru/",
+        "https://pave.forma.ru/news/otkrylis-prodazhi-kvartir-vshestom-korpuse/"
       ],
       "notes": "Обогащение существующей записи. Перечень корпусов отражает доступные записи, без заявления о полноте проекта.  Адреса отражают площадку ЖК; почтовый адрес отдельного корпуса не заявляется без подтверждения. Сверка сроков от 07.11.2026: см. metadata.schedule_verification; null означает неподтверждённый срок.",
       "map_link": "https://yandex.ru/maps/?um=constructor%3A358f19ccc6235a362add99987a711d60697cde86ca553598cb6197008c7ebd7a&source=constructorLink"
@@ -2555,6 +2764,24 @@
           "keyHandoverDate": "2028-09-30",
           "keyHandoverYear": null,
           "keyHandoverQuarter": null
+        },
+        {
+          "number": "1.1",
+          "address": "Санкт-Петербург, Октябрьская набережная, ЖК «Сэтл Ривьера», корпус 1.1",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 1
+        },
+        {
+          "number": "2.1",
+          "address": "Санкт-Петербург, Октябрьская набережная, ЖК «Сэтл Ривьера», корпус 2.1",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "2.2",
+          "address": "Санкт-Петербург, Октябрьская набережная, ЖК «Сэтл Ривьера», корпус 2.2",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 4
         }
       ],
       "metro": [
@@ -2580,7 +2807,8 @@
       ],
       "primary_photo": 0,
       "sources": [
-        "https://www.setlgroup.ru/projects/setl-rivera"
+        "https://www.setlgroup.ru/projects/setl-rivera",
+        "https://setlgroup.ru/projects/setl-rivera"
       ],
       "notes": "Обогащение существующей записи. Перечень корпусов отражает доступные записи, без заявления о полноте проекта.  Адреса отражают площадку ЖК; почтовый адрес отдельного корпуса не заявляется без подтверждения. Сверка сроков от 07.11.2026: см. metadata.schedule_verification; null означает неподтверждённый срок."
     },
@@ -2720,7 +2948,7 @@
       "buildings": [
         {
           "number": "1.1",
-          "address": "Санкт-Петербург, Кубинская улица, ЖК «Сенат», корпус 1.1",
+          "address": "Санкт-Петербург, Кубинская улица, дом 76, корпус 1, строение 1",
           "commissioningDate": "2025-10-06",
           "commissioningYear": null,
           "commissioningQuarter": null,
@@ -2730,7 +2958,7 @@
         },
         {
           "number": "1.2",
-          "address": "Санкт-Петербург, Кубинская улица, ЖК «Сенат», корпус 1.2",
+          "address": "Санкт-Петербург, 1-й Предпортовый проезд, дом 1, строение 1",
           "commissioningDate": "2025-10-06",
           "commissioningYear": null,
           "commissioningQuarter": null,
