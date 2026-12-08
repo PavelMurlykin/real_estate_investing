@@ -7,15 +7,16 @@ export async function assertTableStyles(page) {
       if (!table.getBoundingClientRect().height) continue
       const name = table.caption?.textContent.trim() ?? 'Таблица'
       const region = table.parentElement
+      const horizontalPadding = table.classList.contains('property-catalog-table') ? '8px' : '16px'
       if (!region.classList.contains('table-scroll-area') || region.getAttribute('tabindex') !== '0' || !region.getAttribute('aria-label')) failures.push(name + ': inaccessible scrolling')
       for (const heading of table.querySelectorAll('thead th')) {
         const style = getComputedStyle(heading)
         if (style.fontSize !== '12px') failures.push(name + ': heading text ' + style.fontSize)
-        if (style.paddingLeft !== '16px') failures.push(name + ': heading padding ' + style.paddingLeft)
+        if (style.paddingLeft !== horizontalPadding) failures.push(name + ': heading padding ' + style.paddingLeft)
       }
       for (const cell of table.querySelectorAll('tbody td')) {
         const style = getComputedStyle(cell)
-        if (style.fontSize !== '14px' || style.paddingLeft !== '16px') failures.push(name + ': cell typography or spacing')
+        if (style.fontSize !== '14px' || style.paddingLeft !== horizontalPadding) failures.push(name + ': cell typography or spacing')
         if (cell.getBoundingClientRect().height < 56) failures.push(name + ': small row')
       }
       for (const button of table.querySelectorAll('.sortable-header, .row-action')) {

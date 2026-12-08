@@ -1182,6 +1182,32 @@ textarea:focus-visible {
   background: color-mix(in srgb, var(--brand-soft) 38%, transparent);
 }
 
+.property-catalog-table {
+  min-width: 56rem;
+}
+
+.property-catalog-table th,
+.property-catalog-table td {
+  padding-inline: 8px;
+}
+
+.property-catalog-table th {
+  white-space: normal;
+}
+
+.property-catalog-table th:nth-child(3) {
+  min-width: 6rem;
+}
+
+.property-catalog-table td:nth-child(-n + 6) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.property-catalog-table .sortable-header {
+  gap: 0.25rem;
+}
+
 .row-action {
   width: 44px;
   height: 44px;

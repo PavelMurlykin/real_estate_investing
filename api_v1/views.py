@@ -108,6 +108,7 @@ from mortgage.word import (
     export_saved_mortgage_calculation_word,
     export_trench_mortgage_word,
 )
+from property.catalog_filters import apply_property_numeric_filters
 from property.forms import DeveloperRegistryImportForm
 from core.json_import import JsonImportError, read_json_upload
 from property.complex_import import import_complex_catalog, MAX_COMPLEX_IMPORT_BYTES
@@ -3370,9 +3371,7 @@ class PropertyListAPIView(ListCreateAPIView):
             queryset = queryset.filter(
                 apartment_number__icontains=filters['apartmentNumber']
             )
-        for name, field in (('area', 'area'), ('propertyCost', 'property_cost')):
-            if name in filters:
-                queryset = queryset.filter(**{field: filters[name]})
+        queryset = apply_property_numeric_filters(queryset, filters)
 
         ordering = filters['ordering']
         descending = ordering.startswith('-')

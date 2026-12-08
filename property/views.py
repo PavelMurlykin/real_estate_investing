@@ -1,9 +1,8 @@
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
 from django import forms
 from django.contrib import messages
 from django.core.cache import cache
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import models as django_models
 from django.db import transaction
@@ -34,7 +33,10 @@ from users.roles import (
 
 from .form_fields import get_developers_with_company_groups_queryset
 from .catalog_filters import (
-    catalog_location_form, catalog_location_parameters, property_relation_filters,
+    apply_property_numeric_filters,
+    catalog_location_form,
+    catalog_location_parameters,
+    property_relation_filters,
 )
 from .location_filters import apply_catalog_location_filters, geographic_search_ids
 from .location_queries import annotate_complex_geography, annotate_property_geography
@@ -1586,14 +1588,18 @@ class PropertyListView(ListView):
             )
         if filters['layout']:
             queryset = queryset.filter(layout_id=filters['layout'])
-        if filters['area']:
-            area = self.parse_decimal(filters['area'])
-            if area is not None:
-                queryset = queryset.filter(area=area)
-        if filters['property_cost']:
-            property_cost = self.parse_decimal(filters['property_cost'])
-            if property_cost is not None:
-                queryset = queryset.filter(property_cost=property_cost)
+        numeric_filters = {}
+        for field in ('area', 'property_cost'):
+            validator = Property._meta.get_field(field).formfield(
+                required=False, min_value=0,
+            )
+            for boundary in ('from', 'to'):
+                name = f'{field}_{boundary}'
+                try:
+                    numeric_filters[name] = validator.clean(filters[name])
+                except ValidationError:
+                    continue
+        queryset = apply_property_numeric_filters(queryset, numeric_filters)
 
         sort_by = self.request.GET.get('sort_by', '')
         sort_dir = self.request.GET.get('sort_dir', 'asc')
@@ -1613,8 +1619,8 @@ class PropertyListView(ListView):
         )
 
     def get_filters(self):
-        """Retain precise apartment filters alongside canonical geography."""
-        return {
+        """Retain catalog filters and display old exact values as equal bounds."""
+        filters = {
             **catalog_location_parameters(self.request.GET),
             'search': self.request.GET.get('search', '').strip(),
             'developer': self.request.GET.get('filter_developer', ''),
@@ -1624,17 +1630,17 @@ class PropertyListView(ListView):
                 'filter_apartment_number', ''
             ).strip(),
             'layout': self.request.GET.get('filter_layout', ''),
-            'area': self.request.GET.get('filter_area', '').strip(),
-            'property_cost': self.request.GET.get(
-                'filter_property_cost', ''
-            ).strip(),
         }
-
-    def parse_decimal(self, value):
-        try:
-            return Decimal(value.replace(',', '.'))
-        except (InvalidOperation, ValueError):
-            return None
+        for field in ('area', 'property_cost'):
+            lower = self.request.GET.get(f'filter_{field}_from', '').strip()
+            upper = self.request.GET.get(f'filter_{field}_to', '').strip()
+            if not lower and not upper:
+                lower = upper = self.request.GET.get(
+                    f'filter_{field}', '',
+                ).strip()
+            filters[f'{field}_from'] = lower.replace(',', '.')
+            filters[f'{field}_to'] = upper.replace(',', '.')
+        return filters
 
     def build_querystring(self, **overrides):
         params = self.request.GET.copy()

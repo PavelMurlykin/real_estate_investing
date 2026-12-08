@@ -124,6 +124,9 @@ def translate_legacy_query_parameters(view_name, parameters):
             'filter_apartment_number': 'apartmentNumber',
             'filter_layout': 'layout', 'filter_area': 'area',
             'filter_property_cost': 'propertyCost',
+            'filter_area_from': 'areaFrom', 'filter_area_to': 'areaTo',
+            'filter_property_cost_from': 'propertyCostFrom',
+            'filter_property_cost_to': 'propertyCostTo',
         })
         ordering_fields = {
             'city': 'city', 'developer': 'developer',

@@ -3700,6 +3700,23 @@ class PropertyListQuerySerializer(LocationScopeQuerySerializer):
         required=False, max_digits=10, decimal_places=2, min_value=0,
     )
     propertyCost = serializers.DecimalField(
+        source='property_cost',
+        required=False, max_digits=15, decimal_places=2, min_value=0,
+    )
+    areaFrom = serializers.DecimalField(
+        source='area_from',
+        required=False, max_digits=10, decimal_places=2, min_value=0,
+    )
+    areaTo = serializers.DecimalField(
+        source='area_to',
+        required=False, max_digits=10, decimal_places=2, min_value=0,
+    )
+    propertyCostFrom = serializers.DecimalField(
+        source='property_cost_from',
+        required=False, max_digits=15, decimal_places=2, min_value=0,
+    )
+    propertyCostTo = serializers.DecimalField(
+        source='property_cost_to',
         required=False, max_digits=15, decimal_places=2, min_value=0,
     )
     ordering = serializers.ChoiceField(

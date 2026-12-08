@@ -266,6 +266,10 @@ def test_redirect_builder_fails_closed_for_missing_arguments():
          '&sort_by=property_cost&sort_dir=desc&customer=12',
          {'city': ['2'], 'realEstateComplex': ['3'], 'area': ['52.4'],
           'ordering': ['-propertyCost'], 'customerId': ['12']}),
+        ('/property/?filter_area_from=40&filter_area_to=55.5'
+         '&filter_property_cost_from=1000000&filter_property_cost_to=6000000',
+         {'areaFrom': ['40'], 'areaTo': ['55.5'],
+          'propertyCostFrom': ['1000000'], 'propertyCostTo': ['6000000']}),
         ('/mortgage/calculations/?city=2&cost_from=100&term_to=30'
          '&sort=monthly_payment&order=desc',
          {'city': ['2'], 'costFrom': ['100'], 'termTo': ['30'],

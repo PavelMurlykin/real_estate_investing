@@ -67,14 +67,32 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-md-4 col-xl-3">
-                    <label class="form-label">Площадь, м2</label>
-                    <input type="number" step="0.01" min="0" name="filter_area" value="{{ filters.area }}" class="form-control" data-catalog-filter-control>
-                </div>
-                <div class="col-md-4 col-xl-3">
-                    <label class="form-label">Цена, руб.</label>
-                    <input type="number" step="0.01" min="0" name="filter_property_cost" value="{{ filters.property_cost }}" class="form-control" data-catalog-filter-control>
-                </div>
+                <fieldset class="col-md-4 col-xl-3">
+                    <legend class="form-label fs-6">Площадь, м²</legend>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label class="form-label" for="catalog_area_from">От</label>
+                            <input type="number" id="catalog_area_from" step="0.01" min="0" max="99999999.99" name="filter_area_from" value="{{ filters.area_from }}" class="form-control" data-catalog-filter-control>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="catalog_area_to">До</label>
+                            <input type="number" id="catalog_area_to" step="0.01" min="0" max="99999999.99" name="filter_area_to" value="{{ filters.area_to }}" class="form-control" data-catalog-filter-control>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="col-md-4 col-xl-3">
+                    <legend class="form-label fs-6">Стоимость, ₽</legend>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <label class="form-label" for="catalog_cost_from">От</label>
+                            <input type="number" id="catalog_cost_from" step="0.01" min="0" max="9999999999999.99" name="filter_property_cost_from" value="{{ filters.property_cost_from }}" class="form-control" data-catalog-filter-control>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="catalog_cost_to">До</label>
+                            <input type="number" id="catalog_cost_to" step="0.01" min="0" max="9999999999999.99" name="filter_property_cost_to" value="{{ filters.property_cost_to }}" class="form-control" data-catalog-filter-control>
+                        </div>
+                    </div>
+                </fieldset>
                 <div class="col-12">
                     <a href="{% url 'property:list' %}{% if request.GET.legacy == '1' %}?legacy=1{% endif %}" class="btn btn-outline-secondary">Сбросить</a>
                 </div>

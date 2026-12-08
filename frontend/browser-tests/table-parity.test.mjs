@@ -3,6 +3,48 @@ import { test } from 'node:test'
 
 import { baseUrl, createPage, openPage, screenshot } from './helpers.mjs'
 
+test('catalog fits the desktop content and scrolls inside the table on mobile', async (context) => {
+  const page = await createPage(context, { width: 1280, height: 900 })
+  await page.route('**/api/v1/properties/', async (route) => {
+    const response = await route.fetch()
+    const payload = await response.json()
+    assert.ok(payload.results.length, 'Acceptance fixture must contain a property')
+    Object.assign(payload.results[0], {
+      city: 'Санкт-Петербург',
+      district: 'Петродворцовый район',
+      developer: 'Специализированный застройщик городских жилых кварталов',
+      realEstateComplex: 'Жилой комплекс на Большой Приморской набережной',
+    })
+    await route.fulfill({ response, json: payload })
+  })
+
+  await page.goto(new URL('/app/properties', baseUrl).href)
+  const region = page.getByRole('region', { name: 'Прокрутка: Список объектов недвижимости' })
+  const table = region.getByRole('table')
+  await table.getByText('Жилой комплекс на Большой Приморской набережной').waitFor()
+  assert.ok(await region.evaluate((element) => element.scrollWidth <= element.clientWidth + 1))
+  const detail = table.getByRole('link', { name: /Открыть квартиру/ }).first()
+  const regionBounds = await region.boundingBox()
+  const actionBounds = await detail.boundingBox()
+  assert.ok(actionBounds.x + actionBounds.width <= regionBounds.x + regionBounds.width)
+  await region.scrollIntoViewIfNeeded()
+  await screenshot(page, 'property-table-1280.png')
+
+  await page.setViewportSize({ width: 390, height: 900 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  assert.ok(await region.evaluate((element) => element.scrollWidth > element.clientWidth))
+  assert.equal(await table.getByRole('columnheader', { name: 'Площадь' }).evaluate((cell) => {
+    const text = cell.querySelector('.sortable-header > span')
+    return text.clientHeight <= Number.parseFloat(getComputedStyle(text).lineHeight) + 1
+  }), true)
+  await region.focus()
+  await page.keyboard.press('ArrowRight')
+  await page.waitForFunction(() => document.querySelector('.property-catalog-table').parentElement.scrollLeft > 0)
+  await detail.focus()
+  assert.equal(await detail.and(page.locator(':focus')).count(), 1)
+  await screenshot(page, 'property-table-390.png')
+})
+
 test('catalog searches while typing and sorts the full server selection by header', async (context) => {
   const page = await openPage(context, { width: 1440, height: 1000 }, '/app/properties')
   const table = page.getByRole('table', { name: 'Список объектов недвижимости' })

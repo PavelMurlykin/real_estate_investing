@@ -98,6 +98,31 @@ describe('PropertyListPage', () => {
     )
   })
 
+  it('restores exact filters as equal bounds and fetches independent range values', async () => {
+    const user = userEvent.setup()
+    const fetchMock = vi.fn<typeof fetch>(async () => Response.json(propertyList))
+    vi.stubGlobal('fetch', fetchMock)
+    renderWithProviders(<PropertyListPage />, {
+      initialRoute: '/?area=42.50&propertyCost=12500000&propertyCostTo=16800000&page=3',
+    })
+
+    const areaFrom = await screen.findByRole('spinbutton', { name: 'Площадь, м²: от' })
+    expect(areaFrom).toHaveValue(42.5)
+    expect(screen.getByRole('spinbutton', { name: 'Площадь, м²: до' })).toHaveValue(42.5)
+    expect(screen.getByRole('spinbutton', { name: 'Стоимость, ₽: от' })).toHaveValue(null)
+    expect(screen.getByRole('spinbutton', { name: 'Стоимость, ₽: до' })).toHaveValue(16800000)
+
+    await user.clear(areaFrom)
+    await user.type(screen.getByRole('spinbutton', { name: 'Стоимость, ₽: от' }), '5000000')
+    await waitFor(() => expect(fetchMock.mock.calls.some(([path]) => {
+      const { pathname, searchParams } = new URL(String(path), 'http://localhost')
+      return pathname === '/api/v1/properties/' && !searchParams.has('page')
+        && !searchParams.has('area') && !searchParams.has('areaFrom') && searchParams.get('areaTo') === '42.50'
+        && !searchParams.has('propertyCost') && searchParams.get('propertyCostFrom') === '5000000'
+        && searchParams.get('propertyCostTo') === '16800000'
+    })).toBe(true))
+  })
+
   it('shows an empty state with a reset action', () => {
     const queryClient = createTestQueryClient()
     queryClient.setQueryData(['properties', 'search=unknown'], {

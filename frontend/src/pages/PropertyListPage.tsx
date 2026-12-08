@@ -4,7 +4,7 @@ import { Pagination } from '@/shared/ui/Pagination'
 import { ResetFilters } from '@/shared/ui/ResetFilters'
 import { SortableHeader } from '@/shared/ui/SortableHeader'
 import { useQuery } from '@tanstack/react-query'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 
 import { propertyListQueryOptions, sessionQueryOptions } from '@/api/queries'
 import type { PropertyListItem } from '@/api/schemas'
@@ -63,6 +63,19 @@ function PropertyMobileCard({
 export function PropertyListPage() {
   useDocumentTitle('Объекты недвижимости')
   const [searchParameters, setSearchParameters] = useSearchParams()
+  const { pathname, hash } = useLocation()
+  const rangeParameters = new URLSearchParams(searchParameters)
+  let hasExactFilters = false
+  for (const name of ['area', 'propertyCost']) {
+    const exactValue = rangeParameters.get(name)
+    if (exactValue === null) continue
+    hasExactFilters = true
+    rangeParameters.delete(name)
+    if (exactValue && !rangeParameters.get(`${name}From`) && !rangeParameters.get(`${name}To`)) {
+      rangeParameters.set(`${name}From`, exactValue)
+      rangeParameters.set(`${name}To`, exactValue)
+    }
+  }
   const rawCustomerIdentifier = Number(searchParameters.get('customerId'))
   const customerIdentifier = Number.isInteger(rawCustomerIdentifier)
     && rawCustomerIdentifier > 0
@@ -75,7 +88,7 @@ export function PropertyListPage() {
     ? `&customerId=${customerIdentifier}`
     : ''
   const sessionQuery = useQuery(sessionQueryOptions)
-  const tableParameters = useTableParameters(searchParameters)
+  const tableParameters = useTableParameters(rangeParameters)
   const propertyQuery = useQuery(propertyListQueryOptions(tableParameters))
 
   const updateParameters = (updates: Record<string, string | null>) => {
@@ -90,16 +103,11 @@ export function PropertyListPage() {
     setSearchParameters(nextParameters)
   }
 
-  if (propertyQuery.isLoading) {
-    return <PageLoadingState />
+  if (hasExactFilters) {
+    return <Navigate to={{ pathname, search: rangeParameters.toString(), hash }} replace />
   }
 
-  if (propertyQuery.isError || !propertyQuery.data) {
-    return <ErrorState onRetry={() => propertyQuery.refetch()} />
-  }
-
-  const { results, page, totalCount, totalPages } = propertyQuery.data
-
+  const { results = [], page = 1, totalCount, totalPages = 0 } = propertyQuery.data ?? {}
 
   return (
     <div className="page-stack">
@@ -129,12 +137,18 @@ export function PropertyListPage() {
         <ResetFilters />
       </section>
 
-      <div className="results-heading" aria-live="polite">
-        <p>Найдено объектов: <strong>{formatInteger(totalCount)}</strong></p>
-        {propertyQuery.isFetching ? <span>Обновляем…</span> : null}
-      </div>
+      {totalCount !== undefined && (
+        <div className="results-heading" aria-live="polite">
+          <p>Найдено объектов: <strong>{formatInteger(totalCount)}</strong></p>
+          {propertyQuery.isFetching ? <span>Обновляем…</span> : null}
+        </div>
+      )}
 
-      {results.length === 0 ? (
+      {propertyQuery.isLoading ? (
+        <PageLoadingState compact />
+      ) : propertyQuery.isError || !propertyQuery.data ? (
+        <ErrorState onRetry={() => propertyQuery.refetch()} />
+      ) : results.length === 0 ? (
         <EmptyState
           title="По вашему запросу ничего не найдено"
           description="Измените значения фильтров или нажмите «Сбросить»."
@@ -142,7 +156,7 @@ export function PropertyListPage() {
       ) : (
         <>
           <TableScrollArea className="table-card property-table-wrapper" label="Список объектов недвижимости">
-            <table className="property-table">
+            <table className="property-table property-catalog-table">
               <caption className="visually-hidden">
                 Список объектов недвижимости
               </caption>

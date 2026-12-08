@@ -38,6 +38,65 @@ def test_property_filters_combine_exact_numbers_and_identifiers(
 
 
 @pytest.mark.django_db
+def test_property_ranges_are_inclusive_before_pagination(
+    client, property_catalog, django_assert_num_queries,
+):
+    """Combine area and cost, retain endpoint precision and bound query count."""
+    first_property, second_property = property_catalog
+    url = reverse('api_v1:property_list')
+    with django_assert_num_queries(5):
+        response = client.get(url, {
+            'areaFrom': first_property.area, 'areaTo': second_property.area,
+            'propertyCostFrom': first_property.property_cost,
+            'propertyCostTo': second_property.property_cost,
+            'pageSize': 1, 'ordering': '-area',
+        })
+    assert response.status_code == 200
+    assert response.json()['totalCount'] == 2
+    assert response.json()['results'][0]['id'] == second_property.pk
+
+    response = client.get(url, {
+        'areaFrom': '42.51', 'propertyCostTo': '16800000.00',
+        'area': '0',
+    })
+    assert [row['id'] for row in response.json()['results']] == [second_property.pk]
+    assert client.get(url, {'propertyCostTo': '0'}).json()['totalCount'] == 0
+    assert client.get(url, {'areaFrom': '55', 'areaTo': '42.5'}).json()['totalCount'] == 0
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(('parameter', 'value'), [
+    ('areaFrom', '-1'), ('areaTo', '42.501'),
+    ('propertyCostFrom', 'NaN'), ('propertyCostTo', '10000000000000'),
+])
+def test_property_ranges_reject_invalid_bounds(client, parameter, value):
+    """Use the existing field error contract for invalid decimals."""
+    response = client.get(reverse('api_v1:property_list'), {parameter: value})
+    assert response.status_code == 400
+    assert parameter in response.json()
+
+
+@pytest.mark.django_db
+def test_fallback_property_list_applies_ranges_and_restores_exact_links(
+    client, property_catalog,
+):
+    """Apply the same range semantics and prefill old exact values."""
+    first_property, second_property = property_catalog
+    url = reverse('property:list')
+    response = client.get(url, {
+        'legacy': 1, 'filter_area_from': '42,51',
+        'filter_property_cost_to': '16800000.00',
+    })
+    assert list(response.context['properties']) == [second_property]
+    assert response.context['filters']['area_from'] == '42.51'
+
+    response = client.get(url, {'legacy': 1, 'filter_area': '42.5'})
+    assert list(response.context['properties']) == [first_property]
+    assert response.context['filters']['area_from'] == '42.5'
+    assert response.context['filters']['area_to'] == '42.5'
+
+
+@pytest.mark.django_db
 @pytest.mark.parametrize('kind', ['market', 'trench', 'customer'])
 def test_calculation_ranges_are_inclusive_and_filter_before_pagination(
     client, customer_users, customer_profile, saved_calculation_property, kind,

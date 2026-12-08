@@ -3,6 +3,11 @@ import { useTableSearchParams } from '@/shared/lib/useTableSearchParams'
 import { LiveFilterInput } from '@/shared/ui/LiveFilterInput'
 import { RemoteSelect } from '@/shared/ui/RemoteSelect'
 
+const propertyRanges = [
+  ['area', 'Площадь, м²', 99999999.99],
+  ['propertyCost', 'Стоимость, ₽', 9999999999999.99],
+] as const
+
 export function PropertyFilters() {
   const [parameters, updateParameters] = useTableSearchParams()
   const update = (name: string, value: string, dependents: string[] = []) => {
@@ -28,8 +33,13 @@ export function PropertyFilters() {
       {select('buildings', 'Корпус', 'building', [], { realEstateComplexId: parameters.get('realEstateComplex'), regionLocationId: parameters.get('regionLocationId'), districtLocationId: parameters.get('districtLocationId'), localityId: parameters.get('localityId') })}
       {select('layouts', 'Планировка', 'layout')}
       <LiveFilterInput label="Номер квартиры" parameter="apartmentNumber" />
-      <LiveFilterInput label="Площадь, м²" parameter="area" type="number" max={99999999.99} />
-      <LiveFilterInput label="Точная стоимость, ₽" parameter="propertyCost" type="number" max={9999999999999.99} />
+      {propertyRanges.map(([name, label, maximum]) => (
+        <fieldset className="filter-range" key={name}>
+          <legend>{label}</legend>
+          <LiveFilterInput label={`${label}: от`} caption="От" parameter={`${name}From`} type="number" max={maximum} />
+          <LiveFilterInput label={`${label}: до`} caption="До" parameter={`${name}To`} type="number" max={maximum} />
+        </fieldset>
+      ))}
     </div>
   )
 }
