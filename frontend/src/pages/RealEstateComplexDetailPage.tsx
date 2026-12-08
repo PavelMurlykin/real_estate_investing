@@ -52,7 +52,7 @@ export function RealEstateComplexDetailPage() {
       queryClient.removeQueries({
         queryKey: ['real-estate-complex', complexIdentifier],
       })
-      navigate('/complexes')
+      navigate('/property/complexes')
     },
   })
   useDocumentTitle(complexQuery.data?.name ?? 'Карточка жилого комплекса')
@@ -69,7 +69,7 @@ export function RealEstateComplexDetailPage() {
         title="Жилой комплекс не найден"
         description="Проверьте адрес или вернитесь к списку жилых комплексов."
         action={(
-          <Link className="button button--secondary" to="/complexes">
+          <Link className="button button--secondary" to="/property/complexes">
             К списку
           </Link>
         )}
@@ -103,14 +103,14 @@ export function RealEstateComplexDetailPage() {
           </p>
         </div>
         <div className="page-header__actions">
-          <Link className="button button--secondary" to="/complexes">
+          <Link className="button button--secondary" to="/property/complexes">
             К списку
           </Link>
           {canManageCatalogs ? (
             <>
               <Link
                 className="button button--secondary"
-                to={`/complexes/${realEstateComplex.id}/edit`}
+                to={`/property/complexes/${realEstateComplex.id}/update`}
               >
                 Редактировать
               </Link>

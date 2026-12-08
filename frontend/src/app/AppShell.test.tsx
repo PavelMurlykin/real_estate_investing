@@ -36,10 +36,10 @@ function shellRoutes() {
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<h1>Главная страница</h1>} />
-        <Route path="banks" element={(
+        <Route path="bank" element={(
           <>
             <h1>Банки</h1>
-            <Link to="/banks?q=test">Фильтр банков</Link>
+            <Link to="/bank?q=test">Фильтр банков</Link>
           </>
         )} />
       </Route>
@@ -168,7 +168,7 @@ describe('AppShell', () => {
       <Routes>
         <Route element={<AppShell />}>
           <Route index element={<BrokenPage />} />
-          <Route path="banks" element={<h1>Банки</h1>} />
+          <Route path="bank" element={<h1>Банки</h1>} />
         </Route>
       </Routes>,
     )

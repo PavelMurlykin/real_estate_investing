@@ -122,7 +122,7 @@ export function DeveloperFormPage() {
     onSuccess: async (developer) => {
       queryClient.setQueryData(['developer', developer.id], developer)
       await queryClient.invalidateQueries({ queryKey: ['developers'] })
-      navigate('/developers')
+      navigate('/property/developers')
     },
   })
   const fieldErrors = extractFieldErrors(mutation.error)
@@ -196,7 +196,7 @@ export function DeveloperFormPage() {
         title="Застройщик не найден"
         description="Проверьте адрес или вернитесь к списку."
         action={(
-          <Link className="button button--secondary" to="/developers">
+          <Link className="button button--secondary" to="/property/developers">
             К списку
           </Link>
         )}
@@ -207,8 +207,8 @@ export function DeveloperFormPage() {
   if (sessionQuery.isError) return <ErrorState title="Не удалось проверить вход" isRetrying={sessionQuery.isFetching} onRetry={() => sessionQuery.refetch()} />
   if (!sessionQuery.data?.isAuthenticated) {
     const nextPath = isEditing
-      ? `/app/developers/${developerIdentifier}/edit`
-      : '/app/developers/new'
+      ? `/property/developers/${developerIdentifier}/update`
+      : '/property/developers/create'
     return (
       <EmptyState
         title="Войдите для управления застройщиками"
@@ -216,7 +216,7 @@ export function DeveloperFormPage() {
         action={(
           <a
             className="button button--primary"
-            href={`/app/login?next=${encodeURIComponent(nextPath)}`}
+            href={`/users/login?next=${encodeURIComponent(nextPath)}`}
           >
             Войти
           </a>
@@ -230,7 +230,7 @@ export function DeveloperFormPage() {
         title="Недостаточно прав"
         description="Изменять застройщиков могут модераторы каталога."
         action={(
-          <Link className="button button--secondary" to="/developers">
+          <Link className="button button--secondary" to="/property/developers">
             К списку
           </Link>
         )}
@@ -279,7 +279,7 @@ export function DeveloperFormPage() {
           <p>Основные сведения, география работы и реквизиты компании.</p>
         </div>
         <div className="page-header__actions">
-          <Link className="button button--secondary" to="/developers">
+          <Link className="button button--secondary" to="/property/developers">
             Отмена
           </Link>
         </div>
@@ -505,7 +505,7 @@ export function DeveloperFormPage() {
           </Notice>
         ) : null}
         <div className="customer-form-actions">
-          <Link className="button button--secondary" to="/developers">
+          <Link className="button button--secondary" to="/property/developers">
             Отмена
           </Link>
           <button

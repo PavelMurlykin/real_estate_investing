@@ -7,7 +7,6 @@ from django.contrib.auth.models import Group
 from django.core.exceptions import ValidationError
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from openpyxl import Workbook
 
@@ -21,7 +20,6 @@ from property.models import (
 )
 from users.roles import MODERATOR_GROUP_NAME
 
-from .forms import DeveloperMortgageProgramForm
 from .developer_mortgage_program_importer import (
     DeveloperMortgageProgramImportError,
     REQUIRED_COLUMNS,
@@ -205,141 +203,6 @@ def test_program_rejects_complex_from_another_company_group(
 
 
 @pytest.mark.django_db
-def test_form_limits_complexes_to_selected_company_group(
-    company_group,
-):
-    """Форма не загружает ЖК других групп компаний."""
-    expected_complex = create_real_estate_complex(company_group, 'Свой')
-    other_company_group = CompanyGroup.objects.create(name='Группа Юг')
-    other_complex = create_real_estate_complex(
-        other_company_group,
-        'Другой',
-    )
-
-    form = DeveloperMortgageProgramForm(
-        initial={'company_group': company_group.pk}
-    )
-    complex_ids = set(
-        form.fields['real_estate_complex'].queryset.values_list(
-            'pk', flat=True
-        )
-    )
-
-    assert expected_complex.pk in complex_ids
-    assert other_complex.pk not in complex_ids
-
-
-@pytest.mark.django_db
-def test_bank_catalog_contains_developer_program_tab(client):
-    """Справочник банков содержит ссылку на новый отдельный CRUD."""
-    response = client.get(reverse('bank:catalog'))
-
-    assert response.status_code == 200
-    developer_program_tab = next(
-        tab
-        for tab in response.context['model_tabs']
-        if tab['key'] == 'developer_mortgage_program'
-    )
-    assert developer_program_tab['url'] == reverse(
-        'bank:developer_mortgage_program_list'
-    )
-
-
-@pytest.mark.django_db
-def test_regular_user_cannot_create_developer_program(
-    client,
-    regular_user,
-    company_group,
-    bank,
-    mortgage_program,
-):
-    """Пользователь без роли модератора не может изменять справочник."""
-    client.force_login(regular_user)
-
-    response = client.post(
-        reverse('bank:developer_mortgage_program_create'),
-        data={
-            'company_group': company_group.pk,
-            'bank': bank.pk,
-            'mortgage_program': mortgage_program.pk,
-            'price_increase_percent': '0',
-        },
-    )
-
-    assert response.status_code == 403
-    assert not DeveloperMortgageProgram.objects.exists()
-
-
-@pytest.mark.django_db
-def test_moderator_can_create_update_and_delete_developer_program(
-    client,
-    moderator,
-    company_group,
-    bank,
-    mortgage_program,
-):
-    """Модератор выполняет полный цикл CRUD через отдельные формы."""
-    client.force_login(moderator)
-    create_response = client.post(
-        reverse('bank:developer_mortgage_program_create'),
-        data={
-            'company_group': company_group.pk,
-            'real_estate_complex': '',
-            'bank': bank.pk,
-            'mortgage_program': mortgage_program.pk,
-            'price_increase_percent': '2.50',
-            'grace_period_months': '12',
-            'grace_period_interest_rate': '0.10',
-            'minimum_initial_payment_percent': '20.10',
-            'interest_rate': '6.00',
-            'maximum_loan_term_years': '30',
-            'maximum_loan_amount': '12000000',
-            'rate_discount_percent': '0.50',
-        },
-    )
-
-    assert create_response.status_code == 302
-    developer_program = DeveloperMortgageProgram.objects.get()
-    assert developer_program.maximum_loan_amount == Decimal('12000000')
-
-    update_response = client.post(
-        reverse(
-            'bank:developer_mortgage_program_update',
-            kwargs={'pk': developer_program.pk},
-        ),
-        data={
-            'company_group': company_group.pk,
-            'real_estate_complex': '',
-            'bank': bank.pk,
-            'mortgage_program': mortgage_program.pk,
-            'price_increase_percent': '-1.25',
-            'grace_period_months': '',
-            'grace_period_interest_rate': '',
-            'minimum_initial_payment_percent': '25',
-            'interest_rate': '5.75',
-            'maximum_loan_term_years': '25',
-            'maximum_loan_amount': '10000000',
-            'rate_discount_percent': '0.25',
-        },
-    )
-
-    assert update_response.status_code == 302
-    developer_program.refresh_from_db()
-    assert developer_program.price_increase_percent == Decimal('-1.25')
-    assert developer_program.grace_period_months is None
-
-    delete_response = client.post(
-        reverse(
-            'bank:developer_mortgage_program_delete',
-            kwargs={'pk': developer_program.pk},
-        )
-    )
-
-    assert delete_response.status_code == 302
-    assert not DeveloperMortgageProgram.objects.exists()
-
-
-@pytest.mark.django_db
 def test_complex_options_only_include_selected_group(
     client,
     moderator,
@@ -376,35 +239,6 @@ def test_complex_options_only_include_selected_group(
             }
         ]
     }
-
-
-@pytest.mark.django_db
-def test_developer_program_list_has_bounded_query_count(
-    client,
-    company_group,
-    bank,
-    mortgage_program,
-):
-    """Список загружает связанные записи без запроса на каждую строку."""
-    DeveloperMortgageProgram.objects.bulk_create(
-        [
-            DeveloperMortgageProgram(
-                company_group=company_group,
-                bank=bank,
-                mortgage_program=mortgage_program,
-                price_increase_percent=Decimal(index),
-            )
-            for index in range(3)
-        ]
-    )
-
-    with CaptureQueriesContext(connection) as captured_queries:
-        response = client.get(
-            reverse('bank:developer_mortgage_program_list')
-        )
-
-    assert response.status_code == 200
-    assert len(captured_queries) <= 8
 
 
 @pytest.mark.django_db
@@ -585,52 +419,6 @@ def test_parser_rejects_missing_required_columns():
 
     with pytest.raises(DeveloperMortgageProgramImportError):
         parse_developer_mortgage_program_workbook(workbook_file)
-
-
-@pytest.mark.django_db
-def test_import_view_requires_moderator_and_displays_summary(
-    client,
-    regular_user,
-    moderator,
-    company_group,
-    bank,
-    mortgage_program,
-):
-    """Only moderators can upload files and see the redirected summary."""
-    create_real_estate_complex(company_group, 'Основной')
-    upload_url = reverse('bank:developer_mortgage_program_import')
-    workbook_bytes = build_import_workbook(
-        [build_import_row()]
-    ).getvalue()
-
-    client.force_login(regular_user)
-    denied_response = client.post(
-        upload_url,
-        data={
-            'workbook_file': SimpleUploadedFile(
-                'programs.xlsx',
-                workbook_bytes,
-            )
-        },
-    )
-    assert denied_response.status_code == 403
-    assert not DeveloperMortgageProgram.objects.exists()
-
-    client.force_login(moderator)
-    response = client.post(
-        upload_url,
-        data={
-            'workbook_file': SimpleUploadedFile(
-                'programs.xlsx',
-                workbook_bytes,
-            )
-        },
-        follow=True,
-    )
-
-    assert response.status_code == 200
-    assert 'Результат импорта' in response.content.decode('utf-8')
-    assert DeveloperMortgageProgram.objects.count() == 1
 
 
 @pytest.mark.django_db

@@ -18,12 +18,11 @@ for (const width of [360, 768, 1280]) {
     let phase = 'ready'
     let releaseLoading
     let loadingGate
-    let dataRequests = new Set()
+    let pausedPath
     await page.route('**/api/**', async (route) => {
       const request = route.request()
       const path = new URL(request.url()).pathname
-      if (request.method() === 'GET' && path !== '/api/v1/auth/session/' && !path.startsWith('/api/v1/catalog-options/')) {
-        dataRequests.add(path)
+      if (request.method() === 'GET' && path === pausedPath) {
         if (phase === 'loading') await loadingGate
         if (phase === 'error') return route.fulfill({ status: 503, json: { detail: 'Временный сбой.' } })
       }
@@ -50,9 +49,8 @@ for (const width of [360, 768, 1280]) {
       .then((response) => response.json())
     assert.ok(classes.results.length)
 
-    const openAndCheck = async (route, checkRecovery = false) => {
-      dataRequests = new Set()
-      const response = await page.goto(isolatedBaseUrl + '/app/' + route)
+    const openAndCheck = async (route, recoveryPath) => {
+      const response = await page.goto(isolatedBaseUrl + '/' + route)
       assert.equal(response.status(), 200, route)
       await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor()
       assert.doesNotMatch(await page.getByRole('main').getByRole('heading', { level: 1 }).innerText(), /не найден|недоступ|недостаточно|не удалось/i, route)
@@ -60,15 +58,19 @@ for (const width of [360, 768, 1280]) {
       await assertReactPageLayout(page)
       await assertFormKeyboard(page)
       await assertFormTraversal(page)
-      if (checkRecovery && dataRequests.size) {
+      if (recoveryPath) {
         const title = await page.getByRole('main').getByRole('heading', { level: 1 }).innerText()
+        pausedPath = recoveryPath
         phase = 'loading'
         loadingGate = new Promise((resolve) => { releaseLoading = resolve })
-        await page.reload()
-        await page.getByRole('main').locator('.async-state--loading').first().waitFor()
-        await assertReactPageLayout(page)
-        phase = 'error'
-        releaseLoading()
+        try {
+          await page.reload()
+          await page.getByRole('main').locator('.async-state--loading').first().waitFor()
+          await assertReactPageLayout(page)
+        } finally {
+          phase = 'error'
+          releaseLoading()
+        }
         const error = page.getByRole('main').locator('.async-state--error').first()
         await error.waitFor()
         await assertReactPageLayout(page)
@@ -85,26 +87,36 @@ for (const width of [360, 768, 1280]) {
           throw new Error(route + ': focus after recovery ' + JSON.stringify(active), { cause: error })
         })
         await assertReactPageLayout(page)
+        pausedPath = undefined
       }
     }
     const routes = [
-      'company-groups', 'company-groups/new', `company-groups/${group.id}/edit`,
-      'developers', 'developers/new', `developers/${property.developerId}/edit`,
-      'properties/new', `properties/${property.id}`, `properties/${property.id}/edit`,
-      'complexes/new', `complexes/${fixtureManifest.complexId}`, `complexes/${fixtureManifest.complexId}/edit`,
-      'banks/new', `banks/${fixtureManifest.bankId}`, `banks/${fixtureManifest.bankId}/edit`,
-      'mortgage-programs/new', `mortgage-programs/${fixtureManifest.mortgageProgramId}`, `mortgage-programs/${fixtureManifest.mortgageProgramId}/edit`,
-      'developer-programs/new', `developer-programs/${program.id}`, `developer-programs/${program.id}/edit`,
-      'customers', 'customers/new', `customers/${customer.id}`, `customers/${customer.id}/edit`,
-      'dictionaries/real-estate-types', 'dictionaries/real-estate-classes', 'dictionaries/apartment-layouts',
-      'dictionaries/apartment-decorations', 'dictionaries/window-views', 'dictionaries/transport-accessibility-types',
-      `dictionaries/real-estate-classes/${classes.results[0].id}/edit`,
-      'profile', 'password/change', 'mortgage/calculations', 'mortgage/trench/calculations',
-      `mortgage/calculations?customerId=${customer.id}`, `mortgage/trench/calculations?customerId=${customer.id}`,
+      'property/company-groups', 'property/company-groups/create', `property/company-groups/${group.id}/update`,
+      'property/developers', 'property/developers/create', `property/developers/${property.developerId}/update`,
+      'property/create', `property/${property.id}`, `property/${property.id}/update`,
+      'property/complexes/create', `property/complexes/${fixtureManifest.complexId}`, `property/complexes/${fixtureManifest.complexId}/update`,
+      'bank/banks/create', `bank/banks/${fixtureManifest.bankId}`, `bank/banks/${fixtureManifest.bankId}/edit`,
+      'bank/mortgage-programs/new', `bank/mortgage-programs/${fixtureManifest.mortgageProgramId}`, `bank/mortgage-programs/${fixtureManifest.mortgageProgramId}/edit`,
+      'bank/developer-programs/create', `bank/developer-programs/${program.id}`, `bank/developer-programs/${program.id}/edit`,
+      'customers', 'customers/create', `customers/${customer.id}`, `customers/${customer.id}/update`,
+      'property/dictionaries/real-estate-types', 'property/dictionaries/real-estate-classes', 'property/dictionaries/apartment-layouts',
+      'property/dictionaries/apartment-decorations', 'property/dictionaries/window-views', 'property/dictionaries/transport-accessibility-types',
+      `property/dictionaries/real-estate-classes/${classes.results[0].id}/edit`,
+      'users/profile/edit', 'users/password/change', 'mortgage/calculations', 'mortgage/trench-calculations',
+      `mortgage/calculations?customerId=${customer.id}`, `mortgage/trench-calculations?customerId=${customer.id}`,
     ]
+    // Only pause requests that control the visible page, including lists,
+    // details, forms, and private history. Auxiliary lookups can load separately.
+    const recoveryRequests = new Map([
+      ['property/company-groups', '/api/v1/company-groups/'],
+      [`property/${property.id}/update`, `/api/v1/properties/${property.id}/`],
+      [`bank/banks/${fixtureManifest.bankId}`, `/api/v1/banks/${fixtureManifest.bankId}/`],
+      [`customers/${customer.id}/update`, `/api/v1/customers/${customer.id}/`],
+      ['mortgage/trench-calculations', '/api/v1/mortgage/trench/calculations/'],
+    ])
     for (const route of routes) {
-      await openAndCheck(route, true)
-      if (['customers/new', 'properties/new', 'profile'].includes(route)) {
+      await openAndCheck(route, recoveryRequests.get(route))
+      if (['customers/create', 'property/create', 'users/profile/edit'].includes(route)) {
         await screenshot(page, 'react-' + route.replaceAll('/', '-') + '-' + width + '.png')
       }
     }
@@ -121,7 +133,8 @@ for (const width of [360, 768, 1280]) {
       assert.equal(savedResponse.status(), 201)
       const saved = await savedResponse.json()
       trackCleanup('/api/v1/' + path + 'calculations/' + saved.id + '/')
-      await openAndCheck(path + 'calculations/' + saved.id)
+      const history = mode === 'trench' ? 'mortgage/trench-calculations' : 'mortgage/calculations'
+      await openAndCheck(`${history}/${saved.id}`)
       await screenshot(page, 'react-' + mode + '-detail-' + width + '.png')
     }
   })

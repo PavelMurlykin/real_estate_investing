@@ -32,9 +32,7 @@ try {
         throw 'Could not start the isolated backend test stack.'
     }
 
-    & docker @composeArguments exec -T `
-        -e REACT_FRONTEND_LEGACY_REDIRECTS_ENABLED=False `
-        web python -m pytest -q @TestPath
+    & docker @composeArguments exec -T web python -m pytest -q @TestPath
     if ($LASTEXITCODE -ne 0) {
         throw 'Backend tests failed.'
     }

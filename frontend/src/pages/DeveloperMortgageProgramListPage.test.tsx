@@ -33,7 +33,7 @@ const program = {
   isActive: true,
   createdAt: '2026-01-10T10:00:00Z',
   updatedAt: '2026-01-11T10:00:00Z',
-  detailUrl: '/developer-programs/9',
+  detailUrl: '/bank/developer-programs/9',
   legacyEditUrl: '/bank/developer-programs/9/edit/',
   legacyCatalogUrl: '/bank/developer-programs/',
 } as const
@@ -87,7 +87,7 @@ describe('DeveloperMortgageProgramListPage', () => {
       'Список программ застройщиков',
     )
     expect(screen.getAllByRole('link', { name: 'Группа Север' })[0])
-      .toHaveAttribute('href', '/developer-programs/9')
+      .toHaveAttribute('href', '/bank/developer-programs/9')
     expect(screen.getAllByText('4,3%').length).toBeGreaterThan(0)
     expect(screen.queryByRole('link', { name: 'Добавить программу' }))
       .not.toBeInTheDocument()
@@ -103,7 +103,7 @@ describe('DeveloperMortgageProgramListPage', () => {
     const fetchMock = vi.fn(async () => Response.json(directory))
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(<DeveloperMortgageProgramListPage />, {
-      initialRoute: '/developer-programs?status=inactive',
+      initialRoute: '/bank/developer-programs?status=inactive',
       queryClient: queryClient(),
     })
 
@@ -132,7 +132,7 @@ describe('DeveloperMortgageProgramListPage', () => {
     })
 
     expect(screen.getByRole('link', { name: 'Добавить программу' }))
-      .toHaveAttribute('href', '/developer-programs/new')
+      .toHaveAttribute('href', '/bank/developer-programs/create')
     expect(screen.getByRole('heading', { name: 'Импорт из XLSX' }))
       .toBeInTheDocument()
     await user.click(screen.getByRole('button', {

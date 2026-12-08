@@ -128,13 +128,13 @@ function renderCreateForm() {
   const queryClient = createAuthenticatedQueryClient()
   return renderWithProviders(
     <Routes>
-      <Route path="/customers/new" element={<CustomerFormPage />} />
+      <Route path="/customers/create" element={<CustomerFormPage />} />
       <Route
         path="/customers/:customerId"
         element={<h1>Карточка клиента сохранена</h1>}
       />
     </Routes>,
-    { initialRoute: '/customers/new', queryClient },
+    { initialRoute: '/customers/create', queryClient },
   )
 }
 
@@ -155,9 +155,9 @@ describe('CustomerFormPage', () => {
     vi.stubGlobal('fetch', writes)
     mockLocationCatalogs()
     renderWithProviders(<Routes>
-      <Route path="/customers/:customerId/edit" element={<CustomerFormPage />} />
+      <Route path="/customers/:customerId/update" element={<CustomerFormPage />} />
       <Route path="/customers/:customerId" element={<h1>Сохранён</h1>} />
-    </Routes>, { initialRoute: '/customers/12/edit', queryClient })
+    </Routes>, { initialRoute: '/customers/12/update', queryClient })
     await screen.findByText(/Место проживания и территория покупки сохранены/)
     await user.click(screen.getByRole('button', { name: 'Сохранить клиента' }))
     await screen.findByRole('heading', { name: 'Сохранён' })
@@ -176,9 +176,9 @@ describe('CustomerFormPage', () => {
     vi.stubGlobal('fetch', writes)
     mockLocationCatalogs()
     renderWithProviders(<Routes>
-      <Route path="/customers/:customerId/edit" element={<CustomerFormPage />} />
+      <Route path="/customers/:customerId/update" element={<CustomerFormPage />} />
       <Route path="/customers/:customerId" element={<h1>Сохранён</h1>} />
-    </Routes>, { initialRoute: '/customers/12/edit', queryClient })
+    </Routes>, { initialRoute: '/customers/12/update', queryClient })
     await screen.findByLabelText('Имя *')
     await chooseOption(user, 'Регион покупки', 'Не выбрано')
     await chooseOption(user, 'Населённый пункт проживания', 'Не выбрано')
@@ -218,9 +218,9 @@ describe('CustomerFormPage', () => {
   it('prompts anonymous visitors to sign in', () => {
     renderWithProviders(
       <Routes>
-        <Route path="/customers/new" element={<CustomerFormPage />} />
+        <Route path="/customers/create" element={<CustomerFormPage />} />
       </Routes>,
-      { initialRoute: '/customers/new' },
+      { initialRoute: '/customers/create' },
     )
 
     expect(
@@ -230,7 +230,7 @@ describe('CustomerFormPage', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Войти' })).toHaveAttribute(
       'href',
-      '/app/login?next=%2Fapp%2Fcustomers%2Fnew',
+      '/users/login?next=%2Fcustomers%2Fcreate',
     )
   })
 
@@ -242,11 +242,11 @@ describe('CustomerFormPage', () => {
     renderWithProviders(
       <Routes>
         <Route
-          path="/customers/:customerId/edit"
+          path="/customers/:customerId/update"
           element={<CustomerFormPage />}
         />
       </Routes>,
-      { initialRoute: '/customers/12/edit', queryClient },
+      { initialRoute: '/customers/12/update', queryClient },
     )
 
     expect(await screen.findByLabelText('Имя *')).toHaveValue('Иван')

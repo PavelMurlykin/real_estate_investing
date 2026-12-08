@@ -16,28 +16,28 @@ const cutoverTest = (name, callback) => test(
 )
 
 const legacyPublicPages = [
-  ['/', '/app/', '', 'Инвестиции в недвижимость — в единой системе'],
-  ['/property/', '/app/properties/', '', 'Объекты недвижимости'],
+  ['/', '/', '', 'Инвестиции в недвижимость — в единой системе'],
+  ['/property/', '/property/', '', 'Объекты недвижимости'],
   [
     '/property/dictionaries/?model=window_view&page=1',
-    '/app/dictionaries/window-views/',
+    '/property/dictionaries/window-views/',
     '?page=1',
     'Справочники объектов',
   ],
-  ['/locations/?model=city', '/app/locations/cities/', '', 'Локации'],
+  ['/locations/?model=city', '/locations/cities/', '', 'Населённые пункты'],
   [
     '/bank/?model=mortgage_program',
-    '/app/mortgage-programs/',
+    '/bank/mortgage-programs/',
     '',
     'Ипотечные программы',
   ],
-  ['/mortgage/', '/app/mortgage/', '', 'Ипотечный калькулятор'],
-  ['/users/register/', '/app/register/', '', 'Регистрация'],
+  ['/mortgage/', '/mortgage/', '', 'Ипотечный калькулятор'],
+  ['/users/register/', '/users/register/', '', 'Регистрация'],
 ]
 
 for (const width of [360, 1280]) {
   cutoverTest(
-    `legacy public pages enter React through temporary redirects at ${width}px`,
+    `legacy public pages open React on their original addresses at ${width}px`,
     async (context) => {
       const page = await createIsolatedPage(context, { width, height: 900 })
       const pageErrors = []
@@ -50,7 +50,7 @@ for (const width of [360, 1280]) {
           new URL(legacyRoute, isolatedBaseUrl).href,
         )
         assert.equal(response?.status(), 200)
-        assert.ok(response?.request().redirectedFrom())
+        assert.equal(Boolean(response?.request().redirectedFrom()), legacyRoute.includes("?"))
         const finalUrl = new URL(page.url())
         assert.equal(finalUrl.pathname, expectedPath)
         assert.equal(finalUrl.search, expectedSearch)
@@ -76,13 +76,13 @@ cutoverTest(
   async (context) => {
     const page = await createIsolatedPage(context, { width: 1280, height: 900 })
     await page.goto(new URL(
-      '/users/login/?next=%2Fapp%2Fcustomers',
+      '/app/login/?next=%2Fapp%2Fcustomers',
       isolatedBaseUrl,
     ).href)
     await page.getByRole('heading', { name: 'Вход', exact: true }).waitFor()
     let finalUrl = new URL(page.url())
-    assert.equal(finalUrl.pathname, '/app/login/')
-    assert.equal(finalUrl.searchParams.get('next'), '/app/customers')
+    assert.equal(finalUrl.pathname, '/users/login/')
+    assert.equal(finalUrl.searchParams.get('next'), '/customers/')
 
     await page.goto(new URL('/customers/', isolatedBaseUrl).href)
     await page.getByRole('heading', {
@@ -90,13 +90,13 @@ cutoverTest(
       exact: true,
     }).waitFor()
     finalUrl = new URL(page.url())
-    assert.equal(finalUrl.pathname, '/app/customers/')
+    assert.equal(finalUrl.pathname, '/customers/')
 
     await page.goto(new URL('/users/profile/edit/', isolatedBaseUrl).href)
     await page.getByRole('heading', { name: 'Вход', exact: true }).waitFor()
     finalUrl = new URL(page.url())
-    assert.match(finalUrl.pathname, /^\/app\/login\/?$/)
-    assert.equal(finalUrl.searchParams.get('next'), '/app/profile')
+    assert.match(finalUrl.pathname, /^\/users\/login\/?$/)
+    assert.equal(finalUrl.searchParams.get('next'), '/users/profile/edit')
   },
 )
 
@@ -120,7 +120,7 @@ cutoverTest(
     const finalUrl = new URL(page.url())
     assert.equal(
       finalUrl.pathname,
-      `/app/mortgage-programs/${fixtureManifest.mortgageProgramId}/edit/`,
+      `/bank/mortgage-programs/${fixtureManifest.mortgageProgramId}/edit/`,
     )
     assert.equal(finalUrl.search, '?page=2')
   },
@@ -134,7 +134,7 @@ cutoverTest(
       { width: 1280, height: 900 },
       { allowedUnsafeRequests: ['POST /'] },
     )
-    await page.goto(new URL('/app/', isolatedBaseUrl).href)
+    await page.goto(new URL('/', isolatedBaseUrl).href)
 
     const results = await page.evaluate(async () => {
       const apiResponse = await fetch('/api/v1/auth/session/', {

@@ -29,7 +29,7 @@ def homepage_catalog(saved_calculation_property):
 
 
 @pytest.mark.django_db
-def test_homepage_defaults_match_django_and_preserve_card_fields(
+def test_homepage_keeps_default_city_and_card_fields(
     client, homepage_catalog, django_assert_num_queries,
 ):
     """Restore the preferred city, image and location preview without N+1."""
@@ -47,8 +47,6 @@ def test_homepage_defaults_match_django_and_preserve_card_fields(
     assert row['photoUrl'].endswith('/homepage.jpg')
     assert row['mapUrl'] == preferred.map_link
     assert row['presentationUrl'] == preferred.presentation_link
-    django_page = client.get(reverse('homepage:index'))
-    assert django_page.context['selected_city'].pk == data['selectedCity']['id']
     assert client.get(reverse('api_v1:homepage_complex_list'), {
         'city': original.district.city_id,
     }).json()['results'][0]['id'] == original.pk

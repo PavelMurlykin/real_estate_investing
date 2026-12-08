@@ -9,9 +9,14 @@ import { assertDetailKeyboard } from './detail-style-helpers.mjs'
 // Synthetic, schema-shaped data shared with the existing component scenarios.
 const fixtures = JSON.parse(await readFile(new URL('./detail-fixtures.json', import.meta.url), 'utf8'))
 const records = [
-  ['banks', 'bank'], ['mortgage-programs', 'program'], ['developer-programs', 'developerProgram'],
-  ['properties', 'property'], ['complexes', 'complex'], ['customers', 'customer'],
-  ['mortgage/calculations', 'market'], ['mortgage/trench/calculations', 'trench'],
+  ['bank/banks', 'banks', 'bank'],
+  ['bank/mortgage-programs', 'mortgage-programs', 'program'],
+  ['bank/developer-programs', 'developer-mortgage-programs', 'developerProgram'],
+  ['property', 'properties', 'property'],
+  ['property/complexes', 'complexes', 'complex'],
+  ['customers', 'customers', 'customer'],
+  ['mortgage/calculations', 'mortgage/calculations', 'market'],
+  ['mortgage/trench-calculations', 'mortgage/trench/calculations', 'trench'],
 ]
 
 async function mockDetails(page, data = fixtures) {
@@ -19,8 +24,9 @@ async function mockDetails(page, data = fixtures) {
     const path = new URL(route.request().url()).pathname
     const payload = path === '/api/v1/auth/session/' ? data.session
       : path === `/api/v1/customers/${data.customer.id}/calculations/` ? data.customerCalculations
+      : path === `/api/v1/complexes/${data.complex.id}/locations/` ? { locations: [], buildings: [] }
       : path.startsWith('/api/v1/catalog-options/') ? { results: [], selected: [], totalCount: 0, page: 1, nextPage: null }
-      : records.find(([resource, key]) => path === `/api/v1/${resource === 'developer-programs' ? 'developer-mortgage-programs' : resource}/${data[key].id}/`)?.[1]
+      : records.find(([, resource, key]) => path === `/api/v1/${resource}/${data[key].id}/`)?.[2]
     assert.ok(payload, 'Unexpected API request: ' + path)
     assert.equal(route.request().method(), 'GET', 'Detail checks must not change data')
     return route.fulfill({ json: typeof payload === 'string' ? data[payload] : payload })
@@ -36,8 +42,8 @@ for (const width of [360, 768, 1280]) {
       const page = await createPage(context, { width, height: 900 })
       await page.addInitScript((value) => localStorage.setItem('theme-preference', value), theme)
       await mockDetails(page)
-      for (const [resource, key] of records) {
-        await page.goto(baseUrl + '/app/' + resource + '/' + fixtures[key].id)
+      for (const [route, , key] of records) {
+        await page.goto(baseUrl + '/' + route + '/' + fixtures[key].id)
         await page.locator('.detail-page > .page-header h1').waitFor()
         await assertReactPageLayout(page)
         await screenshot(page, `detail-${key}-${theme}-${width}.png`)
@@ -90,8 +96,8 @@ test('detail pages wrap long names and retain empty states at 320px', async (con
   Object.assign(data.customer, { fullName: long, email: long + '@example.com', comment: long })
   Object.assign(data.developerProgram, { companyGroupName: long, bankName: long })
   await mockDetails(page, data)
-  for (const [resource, key] of records) {
-    await page.goto(baseUrl + '/app/' + resource + '/' + data[key].id)
+  for (const [route, , key] of records) {
+    await page.goto(baseUrl + '/' + route + '/' + data[key].id)
     await page.locator('.detail-page > .page-header h1').waitFor()
     await assertReactPageLayout(page)
   }
@@ -108,7 +114,7 @@ test('detail deletion keeps focus during a pending request and recovers after co
     await pending
     return route.fulfill({ status: 409, json: { detail: 'Есть связанные программы.' } })
   })
-  await page.goto(baseUrl + '/app/banks/' + fixtures.bank.id)
+  await page.goto(baseUrl + '/bank/banks/' + fixtures.bank.id)
   const trigger = page.locator('.page-header').getByRole('button', { name: 'Удалить', exact: true })
   await trigger.click()
   const dialog = page.getByRole('alertdialog')

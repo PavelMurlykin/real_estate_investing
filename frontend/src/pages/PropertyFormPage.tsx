@@ -168,7 +168,7 @@ export function PropertyFormPage() {
       await queryClient.invalidateQueries({ queryKey: ['overview'] })
       await queryClient.invalidateQueries({ queryKey: ['property-form-options'] })
       queryClient.setQueryData(['property', property.id], property)
-      navigate(`/properties/${property.id}${customerQuery}`)
+      navigate(`/property/${property.id}${customerQuery}`)
     },
   })
   const fieldErrors = extractFieldErrors(mutation.error)
@@ -307,7 +307,7 @@ export function PropertyFormPage() {
         title="Объект не найден"
         description="Проверьте адрес или вернитесь к каталогу недвижимости."
         action={(
-          <Link className="button button--secondary" to="/properties">
+          <Link className="button button--secondary" to="/property">
             К каталогу
           </Link>
         )}
@@ -322,7 +322,7 @@ export function PropertyFormPage() {
         title="Недостаточно прав"
         description="Создавать и редактировать объекты могут модераторы каталога."
         action={(
-          <Link className="button button--secondary" to="/properties">
+          <Link className="button button--secondary" to="/property">
             К каталогу
           </Link>
         )}
@@ -352,8 +352,8 @@ export function PropertyFormPage() {
   const hasTruncatedOptions = Object.values(options.truncated).some(Boolean)
   const property = propertyQuery.data
   const cancelPath = isEditing
-    ? `/properties/${propertyIdentifier}${customerQuery}`
-    : `/properties${customerQuery}`
+    ? `/property/${propertyIdentifier}${customerQuery}`
+    : `/property${customerQuery}`
   const hasGeneralError = mutation.isError && (
     Object.keys(fieldErrors).length === 0
     || Boolean(fieldErrors.non_field_errors)

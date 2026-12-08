@@ -114,7 +114,7 @@ export function MortgageProgramFormPage() {
       await Promise.all(['mortgage-programs', 'mortgage-options', 'mortgage-developer-options'].map(
         (key) => queryClient.invalidateQueries({ queryKey: [key] }),
       ))
-      navigate(`/mortgage-programs/${program.id}`)
+      navigate(`/bank/mortgage-programs/${program.id}`)
     },
   })
   useDocumentTitle(isEditing
@@ -232,7 +232,7 @@ export function MortgageProgramFormPage() {
   }
 
   const backLink = (
-    <Link className="button button--secondary" to="/mortgage-programs">
+    <Link className="button button--secondary" to="/bank/mortgage-programs">
       К списку
     </Link>
   )
@@ -249,8 +249,8 @@ export function MortgageProgramFormPage() {
   if (sessionQuery.isError) return <ErrorState title="Не удалось проверить вход" isRetrying={sessionQuery.isFetching} onRetry={() => sessionQuery.refetch()} />
   if (!sessionQuery.data?.isAuthenticated) {
     const nextPath = isEditing
-      ? `/app/mortgage-programs/${identifier}/edit`
-      : '/app/mortgage-programs/new'
+      ? `/bank/mortgage-programs/${identifier}/edit`
+      : '/bank/mortgage-programs/new'
     return (
       <EmptyState
         title="Войдите для управления программами"
@@ -258,7 +258,7 @@ export function MortgageProgramFormPage() {
         action={(
           <a
             className="button button--primary"
-            href={`/app/login?next=${encodeURIComponent(nextPath)}`}
+            href={`/users/login?next=${encodeURIComponent(nextPath)}`}
           >
             Войти
           </a>

@@ -89,7 +89,7 @@ describe('PropertyListPage', () => {
     )
     expect(
       screen.getAllByRole('link', { name: /Открыть квартиру 101/ })[0],
-    ).toHaveAttribute('href', '/properties/1')
+    ).toHaveAttribute('href', '/property/1')
     expect(
       screen.getAllByRole('link', { name: /Рассчитать ипотеку/ })[0],
     ).toHaveAttribute(
@@ -159,7 +159,7 @@ describe('PropertyListPage', () => {
       .toHaveAttribute('href', '/customers/12')
     expect(
       screen.getAllByRole('link', { name: /Открыть квартиру 101/ })[0],
-    ).toHaveAttribute('href', '/properties/1?customerId=12')
+    ).toHaveAttribute('href', '/property/1?customerId=12')
     expect(
       screen.getAllByRole('link', { name: /Рассчитать ипотеку/ })[0],
     ).toHaveAttribute(

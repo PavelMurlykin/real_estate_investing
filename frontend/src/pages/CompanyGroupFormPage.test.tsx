@@ -41,11 +41,11 @@ function createManagerQueryClient() {
 function renderCreateForm() {
   return renderWithProviders(
     <Routes>
-      <Route path="/company-groups/new" element={<CompanyGroupFormPage />} />
-      <Route path="/company-groups" element={<h1>Справочник сохранён</h1>} />
+      <Route path="/property/company-groups/create" element={<CompanyGroupFormPage />} />
+      <Route path="/property/company-groups" element={<h1>Справочник сохранён</h1>} />
     </Routes>,
     {
-      initialRoute: '/company-groups/new',
+      initialRoute: '/property/company-groups/create',
       queryClient: createManagerQueryClient(),
     },
   )
@@ -55,9 +55,9 @@ describe('CompanyGroupFormPage', () => {
   it('prompts anonymous visitors to sign in', () => {
     renderWithProviders(
       <Routes>
-        <Route path="/company-groups/new" element={<CompanyGroupFormPage />} />
+        <Route path="/property/company-groups/create" element={<CompanyGroupFormPage />} />
       </Routes>,
-      { initialRoute: '/company-groups/new' },
+      { initialRoute: '/property/company-groups/create' },
     )
 
     expect(
@@ -67,7 +67,7 @@ describe('CompanyGroupFormPage', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Войти' })).toHaveAttribute(
       'href',
-      '/app/login?next=%2Fapp%2Fcompany-groups%2Fnew',
+      '/users/login?next=%2Fproperty%2Fcompany-groups%2Fcreate',
     )
   })
 
@@ -146,13 +146,13 @@ describe('CompanyGroupFormPage', () => {
     renderWithProviders(
       <Routes>
         <Route
-          path="/company-groups/:companyGroupId/edit"
+          path="/property/company-groups/:companyGroupId/update"
           element={<CompanyGroupFormPage />}
         />
-        <Route path="/company-groups" element={<h1>Справочник сохранён</h1>} />
+        <Route path="/property/company-groups" element={<h1>Справочник сохранён</h1>} />
       </Routes>,
       {
-        initialRoute: '/company-groups/7/edit',
+        initialRoute: '/property/company-groups/7/update',
         queryClient,
       },
     )

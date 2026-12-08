@@ -101,7 +101,7 @@ export function RealEstateComplexListPage() {
         </div>
         {canManageCatalogs ? (
           <div className="page-header__actions">
-            <Link className="button button--primary" to="/complexes/new">
+            <Link className="button button--primary" to="/property/complexes/create">
               Добавить ЖК
             </Link>
           </div>
@@ -148,7 +148,7 @@ export function RealEstateComplexListPage() {
           title="Жилые комплексы не найдены"
           description="Измените фильтры или добавьте новый жилой комплекс."
           action={canManageCatalogs ? (
-            <Link className="button button--primary" to="/complexes/new">
+            <Link className="button button--primary" to="/property/complexes/create">
               Добавить ЖК
             </Link>
           ) : undefined}
@@ -177,7 +177,7 @@ export function RealEstateComplexListPage() {
                     <td>
                       <Link
                         className="text-link"
-                        to={`/complexes/${realEstateComplex.id}`}
+                        to={`/property/complexes/${realEstateComplex.id}`}
                       >
                         {realEstateComplex.name}
                       </Link>
@@ -192,7 +192,7 @@ export function RealEstateComplexListPage() {
                       <div className="row-actions">
                         <Link
                           className="row-action"
-                          to={`/complexes/${realEstateComplex.id}`}
+                          to={`/property/complexes/${realEstateComplex.id}`}
                           aria-label={`Открыть: ${realEstateComplex.name}`}
                         >
                           →
@@ -201,7 +201,7 @@ export function RealEstateComplexListPage() {
                           <>
                             <Link
                               className="row-action"
-                              to={`/complexes/${realEstateComplex.id}/edit`}
+                              to={`/property/complexes/${realEstateComplex.id}/update`}
                               aria-label={`Редактировать: ${realEstateComplex.name}`}
                             >
                               ✎
@@ -245,11 +245,11 @@ export function RealEstateComplexListPage() {
                   <div><dt>Корпусов</dt><dd>{realEstateComplex.buildingCount}</dd></div>
                 </dl>
                 <div className="property-mobile-card__actions">
-                  <Link className="text-link" to={`/complexes/${realEstateComplex.id}`}>
+                  <Link className="text-link" to={`/property/complexes/${realEstateComplex.id}`}>
                     Подробнее
                   </Link>
                   {canManageCatalogs ? (
-                    <Link className="text-link" to={`/complexes/${realEstateComplex.id}/edit`}>
+                    <Link className="text-link" to={`/property/complexes/${realEstateComplex.id}/update`}>
                       Редактировать
                     </Link>
                   ) : null}

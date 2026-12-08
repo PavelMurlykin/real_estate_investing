@@ -39,7 +39,7 @@ describe('HomepageComplexes', () => {
     expect(screen.getByRole('img', { name: 'ЖК Петербург' })).toHaveAttribute('src', '/media/complex.jpg')
     expect(screen.getByText('Приморский')).toBeInTheDocument()
     expect(screen.getByText('Описание локации')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Объекты ЖК' })).toHaveAttribute('href', '/properties?realEstateComplex=1')
+    expect(screen.getByRole('link', { name: 'Объекты ЖК' })).toHaveAttribute('href', '/property?realEstateComplex=1')
     await user.click(screen.getByRole('button', { name: 'Показать ещё ЖК' }))
     expect(await screen.findByRole('heading', { name: 'Второй ЖК' })).toBeInTheDocument()
     expect(fetchMock.mock.calls.some(([path]) => path.includes('/homepage/') && path.includes('page=2'))).toBe(true)

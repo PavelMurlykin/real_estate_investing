@@ -73,8 +73,8 @@ export function HomepageComplexes() {
                 </dl>
                 {complex.description ? <p className="complex-copy">{complex.description}</p> : null}
                 <div className="page-header__actions">
-                  <Link className="button button--secondary" to={`/complexes/${complex.id}`}>Подробнее о ЖК</Link>
-                  <Link className="button button--primary" to={`/properties?realEstateComplex=${complex.id}`}>Объекты ЖК</Link>
+                  <Link className="button button--secondary" to={`/property/complexes/${complex.id}`}>Подробнее о ЖК</Link>
+                  <Link className="button button--primary" to={`/property?realEstateComplex=${complex.id}`}>Объекты ЖК</Link>
                   {complex.mapUrl ? <a className="button button--secondary" href={complex.mapUrl} target="_blank" rel="noreferrer">Карта ЖК</a> : null}
                   {complex.presentationUrl ? <a className="text-link" href={complex.presentationUrl} target="_blank" rel="noreferrer">Презентация</a> : null}
                 </div>

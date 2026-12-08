@@ -23,7 +23,7 @@ for (const width of [360, 768, 1280]) {
         const current = Number(query.get('page') ?? 1)
         return route.fulfill({ json: { page: current, pageSize: 20, totalCount: rows.length, totalPages: Math.ceil(rows.length / 20), results: rows.slice((current - 1) * 20, current * 20) } })
       })
-      await page.goto(baseUrl + '/app/banks?customerId=42')
+      await page.goto(baseUrl + '/bank?customerId=42')
       const table = page.getByRole('table', { name: 'Список банков' })
       await table.waitFor()
       await assertReactPageLayout(page)

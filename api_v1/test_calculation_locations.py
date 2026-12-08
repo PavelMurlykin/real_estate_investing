@@ -1,5 +1,7 @@
 """Verify effective geography without modifying saved financial results or links."""
 
+from urllib.parse import parse_qs, urlsplit
+
 import pytest
 from django.db import connection
 from django.test import Client
@@ -202,20 +204,24 @@ def test_location_filters_preserve_ownership(client, location_calculations):
 
 
 @pytest.mark.django_db
-def test_fallback_pages_search_both_localities_and_keep_customer_links(
+def test_history_bookmarks_keep_locality_filters(
     client, location_calculations,
 ):
-    """Render the same geography in native mortgage, tranche and customer tables."""
+    """Open old history and customer links with their saved locality filters."""
     data = location_calculations
-    paths = (reverse('mortgage:calculation_list'), reverse('mortgage:trench_calculation_list'),
-             reverse('customer:detail', kwargs={'pk': data['customer'].pk}))
-    for path in paths:
-        for town, label in [('pushkin', 'Пушкин'), ('strelna', 'Стрельна')]:
-            response = client.get(path, {'legacy': 1, 'localityId': data['catalog'][town][0].pk})
-            assert response.status_code == 200
-            assert label in response.content.decode()
-            assert 'name="localityId"' in response.content.decode()
-            assert 'name="regionLocationId"' in response.content.decode()
+    paths = (
+        (reverse('mortgage:calculation_list'), 'localityId'),
+        (reverse('mortgage:trench_calculation_list'), 'localityId'),
+        (reverse('customer:detail', kwargs={'pk': data['customer'].pk}), 'calculationLocalityId'),
+    )
+    for path, parameter_name in paths:
+        for town in ('pushkin', 'strelna'):
+            identifier = data['catalog'][town][0].pk
+            response = client.get(path, {'legacy': 1, 'localityId': identifier})
+            assert response.status_code == 302
+            destination = urlsplit(response.url)
+            assert destination.path == path
+            assert parse_qs(destination.query) == {parameter_name: [str(identifier)]}
 
 
 @pytest.mark.django_db

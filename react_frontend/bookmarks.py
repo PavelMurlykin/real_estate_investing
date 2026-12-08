@@ -1,75 +1,73 @@
-from collections.abc import Callable, Mapping
 from urllib.parse import quote
 
-from django.conf import settings
-from django.http import HttpRequest, HttpResponseRedirect, QueryDict
-from django.http.response import HttpResponseBase
-from django.urls import reverse
+from django.http import QueryDict
 
 
 LEGACY_VIEW_TO_REACT_ROUTE = {
     'homepage:index': '',
-    'users:register': 'register/',
-    'users:login': 'login/',
-    'users:profile_edit': 'profile/',
-    'users:password_change': 'password/change/',
-    'users:password_change_done': 'profile/',
-    'users:password_reset': 'password/reset/',
-    'users:password_reset_done': 'password/reset/',
-    'users:password_reset_confirm': 'password/reset/{uidb64}/{token}/',
-    'users:password_reset_complete': 'login/',
-    'property:dictionary_catalog': 'dictionaries/real-estate-types/',
-    'property:company_group_list': 'company-groups/',
-    'property:company_group_create': 'company-groups/new/',
-    'property:company_group_update': 'company-groups/{pk}/edit/',
-    'property:company_group_delete': 'company-groups/',
-    'property:developer_list': 'developers/',
-    'property:developer_create': 'developers/new/',
-    'property:developer_registry_import': 'developers/',
-    'property:developer_update': 'developers/{pk}/edit/',
-    'property:developer_delete': 'developers/',
-    'property:complex_list': 'complexes/',
-    'property:complex_create': 'complexes/new/',
-    'property:complex_update': 'complexes/{pk}/edit/',
-    'property:complex_detail': 'complexes/{pk}/',
-    'property:complex_delete': 'complexes/{pk}/',
-    'property:list': 'properties/',
-    'property:create': 'properties/new/',
-    'property:detail': 'properties/{pk}/',
-    'property:update': 'properties/{pk}/edit/',
-    'property:delete': 'properties/{pk}/',
-    'location:location_catalog': 'locations/regions/',
-    'bank:catalog': 'banks/',
-    'bank:bank_create': 'banks/new/',
-    'bank:bank_detail': 'banks/{pk}/',
-    'bank:bank_update': 'banks/{pk}/edit/',
-    'bank:developer_mortgage_program_list': 'developer-programs/',
-    'bank:developer_mortgage_program_create': 'developer-programs/new/',
-    'bank:developer_mortgage_program_import': 'developer-programs/',
-    'bank:developer_mortgage_program_update': 'developer-programs/{pk}/edit/',
-    'bank:developer_mortgage_program_delete': 'developer-programs/{pk}/',
-    'bank:key_rate_list': 'key-rate/',
+    'users:register': 'users/register/',
+    'users:login': 'users/login/',
+    'users:profile_edit': 'users/profile/edit/',
+    'users:password_change': 'users/password/change/',
+    'users:password_change_done': 'users/profile/edit/',
+    'users:password_reset': 'users/password/reset/',
+    'users:password_reset_done': 'users/password/reset/',
+    'users:password_reset_confirm': 'users/password/reset/{uidb64}/{token}/',
+    'users:password_reset_complete': 'users/login/',
+    'property:dictionary_catalog': 'property/dictionaries/',
+    'property:company_group_list': 'property/company-groups/',
+    'property:company_group_create': 'property/company-groups/create/',
+    'property:company_group_update': 'property/company-groups/{pk}/update/',
+    'property:company_group_delete': 'property/company-groups/',
+    'property:developer_list': 'property/developers/',
+    'property:developer_create': 'property/developers/create/',
+    'property:developer_registry_import': 'property/developers/',
+    'property:developer_update': 'property/developers/{pk}/update/',
+    'property:developer_delete': 'property/developers/',
+    'property:complex_list': 'property/complexes/',
+    'property:complex_create': 'property/complexes/create/',
+    'property:complex_update': 'property/complexes/{pk}/update/',
+    'property:complex_detail': 'property/complexes/{pk}/',
+    'property:complex_delete': 'property/complexes/{pk}/',
+    'property:list': 'property/',
+    'property:create': 'property/create/',
+    'property:detail': 'property/{pk}/',
+    'property:update': 'property/{pk}/update/',
+    'property:delete': 'property/{pk}/',
+    'location:location_catalog': 'locations/',
+    'bank:catalog': 'bank/',
+    'bank:bank_create': 'bank/banks/create/',
+    'bank:bank_detail': 'bank/banks/{pk}/',
+    'bank:bank_update': 'bank/banks/{pk}/edit/',
+    'bank:developer_mortgage_program_list': 'bank/developer-programs/',
+    'bank:developer_mortgage_program_create': 'bank/developer-programs/create/',
+    'bank:developer_mortgage_program_import': 'bank/developer-programs/',
+    'bank:developer_mortgage_program_update': 'bank/developer-programs/{pk}/edit/',
+    'bank:developer_mortgage_program_delete': 'bank/developer-programs/{pk}/',
+    'bank:key_rate_list': 'bank/key-rate/',
     'mortgage:mortgage_calculator': 'mortgage/',
     'mortgage:calculation_list': 'mortgage/calculations/',
     'mortgage:calculation_detail': 'mortgage/calculations/{pk}/',
-    'mortgage:trench_calculation_list': 'mortgage/trench/calculations/',
-    'mortgage:trench_calculation_detail': 'mortgage/trench/calculations/{pk}/',
+    'mortgage:calculation_delete': 'mortgage/calculations/{pk}/',
+    'mortgage:trench_calculation_list': 'mortgage/trench-calculations/',
+    'mortgage:trench_calculation_detail': 'mortgage/trench-calculations/{pk}/',
+    'mortgage:trench_calculation_delete': 'mortgage/trench-calculations/{pk}/',
     'customer:list': 'customers/',
-    'customer:create': 'customers/new/',
+    'customer:create': 'customers/create/',
     'customer:detail': 'customers/{pk}/',
-    'customer:update': 'customers/{pk}/edit/',
+    'customer:update': 'customers/{pk}/update/',
     'customer:delete': 'customers/{pk}/',
 }
 
 CATALOG_REACT_ROUTES = {
     'property:dictionary_catalog': {
-        'real_estate_type': 'dictionaries/real-estate-types/',
-        'real_estate_class': 'dictionaries/real-estate-classes/',
-        'apartment_layout': 'dictionaries/apartment-layouts/',
-        'apartment_decoration': 'dictionaries/apartment-decorations/',
-        'window_view': 'dictionaries/window-views/',
+        'real_estate_type': 'property/dictionaries/real-estate-types/',
+        'real_estate_class': 'property/dictionaries/real-estate-classes/',
+        'apartment_layout': 'property/dictionaries/apartment-layouts/',
+        'apartment_decoration': 'property/dictionaries/apartment-decorations/',
+        'window_view': 'property/dictionaries/window-views/',
         'transport_accessibility_type': (
-            'dictionaries/transport-accessibility-types/'
+            'property/dictionaries/transport-accessibility-types/'
         ),
     },
     'location:location_catalog': {
@@ -82,11 +80,11 @@ CATALOG_REACT_ROUTES = {
         'metro_system': 'locations/metro-systems/',
     },
     'bank:catalog': {
-        'bank': 'banks/',
-        'mortgage_program': 'mortgage-programs/',
-        'mortgage_program_regional_credit_limit': 'mortgage-programs/',
-        'mortgage_program_alias': 'mortgage-programs/',
-        'bank_program': 'banks/',
+        'bank': 'bank/banks/',
+        'mortgage_program': 'bank/mortgage-programs/',
+        'mortgage_program_regional_credit_limit': 'bank/mortgage-programs/',
+        'mortgage_program_alias': 'bank/mortgage-programs/',
+        'bank_program': 'bank/',
     },
 }
 
@@ -251,12 +249,14 @@ def specialize_catalog_route(
     ):
         safe_identifier = quote(edit_identifier, safe='')
         return f'{route}{safe_identifier}/edit/'
+    if requested_model in {'bank', 'region', 'real_estate_type'}:
+        return default_route
     return route
 
 
 def build_react_frontend_url(
     view_name: str,
-    route_keyword_arguments: Mapping[str, object],
+    route_keyword_arguments: dict[str, object],
     query_parameters: QueryDict | None = None,
 ) -> str | None:
     """Build a local React URL for a migrated legacy Django page."""
@@ -267,8 +267,9 @@ def build_react_frontend_url(
     remaining_query_parameters = (
         query_parameters.copy()
         if query_parameters is not None
-        else QueryDict()
+        else QueryDict(mutable=True)
     )
+    remaining_query_parameters.pop('legacy', None)
     route_pattern = specialize_catalog_route(
         view_name,
         route_pattern,
@@ -285,58 +286,9 @@ def build_react_frontend_url(
     except KeyError:
         return None
 
-    frontend_root = reverse('react_frontend:index')
-    destination = f'{frontend_root}{route}'
+    destination = f'/{route}'
     if remaining_query_parameters:
         query_string = remaining_query_parameters.urlencode()
         if query_string:
             destination = f'{destination}?{query_string}'
     return destination
-
-
-class LegacyFrontendRedirectMiddleware:
-    """Redirect migrated legacy pages to React when cutover is enabled."""
-
-    allowed_methods = frozenset({'GET', 'HEAD'})
-
-    def __init__(
-        self,
-        get_response: Callable[[HttpRequest], HttpResponseBase],
-    ) -> None:
-        """Store the next middleware callable."""
-        self.get_response = get_response
-
-    def __call__(self, request: HttpRequest) -> HttpResponseBase:
-        """Continue the middleware chain for non-redirected requests."""
-        return self.get_response(request)
-
-    def process_view(
-        self,
-        request: HttpRequest,
-        view_function: Callable[..., HttpResponseBase],
-        view_arguments: tuple[object, ...],
-        view_keyword_arguments: dict[str, object],
-    ) -> HttpResponseBase | None:
-        """Redirect a resolved legacy page without affecting write methods."""
-        del view_function, view_arguments
-        if not getattr(
-            settings,
-            'REACT_FRONTEND_LEGACY_REDIRECTS_ENABLED',
-            False,
-        ):
-            return None
-        if request.method not in self.allowed_methods:
-            return None
-        if request.GET.get('legacy') == '1':
-            return None
-        if request.resolver_match is None:
-            return None
-
-        destination = build_react_frontend_url(
-            request.resolver_match.view_name,
-            view_keyword_arguments,
-            request.GET,
-        )
-        if destination is None:
-            return None
-        return HttpResponseRedirect(destination)

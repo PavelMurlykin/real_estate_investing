@@ -178,7 +178,7 @@ function PropertyDictionaryEditor({
       )
       setFormState(emptyFormState)
       setFieldErrors({})
-      navigate(`/dictionaries/${dictionaryKey}`)
+      navigate(`/property/dictionaries/${dictionaryKey}`)
     },
     onError: (error) => setFieldErrors(parseApiErrors(error)),
   })
@@ -295,7 +295,7 @@ function PropertyDictionaryEditor({
           {isEditing ? (
             <Link
               className="button button--secondary"
-              to={`/dictionaries/${dictionaryKey}`}
+              to={`/property/dictionaries/${dictionaryKey}`}
             >
               Отмена
             </Link>
@@ -362,7 +362,7 @@ export function PropertyDictionaryPage() {
         queryKey: ['property-dictionary', dictionaryKey, deletedEntry.id],
       })
       if (dictionaryEntryIdentifier === deletedEntry.id) {
-        navigate(`/dictionaries/${dictionaryKey}`)
+        navigate(`/property/dictionaries/${dictionaryKey}`)
       }
       window.setTimeout(() => restoreFocus(deleteTriggerRef.current), 0)
     },
@@ -410,7 +410,7 @@ export function PropertyDictionaryPage() {
         title="Справочник не найден"
         description="Выберите доступный справочник в разделе недвижимости."
         action={(
-          <Link className="button button--secondary" to="/dictionaries/real-estate-types">
+          <Link className="button button--secondary" to="/property/dictionaries/real-estate-types">
             К справочникам
           </Link>
         )}
@@ -429,7 +429,7 @@ export function PropertyDictionaryPage() {
       <EmptyState
         title="Недостаточно прав"
         description="Редактировать общие справочники могут только модераторы."
-        action={<Link className="button button--secondary" to={`/dictionaries/${dictionaryKey}`}>К списку</Link>}
+        action={<Link className="button button--secondary" to={`/property/dictionaries/${dictionaryKey}`}>К списку</Link>}
       />
     )
   }
@@ -451,7 +451,7 @@ export function PropertyDictionaryPage() {
       </header>
 
       <SectionNavigation label="Справочники объектов" items={dictionaryConfigurations.map((item) => ({
-        to: `/dictionaries/${item.key}`, label: item.title,
+        to: `/property/dictionaries/${item.key}`, label: item.title,
       }))} />
 
       <section className="filter-panel dictionary-filter-panel" aria-label={`Фильтры: ${configuration.title}`}>
@@ -509,7 +509,7 @@ export function PropertyDictionaryPage() {
                             <div className="row-actions">
                               <Link
                                 className="row-action"
-                                to={`/dictionaries/${dictionaryKey}/${entry.id}/edit`}
+                                to={`/property/dictionaries/${dictionaryKey}/${entry.id}/edit`}
                                 aria-label={`Редактировать: ${entry.name}`}
                               >
                                 ✎
@@ -548,7 +548,7 @@ export function PropertyDictionaryPage() {
                     </dl>
                     {canManageCatalogs ? (
                       <div className="row-actions">
-                        <Link className="text-link" to={`/dictionaries/${dictionaryKey}/${entry.id}/edit`}>
+                        <Link className="text-link" to={`/property/dictionaries/${dictionaryKey}/${entry.id}/edit`}>
                           Редактировать
                         </Link>
                         <button

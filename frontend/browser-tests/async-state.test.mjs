@@ -13,7 +13,7 @@ for (const width of [360, 1280]) for (const mode of ['market', 'trench']) {
     let failed = true
     await page.route('**/api/v1/mortgage/options/**', (route) => failed
       ? route.fulfill({ status: 503, json: { detail: 'Временный сбой.' } }) : route.fallback())
-    await page.goto(baseUrl + '/app/mortgage' + (mode === 'trench' ? '/trench' : ''))
+    await page.goto(baseUrl + '/mortgage' + (mode === 'trench' ? '/trench' : ''))
     const error = page.getByRole('alert', { name: /Программы банков временно недоступны/ })
     await error.waitFor()
     const cost = page.getByLabel('Базовая стоимость, ₽', { exact: true })
@@ -49,7 +49,7 @@ for (const width of [360, 768, 1280]) for (const theme of ['light', 'dark']) {
       if (phase === 'error') return route.fulfill({ status: 503, json: { detail: 'Временный сбой.' } })
       return route.fulfill({ json: phase === 'empty' ? { ...fixtures.banks, results: [], totalCount: 0 } : fixtures.banks })
     })
-    await page.goto(baseUrl + '/app/banks?customerId=42&q=Северный')
+    await page.goto(baseUrl + '/bank?customerId=42&q=Северный')
     const main = page.getByRole('main')
     await main.getByRole('status', { name: 'Загрузка данных', exact: true }).waitFor()
     assert.equal(await main.locator('.async-state__spinner').evaluate((element) => getComputedStyle(element).animationName), 'none')
@@ -104,15 +104,18 @@ test('async session errors remain retryable on private React pages', async (cont
     if (session && !failed) return route.fulfill({ json: anonymous })
     if (path.startsWith('/api/v1/property-dictionaries/')) return route.fulfill({ json: fixtures.dictionary })
     if (path.startsWith('/api/v1/location-dictionaries/options/')) return route.fulfill({ json: fixtures.locationOptions })
-    if (path.startsWith('/api/v1/location-dictionaries/cities/')) return route.fulfill({ json: { page: 1, pageSize: 20, totalPages: 1, totalCount: 1, results: [fixtures.city] } })
+    if (path === '/api/v1/location-dictionaries/metro/') return route.fulfill({
+      json: { page: 1, pageSize: 20, totalPages: 1, totalCount: 1, results: [fixtures.metro] },
+    })
+    if (path === '/api/v1/location-dictionaries/metro/2/') return route.fulfill({ json: { ...fixtures.metro, id: 2 } })
     return route.fulfill({ status: 503, json: { detail: 'Временный сбой.' } })
   })
-  for (const route of ['customers', 'customers/new', 'customers/12', 'properties/new', 'developers/new', 'company-groups/new',
-    'banks/new', 'mortgage-programs/new', 'developer-programs/new', 'complexes/new', 'mortgage/calculations',
-    'mortgage/trench/calculations', 'mortgage/calculations/7', 'mortgage/trench/calculations/17',
-    'profile', 'password/change', 'dictionaries/real-estate-classes/7/edit', 'locations/cities/2/edit']) {
+  for (const route of ['customers', 'customers/create', 'customers/12', 'property/create', 'property/developers/create', 'property/company-groups/create',
+    'bank/banks/create', 'bank/mortgage-programs/new', 'bank/developer-programs/create', 'property/complexes/create', 'mortgage/calculations',
+    'mortgage/trench-calculations', 'mortgage/calculations/7', 'mortgage/trench-calculations/17',
+    'users/profile/edit', 'users/password/change', 'property/dictionaries/real-estate-classes/7/edit', 'locations/metro/2/edit']) {
     failed = true
-    await page.goto(baseUrl + '/app/' + route)
+    await page.goto(baseUrl + '/' + route)
     const main = page.getByRole('main')
     await main.locator('.async-state--error').waitFor()
     await assertReactPageLayout(page)
@@ -136,7 +139,7 @@ test('async session retries show a shared pending state in the page and sidebar'
     if (phase === 'pending') { started(); await pending }
     return phase === 'ready' ? route.fulfill({ json: anonymous }) : route.fulfill({ status: 503, json: { detail: 'Временный сбой.' } })
   })
-  await page.goto(baseUrl + '/app/customers')
+  await page.goto(baseUrl + '/customers')
   const main = page.getByRole('main')
   await main.getByRole('button', { name: 'Повторить', exact: true }).waitFor()
   phase = 'pending'

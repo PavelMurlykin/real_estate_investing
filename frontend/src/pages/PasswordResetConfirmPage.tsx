@@ -26,7 +26,7 @@ export function PasswordResetConfirmPage() {
     mutationFn: confirmPasswordReset,
     onSuccess: (result) => {
       queryClient.setQueryData(['session'], result.session)
-      navigate('/login?reset=1', { replace: true })
+      navigate('/users/login?reset=1', { replace: true })
     },
     onError: (error) => setErrors(accountFormErrors(
       error,
@@ -147,7 +147,7 @@ export function PasswordResetConfirmPage() {
         </form>
 
         <div className="auth-card__links">
-          <Link to="/password/reset">Запросить новую ссылку</Link>
+          <Link to="/users/password/reset">Запросить новую ссылку</Link>
         </div>
       </section>
     </div>

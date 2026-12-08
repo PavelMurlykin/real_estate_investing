@@ -40,7 +40,7 @@ function calculationToken(calculation: CustomerCalculationSelection) {
 
 function calculationDetailPath(calculation: CustomerCalculationListItem) {
   return calculation.programType === 'trench'
-    ? `/mortgage/trench/calculations/${calculation.calculationId}`
+    ? `/mortgage/trench-calculations/${calculation.calculationId}`
     : `/mortgage/calculations/${calculation.calculationId}`
 }
 
@@ -236,13 +236,13 @@ export function CustomerCalculationsSection({
           </Link>
           <Link
             className="button button--secondary"
-            to={`/mortgage/trench/calculations?customerId=${customerIdentifier}`}
+            to={`/mortgage/trench-calculations?customerId=${customerIdentifier}`}
           >
             Добавить траншевый
           </Link>
           <Link
             className="button button--primary"
-            to={`/properties?customerId=${customerIdentifier}`}
+            to={`/property?customerId=${customerIdentifier}`}
           >
             Новый расчёт
           </Link>

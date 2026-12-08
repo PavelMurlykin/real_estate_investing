@@ -1,7 +1,5 @@
-import json
-
 import pytest
-from django.test import Client, override_settings
+from django.test import Client
 from django.urls import reverse
 
 
@@ -9,8 +7,8 @@ from django.urls import reverse
 @pytest.mark.parametrize(
     ('shell_path', 'calculation_path'),
     [
-        ('/app/mortgage/', '/api/v1/mortgage/calculate/'),
-        ('/app/mortgage/trench/', '/api/v1/mortgage/trench/calculate/'),
+        ('/mortgage/', '/api/v1/mortgage/calculate/'),
+        ('/mortgage/trench/', '/api/v1/mortgage/trench/calculate/'),
     ],
 )
 def test_shell_initializes_csrf_before_the_session_request(
@@ -35,91 +33,59 @@ def test_shell_initializes_csrf_before_the_session_request(
     assert 'propertyCost' in validated.json()
 
 
-@pytest.mark.django_db
-def test_react_frontend_serves_shell_for_root_and_nested_routes(client):
-    """Django should preserve browser refreshes for client-side routes."""
-    root_response = client.get(reverse('react_frontend:index'))
-    nested_response = client.get('/app/properties/')
-    mortgage_response = client.get('/app/mortgage/')
-    calculation_list_response = client.get('/app/mortgage/calculations/')
-    calculation_detail_response = client.get(
-        '/app/mortgage/calculations/42/'
-    )
-
-    assert root_response.status_code == 200
-    assert nested_response.status_code == 200
-    assert mortgage_response.status_code == 200
-    assert calculation_list_response.status_code == 200
-    assert calculation_detail_response.status_code == 200
-    assert b'id="root"' in root_response.content
-    for response in (
-        nested_response, mortgage_response,
-        calculation_list_response, calculation_detail_response,
-    ):
-        script = response.context['react_script']
-        assert f'/static/{script}'.encode() in response.content
-
 
 @pytest.mark.django_db
-@override_settings(REACT_FRONTEND_LEGACY_REDIRECTS_ENABLED=False)
-def test_existing_django_home_page_remains_available(client):
-    """The legacy server-rendered application must remain operational."""
-    response = client.get(reverse('homepage:index'))
-
+@pytest.mark.parametrize('path', (
+    '/', '/property/', '/property/42/update/', '/customers/42/',
+    '/mortgage/trench/', '/mortgage/trench-calculations/42/',
+    '/users/password/reset/confirm/', '/users/password/reset/person/token/',
+))
+def test_react_pages_serve_the_production_build_without_database_access(
+    client, path, django_assert_num_queries,
+):
+    """Return Vite HTML on direct access and avoid caching its asset references."""
+    with django_assert_num_queries(0):
+        response = client.get(path)
     assert response.status_code == 200
+    assert b'id="root"' in response.content
+    assert b'/static/react/app-' in response.content
+    assert b'.css' in response.content
+    assert 'no-store' in response['Cache-Control']
+
+
+def test_react_shell_loads_new_asset_urls_after_rebuild(client, settings, tmp_path):
+    """Read the HTML from the current build on each request."""
+    settings.BASE_DIR = tmp_path
+    build_directory = tmp_path / 'static' / 'react'
+    build_directory.mkdir(parents=True)
+    index = build_directory / 'index.html'
+    for asset in ('app-first.js', 'app-second.js'):
+        index.write_text(f'<script src="/static/react/{asset}"></script>', encoding='utf-8')
+        assert asset.encode() in client.get('/').content
+
+
+def test_react_shell_reports_missing_build(client, settings, tmp_path):
+    """Expose an unavailable shell clearly before a local Vite build."""
+    settings.BASE_DIR = tmp_path
+    response = client.get('/')
+    assert response.status_code == 503
+    assert b'npm run build' in response.content
+
+
+def test_unknown_page_renders_react_but_unknown_api_does_not(client, settings):
+    """Keep distinct 404 responses for browser pages and server endpoints."""
+    settings.DEBUG = False
+    page = client.get('/unknown-page/')
+    assert page.status_code == 404
+    assert b'id="root"' in page.content
+    response = client.get('/api/v1/unknown-endpoint/')
+    assert response.status_code == 404
     assert b'id="root"' not in response.content
 
 
-@pytest.mark.django_db
-def test_react_build_manifest_updates_script_and_stylesheet_urls(
-    client, settings, tmp_path, django_assert_num_queries,
-):
-    """Refresh content-hashed asset URLs after a build without database access."""
-    settings.BASE_DIR = tmp_path
-    asset_directory = tmp_path / 'static' / 'react' / '.vite'
-    asset_directory.mkdir(parents=True)
-    manifest_path = asset_directory / 'manifest.json'
-    manifest = {'src/main.tsx': {
-        'file': 'app-first.js', 'css': ['app-first.css'], 'isEntry': True,
-    }}
-    manifest_path.write_text(json.dumps(manifest), encoding='utf-8')
-
-    with django_assert_num_queries(0):
-        response = client.get('/app/properties/')
-    assert b'/static/react/app-first.js' in response.content
-    assert b'/static/react/app-first.css' in response.content
-    manifest['src/main.tsx']['css'] = ['app-second.css']
-    manifest_path.write_text(json.dumps(manifest), encoding='utf-8')
-    assert b'/static/react/app-second.css' in client.get('/app/').content
-    manifest['src/main.tsx']['file'] = 'app-third-version.js'
-    manifest_path.write_text(json.dumps(manifest), encoding='utf-8')
-    assert b'/static/react/app-third-version.js' in client.get(
-        '/app/mortgage/'
-    ).content
-
-
-@pytest.mark.django_db
-def test_react_shell_handles_assets_before_the_first_build(
-    client, settings, tmp_path,
-):
-    """Keep the shell available when local frontend output is not built yet."""
-    settings.BASE_DIR = tmp_path
-    response = client.get('/app/')
+def test_django_admin_uses_its_own_login_page(client):
+    """Keep staff administration available after deleting application templates."""
+    response = client.get(reverse('admin:login'))
     assert response.status_code == 200
-    assert response.context['react_script'] == 'react/app.js'
-
-
-@pytest.mark.django_db
-def test_react_shell_links_global_stylesheet_with_css_splitting_disabled(
-    client, settings, tmp_path,
-):
-    """Include Vite's standalone style.css manifest entry for a single CSS file."""
-    settings.BASE_DIR = tmp_path
-    manifest_directory = tmp_path / 'static' / 'react' / '.vite'
-    manifest_directory.mkdir(parents=True)
-    (manifest_directory / 'manifest.json').write_text(json.dumps({
-        'src/main.tsx': {'file': 'app-script.js', 'isEntry': True},
-        'style.css': {'file': 'app-global.css'},
-    }), encoding='utf-8')
-    response = client.get('/app/')
-    assert b'/static/react/app-global.css' in response.content
+    assert reverse('admin:login').encode() in response.content
+    assert b'id="root"' not in response.content

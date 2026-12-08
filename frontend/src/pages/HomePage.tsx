@@ -30,7 +30,7 @@ export function HomePage() {
             не теряя контекст между разделами.
           </p>
           <div className="hero-panel__actions">
-            <Link className="button button--primary" to="/properties">
+            <Link className="button button--primary" to="/property">
               Смотреть объекты
             </Link>
             <Link className="button button--secondary" to="/mortgage">
@@ -71,7 +71,7 @@ export function HomePage() {
             <span className="eyebrow">Недавно обновлены</span>
             <h2 id="recent-properties-title">Объекты недвижимости</h2>
           </div>
-          <Link to="/properties">
+          <Link to="/property">
             Все объекты <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -98,7 +98,7 @@ export function HomePage() {
                     <span>{formatArea(property.area)}</span>
                     <strong>{formatCurrency(property.propertyCost)}</strong>
                   </div>
-                  <Link to={`/properties/${property.id}`}>Открыть объект</Link>
+                  <Link to={`/property/${property.id}`}>Открыть объект</Link>
                 </div>
               </article>
             ))}

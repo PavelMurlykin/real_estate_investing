@@ -467,7 +467,7 @@ describe('MortgageCalculatorPage', () => {
     expect(screen.queryByRole('complementary', { name: 'Справочная информация' })).not.toBeInTheDocument()
     expect(screen.queryByLabelText('Поиск объекта')).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'История расчётов' })).toHaveAttribute(
-      'href', mode === 'market' ? '/mortgage/calculations' : '/mortgage/trench/calculations',
+      'href', mode === 'market' ? '/mortgage/calculations' : '/mortgage/trench-calculations',
     )
     const control = screen.getByRole('combobox', { name: 'Объект недвижимости' })
     await user.click(control)

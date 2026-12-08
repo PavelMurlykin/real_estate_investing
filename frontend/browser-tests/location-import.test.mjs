@@ -13,7 +13,7 @@ for (const role of ['owner', 'moderator']) {
     skip: isolatedWritesEnabled ? false : 'requires isolated acceptance stack',
   }, async (context) => {
     const { page } = await createAuthenticatedPage(context, role, { width: 1280, height: 900 })
-    await page.goto(new URL('/app/locations/regions', isolatedBaseUrl).href)
+    await page.goto(new URL('/locations/regions', isolatedBaseUrl).href)
     await page.getByRole('heading', { name: 'Регионы', exact: true }).waitFor()
     assert.equal(await page.getByRole('button', { name: 'Обновить данные' }).count(), 0)
     const response = await page.context().request.post(
@@ -28,12 +28,12 @@ test('administrator sees accessible import controls on desktop and phone', {
   skip: isolatedWritesEnabled ? false : 'requires isolated acceptance stack',
 }, async (context) => {
   const { page } = await createAuthenticatedPage(context, 'administrator', { width: 1280, height: 1000 })
-  await page.goto(new URL('/app/locations/cities', isolatedBaseUrl).href)
+  await page.goto(new URL('/locations/cities', isolatedBaseUrl).href)
   const button = page.getByRole('button', { name: 'Обновить данные' })
   await button.waitFor()
   assert.equal(await button.isEnabled(), true)
   assert.equal(await button.count(), 1)
-  await page.goto(new URL('/app/locations/regions', isolatedBaseUrl).href)
+  await page.goto(new URL('/locations/regions', isolatedBaseUrl).href)
   await button.waitFor()
   assert.equal(await button.isEnabled(), true)
   for (const width of [1280, 360]) {
@@ -45,7 +45,7 @@ test('administrator sees accessible import controls on desktop and phone', {
       await page.screenshot({ path: `${process.env.BROWSER_TEST_SCREENSHOTS}/location-import-controls-${width}.png`, fullPage: true })
     }
   }
-  await page.goto(new URL('/app/locations/metro', isolatedBaseUrl).href)
+  await page.goto(new URL('/locations/metro', isolatedBaseUrl).href)
   await button.waitFor()
   assert.equal(await button.count(), 1)
   assert.equal(await button.isDisabled(), true)
@@ -116,7 +116,7 @@ test('legacy import API still updates regions, city districts and metro without 
     `/api/v1/location-dictionaries/metro/?cityId=${city.id}&pageSize=100`, isolatedBaseUrl,
   ).href)
   assert.equal((await stationTable.json()).totalCount, metroAgain.unchanged)
-  await page.goto(new URL('/app/locations/metro', isolatedBaseUrl).href)
+  await page.goto(new URL('/locations/metro', isolatedBaseUrl).href)
   if (process.env.BROWSER_TEST_SCREENSHOTS) {
     await page.screenshot({ path: `${process.env.BROWSER_TEST_SCREENSHOTS}/location-import-desktop.png`, fullPage: true })
   }

@@ -27,7 +27,7 @@ const authenticatedSession: Session = {
 function loginRoutes() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
+      <Route path="/users/login" element={<LoginPage />} />
       <Route path="/" element={<h1>Главная после входа</h1>} />
       <Route path="/customers" element={<h1>Клиенты после входа</h1>} />
     </Routes>
@@ -36,7 +36,7 @@ function loginRoutes() {
 
 describe('LoginPage', () => {
   it('renders an accessible form with React account navigation', () => {
-    renderWithProviders(loginRoutes(), { initialRoute: '/login' })
+    renderWithProviders(loginRoutes(), { initialRoute: '/users/login' })
 
     expect(screen.getByRole('heading', { name: 'Вход' })).toBeInTheDocument()
     expect(screen.getByLabelText('Email или телефон')).toHaveAttribute(
@@ -48,15 +48,15 @@ describe('LoginPage', () => {
       'current-password',
     )
     expect(screen.getByRole('link', { name: 'Зарегистрироваться' }))
-      .toHaveAttribute('href', '/register')
+      .toHaveAttribute('href', '/users/register')
     expect(screen.getByRole('link', { name: 'Забыли пароль?' }))
-      .toHaveAttribute('href', '/password/reset')
+      .toHaveAttribute('href', '/users/password/reset')
     expect(screen.queryByRole('link', { name: 'Прежняя версия входа' })).not.toBeInTheDocument()
   })
 
   it('announces successful registration before login', () => {
     renderWithProviders(loginRoutes(), {
-      initialRoute: '/login?registered=1',
+      initialRoute: '/users/login?registered=1',
     })
 
     expect(screen.getByRole('status')).toHaveTextContent(
@@ -66,7 +66,7 @@ describe('LoginPage', () => {
 
   it('announces a completed password reset before login', () => {
     renderWithProviders(loginRoutes(), {
-      initialRoute: '/login?reset=1',
+      initialRoute: '/users/login?reset=1',
     })
 
     expect(screen.getByRole('status')).toHaveTextContent(
@@ -78,7 +78,7 @@ describe('LoginPage', () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
-    renderWithProviders(loginRoutes(), { initialRoute: '/login' })
+    renderWithProviders(loginRoutes(), { initialRoute: '/users/login' })
 
     await user.click(screen.getByRole('button', { name: 'Войти' }))
 
@@ -107,7 +107,7 @@ describe('LoginPage', () => {
       },
     })
     renderWithProviders(loginRoutes(), {
-      initialRoute: '/login?next=%2Fapp%2Fcustomers',
+      initialRoute: '/users/login?next=%2Fcustomers',
       queryClient,
     })
 
@@ -142,7 +142,7 @@ describe('LoginPage', () => {
       }),
       { status: 400, headers: { 'Content-Type': 'application/json' } },
     )))
-    renderWithProviders(loginRoutes(), { initialRoute: '/login' })
+    renderWithProviders(loginRoutes(), { initialRoute: '/users/login' })
     const identifierInput = screen.getByLabelText('Email или телефон')
 
     await user.type(identifierInput, 'unknown@example.com')
@@ -162,7 +162,7 @@ describe('LoginPage', () => {
       { status: 200, headers: { 'Content-Type': 'application/json' } },
     )))
     renderWithProviders(loginRoutes(), {
-      initialRoute: '/login?next=https%3A%2F%2Fevil.example%2Fsteal',
+      initialRoute: '/users/login?next=https%3A%2F%2Fevil.example%2Fsteal',
     })
 
     await user.type(screen.getByLabelText('Email или телефон'), 'anna@example.com')
@@ -179,7 +179,7 @@ describe('LoginPage', () => {
     queryClient.setQueryData(['session'], authenticatedSession)
 
     renderWithProviders(loginRoutes(), {
-      initialRoute: '/login?next=%2Fapp%2Fcustomers',
+      initialRoute: '/users/login?next=%2Fcustomers',
       queryClient,
     })
 

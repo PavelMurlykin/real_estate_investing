@@ -34,7 +34,7 @@ test('filters Veren Village by Strelna, excludes historical links and respects b
   const [veren, other] = created
   const ids = async (path) => new Set((await request.get(url(path)).then((reply) => reply.json())).results.map((row) => row.id))
   for (const [parameter, identifier] of [['regionLocationId', strelna.regionId], ['districtLocationId', strelna.parentId], ['localityId', strelna.id]]) {
-    await page.goto(url(`/app/complexes?${parameter}=${identifier}`))
+    await page.goto(url(`/property/complexes?${parameter}=${identifier}`))
     await page.getByRole('link', { name: veren.project.name, exact: true }).waitFor()
     if (parameter !== 'regionLocationId') assert.equal(await page.getByRole('link', { name: other.project.name, exact: true }).count(), 0)
   }
@@ -58,7 +58,7 @@ test('filters Veren Village by Strelna, excludes historical links and respects b
     [strelna, veren, other, 1440], [pushkin, other, veren, 360],
   ]) {
     await page.setViewportSize({ width, height: 1000 })
-    await page.goto(url(`/app/?localityId=${location.id}`))
+    await page.goto(url(`/?localityId=${location.id}`))
     const homepage = page.getByRole('region', { name: 'Жилые комплексы по территориям' })
     await page.getByRole('region', { name: 'Портфель платформы' }).getByText('Населённые пункты', { exact: true }).waitFor()
     await homepage.getByRole('heading', { name: included.project.name, exact: true }).waitFor()
@@ -71,12 +71,12 @@ test('filters Veren Village by Strelna, excludes historical links and respects b
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
   }
   await page.setViewportSize({ width: 1440, height: 1000 })
-  await page.goto(url(`/app/properties?customerId=${fixtureManifest.otherCustomerId}&localityId=${strelna.id}`))
+  await page.goto(url(`/property?customerId=${fixtureManifest.otherCustomerId}&localityId=${strelna.id}`))
   await page.getByRole('cell', { name: veren.project.name, exact: true }).waitFor()
   assert.ok((await ids(`/api/v1/properties/?localityId=${strelna.id}`)).has(veren.apartment.id))
   assert.ok(!(await ids(`/api/v1/properties/?localityId=${pushkin.id}`)).has(veren.apartment.id))
   for (const calculator of ['mortgage', 'mortgage/trench']) {
-    await page.goto(url(`/app/${calculator}`))
+    await page.goto(url(`/${calculator}`))
     await page.getByRole('combobox', { name: 'Населённый пункт', exact: true }).fill('Стрельна')
     await page.getByRole('option', { name: /Стрельна · Петродворцовый район/ }).click()
     await page.getByRole('combobox', { name: 'Объект недвижимости', exact: true }).click()
@@ -98,7 +98,7 @@ test('filters Veren Village by Strelna, excludes historical links and respects b
     assert.ok(!(await ids(`/api/v1/properties/?localityId=${strelna.id}`)).has(other.apartment.id))
     for (const width of [1440, 360]) {
       await page.setViewportSize({ width, height: 1000 })
-      await page.goto(url(`/app/complexes?localityId=${strelna.id}`))
+      await page.goto(url(`/property/complexes?localityId=${strelna.id}`))
       await page.getByRole('link', { name: veren.project.name, exact: true }).waitFor()
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true)
     }

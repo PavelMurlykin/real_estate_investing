@@ -1,4 +1,4 @@
-"""Verify administrator-only location import and its shared Django fallback."""
+"""Verify administrator-only location import."""
 
 from functools import partial
 from unittest.mock import patch
@@ -45,40 +45,31 @@ def import_user():
 @pytest.mark.parametrize('role', [
     'anonymous', 'regular', 'staff', 'moderator', 'administrator', 'superuser',
 ])
-@pytest.mark.parametrize('legacy', [False, True])
-def test_import_access_matrix(client, import_user, role, legacy):
-    """Protect both entrypoints before any external extraction is attempted."""
+def test_import_access_matrix(client, import_user, role):
+    """Protect the import endpoint before any external extraction is attempted."""
     user = import_user(role)
     if user:
         client.force_login(user)
-    url = reverse('location:location_import') if legacy else reverse(
+    url = reverse(
         'api_v1:location_dictionary_import', kwargs={'dictionary_key': 'regions'},
     )
-    import_target = (
-        'location.views.import_locations' if legacy
-        else 'api_v1.views.import_locations'
-    )
-    with patch(import_target) as importer:
+    with patch('api_v1.views.import_locations') as importer:
         importer.return_value = {
             'created': 0, 'updated': 0, 'unchanged': 0, 'skipped': 0,
         }
-        if legacy:
-            response = client.post(url, {'dictionary': 'regions'})
-        else:
-            response = client.post(url, {}, content_type='application/json')
+        response = client.post(url, {}, content_type='application/json')
     allowed = role in ('administrator', 'superuser')
-    expected_status = (302 if legacy else 200) if allowed else 403
+    expected_status = 200 if allowed else 403
     assert response.status_code == expected_status
     assert importer.call_count == int(allowed)
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('legacy', [False, True])
-def test_import_requires_csrf_for_authorized_sessions(import_user, legacy):
+def test_import_requires_csrf_for_authorized_sessions(import_user):
     """An authenticated administrator still needs a valid CSRF token."""
     client = Client(enforce_csrf_checks=True)
     client.force_login(import_user('administrator'))
-    url = reverse('location:location_import') if legacy else reverse(
+    url = reverse(
         'api_v1:location_dictionary_import', kwargs={'dictionary_key': 'regions'},
     )
     with patch('api_v1.views.import_locations') as importer:
@@ -147,20 +138,6 @@ def test_import_is_post_only_and_unsupported_dictionary_is_hidden(client, import
     assert client.post(reverse(
         'api_v1:location_dictionary_import', kwargs={'dictionary_key': 'users'},
     ), {}, content_type='application/json').status_code == 404
-
-
-@pytest.mark.django_db
-def test_fallback_parent_selection_does_not_expose_csrf_in_redirect(client, import_user):
-    """Load city choices without running an import or putting CSRF in a URL."""
-    client.force_login(import_user('administrator'))
-    with patch('location.views.import_locations') as importer:
-        response = client.post(reverse('location:location_import'), {
-            'action': 'choose-city', 'dictionary': 'districts',
-            'regionId': '2', 'csrfmiddlewaretoken': 'private-test-token',
-        })
-    assert response.status_code == 302
-    assert response.url == '/locations/?dictionary=districts&regionId=2'
-    importer.assert_not_called()
 
 
 @pytest.mark.django_db

@@ -16,7 +16,6 @@ from django.contrib.auth import (
 )
 from django.contrib.auth.forms import (
     PasswordChangeForm,
-    PasswordResetForm,
     SetPasswordForm,
 )
 from django.contrib.auth.tokens import default_token_generator
@@ -135,8 +134,10 @@ from property.services.developer_registry_upload import (
     import_developer_registry_uploaded_file,
 )
 from trench_mortgage.models import TrenchMortgageCalculation
-from trench_mortgage.views import _export_trench_excel
-from users.forms import UserLoginForm, UserProfileForm, UserRegistrationForm
+from trench_mortgage.calculations import _export_trench_excel
+from users.forms import (
+    ApplicationPasswordResetForm, UserLoginForm, UserProfileForm, UserRegistrationForm,
+)
 from users.roles import (
     can_manage_catalogs,
     can_sync_external_data,
@@ -542,7 +543,7 @@ class PasswordResetRequestAPIView(APIView):
     def post(self, request):
         """Validate the email and send a non-enumerating reset response."""
         clear_password_reset_session(request._request)
-        password_reset_form = PasswordResetForm(
+        password_reset_form = ApplicationPasswordResetForm(
             data={'email': request.data.get('email', '')}
         )
         if not password_reset_form.is_valid():
@@ -555,8 +556,6 @@ class PasswordResetRequestAPIView(APIView):
             request=request._request,
             use_https=request.is_secure(),
             from_email=settings.DEFAULT_FROM_EMAIL,
-            subject_template_name='users/password_reset_subject.txt',
-            email_template_name='users/password_reset_react_email.html',
         )
         return Response({'requested': True})
 

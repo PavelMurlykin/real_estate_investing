@@ -1,54 +1,82 @@
-import json
-from functools import lru_cache
-from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 from django.conf import settings
-from django.utils.decorators import method_decorator
+from django.http import HttpResponse, HttpResponseRedirect
+from django.urls import Resolver404, resolve, reverse
+from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
-from django.views.generic import TemplateView
+from django.views.decorators.http import require_safe
+from django.views.defaults import page_not_found
+
+from .bookmarks import build_react_frontend_url
 
 
-@lru_cache(maxsize=8)
-def _load_build_manifest(
-    manifest_path, _modified_time_nanoseconds, _file_size,
-):
-    """Cache the build map until its filesystem signature changes."""
-    return json.loads(manifest_path.read_text(encoding='utf-8'))
-
-
-def get_react_assets():
-    """Resolve content-hashed entry files from the Vite production manifest."""
-    manifest_path = (
-        Path(settings.BASE_DIR) / 'static' / 'react' / '.vite' / 'manifest.json'
-    )
+@never_cache
+@ensure_csrf_cookie
+def serve_react_shell(request):
+    """Serve Vite's HTML with the asset URLs from the current build."""
     try:
-        metadata = manifest_path.stat()
-        manifest = _load_build_manifest(
-            manifest_path, metadata.st_mtime_ns, metadata.st_size,
-        )
+        index = (settings.BASE_DIR / 'static' / 'react' / 'index.html').read_bytes()
     except FileNotFoundError:
-        return {
-            'react_script': 'react/app.js',
-            'react_stylesheets': ['react/app.css'],
-        }
-    entry = manifest['src/main.tsx']
-    stylesheets = entry.get('css', [])
-    if not stylesheets and 'style.css' in manifest:
-        stylesheets = [manifest['style.css']['file']]
-    return {
-        'react_script': 'react/' + entry['file'],
-        'react_stylesheets': ['react/' + name for name in stylesheets],
-    }
+        return HttpResponse(
+            'Интерфейс не собран. Выполните npm run build в каталоге frontend.',
+            status=503,
+            content_type='text/plain; charset=utf-8',
+        )
+    return HttpResponse(index, content_type='text/html; charset=utf-8')
 
 
-@method_decorator(ensure_csrf_cookie, name='dispatch')
-class ReactAppView(TemplateView):
-    """Serve the React shell with CSRF ready for initial client requests."""
+@require_safe
+def react_page(request, **route_arguments):
+    """Serve a React page and translate supported query parameters from bookmarks."""
+    view_name = request.resolver_match.view_name
+    parameters = request.GET
+    if view_name == 'users:login' and 'next' in parameters:
+        updated_path = update_bookmark_path(parameters['next'])
+        if updated_path != parameters['next']:
+            parameters = parameters.copy()
+            parameters['next'] = updated_path
+    destination = build_react_frontend_url(view_name, route_arguments, parameters)
+    if destination is not None and destination != request.get_full_path():
+        return HttpResponseRedirect(destination)
+    return serve_react_shell(request)
 
-    template_name = 'react_frontend/index.html'
 
-    def get_context_data(self, **kwargs):
-        """Make a rebuilt script or stylesheet bypass the previous browser cache."""
-        context = super().get_context_data(**kwargs)
-        context.update(get_react_assets())
-        return context
+def update_bookmark_path(value):
+    """Resolve a local React bookmark used as a login return URL."""
+    if not value.startswith(('/app/', '/app?')) and value != '/app':
+        return value
+    parsed = urlsplit(value)
+    try:
+        match = resolve(parsed.path.rstrip('/') + '/')
+    except Resolver404:
+        return value
+    if match.func is not redirect_bookmark:
+        return value
+    arguments = dict(match.kwargs)
+    destination = arguments.pop('destination')
+    path = reverse(destination, kwargs=arguments)
+    return urlunsplit(('', '', path, parsed.query, parsed.fragment))
+
+
+@require_safe
+def redirect_bookmark(request, destination, **route_arguments):
+    """Open an existing /app/ bookmark at its current address."""
+    parameters = request.GET.copy()
+    if destination == 'users:login' and 'next' in parameters:
+        parameters['next'] = update_bookmark_path(parameters['next'])
+    path = reverse(destination, kwargs=route_arguments)
+    query = parameters.urlencode()
+    return HttpResponseRedirect(f'{path}?{query}' if query else path)
+
+
+def frontend_not_found(request, exception):
+    """Render the client-side error page for an unknown public page URL."""
+    if request.method in ('GET', 'HEAD') and request.path_info.split('/')[1] not in {
+        'admin', 'api', 'health', 'media', 'static',
+    } and request.resolver_match is None:
+        response = serve_react_shell(request)
+        if response.status_code == 200:
+            response.status_code = 404
+        return response
+    return page_not_found(request, exception)

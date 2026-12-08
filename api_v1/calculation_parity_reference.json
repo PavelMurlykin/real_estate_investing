@@ -1,0 +1,176 @@
+{
+  "market:standard": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "14207993.89",
+      "mainMonthlyPayment": "50577.76"
+    },
+    "schedule": "b1f6bc8500b3d0005a1f4113c664fc8b5c88aa27ce5681687540de927fb9b22c"
+  },
+  "market:discount-percent": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "3865200.00",
+      "overpayment": "13729184.55",
+      "mainMonthlyPayment": "48873.29"
+    },
+    "schedule": "db885260337d574f7fd8142b3bbc72ccb1564ce0b258cdf36fd7b13e5b8dcc92"
+  },
+  "market:markup-rubles": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4098765.42",
+      "overpayment": "14558808.52",
+      "mainMonthlyPayment": "51826.59"
+    },
+    "schedule": "d24cc186e5d5b171ed67527305aea4fbf02b9850f933a72b4afce69d63aa5731"
+  },
+  "market:down-payment-rubles": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "3765432.11",
+      "overpayment": "13374809.12",
+      "mainMonthlyPayment": "47611.78"
+    },
+    "schedule": "bccf16f62daa2c6eb019372cff2279619f9ea0162144842d317da8360b655e40"
+  },
+  "market:grace": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "13705055.49",
+      "mainMonthlyPayment": "50049.63"
+    },
+    "schedule": "88509f4ab95240c6768599e3fc23d249cc108c75dc612847153db7c497f7daf5"
+  },
+  "market:leap-year-end-of-month": {
+    "rows": 13,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "358691.96",
+      "mainMonthlyPayment": "335284.00"
+    },
+    "schedule": "c8d9ec9088168806e294b5102cefb89f0a2025552b9f850a611c4835ccb15089"
+  },
+  "market:zero-down-payment": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "5000000.00",
+      "overpayment": "17759992.26",
+      "mainMonthlyPayment": "63222.20"
+    },
+    "schedule": "537645e4f0ec9a082e4bb4ffc2ca5291ed250b8560c70330dd99a7feb01ac03f"
+  },
+  "market:full-down-payment": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "0.00",
+      "overpayment": "0.00",
+      "mainMonthlyPayment": "0.00"
+    },
+    "schedule": "f80b0c1e1ddf17c09a529c6ab0e29015ea952ab4620df3c96cfbc173b31ab62d"
+  },
+  "market:maximum-term": {
+    "rows": 600,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "26017392.19",
+      "mainMonthlyPayment": "50028.99"
+    },
+    "schedule": "ef7bce41df8b480c46064c392d97225d63644d43a6a4a53c3b2d440c5d2cd27d"
+  },
+  "market:zero-interest": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "0.00",
+      "mainMonthlyPayment": "11111.11"
+    },
+    "schedule": "5784f933db4c24a6cc201af7c19c00ae0aa8f5fa0c457a9ef35e08611af96618"
+  },
+  "market:maximum-rate-and-term": {
+    "rows": 600,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "195999998.76",
+      "mainMonthlyPayment": "333333.33"
+    },
+    "schedule": "9fb1ea3bf472586e70dee383a9b0623bc92b60bfa487e06ace379fa18287e2c2"
+  },
+  "market:maximum-price-and-low-rate": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "7999999999999.99",
+      "overpayment": "12039333261.12",
+      "mainMonthlyPayment": "22255664814.61"
+    },
+    "schedule": "e9e08119dc81ef43e05f4a0215577b9c132afec48cd334e6d6219b9f4b3bbc6e"
+  },
+  "market:maximum-price-rate-and-term": {
+    "rows": 600,
+    "summary": {
+      "loanAmount": "7999999999999.99",
+      "overpayment": "392000000000000.23",
+      "mainMonthlyPayment": "666666666666.67"
+    },
+    "schedule": "b005a1fcff07331e19f71215631fc672e2eefdb60f23aa99c77ba1e3e424db00"
+  },
+  "market:zero-grace-interest": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "13179355.90",
+      "mainMonthlyPayment": "48982.82"
+    },
+    "schedule": "5cf4ac547e5a3ef2054fa135c1e482f593ca0e696c837129a4969fb1e69d02d8"
+  },
+  "trench:single": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "14207993.91"
+    },
+    "schedule": "10f124a306686a4a9d5df5ea77cfcf00e614835732d370556dad7e496a3a73ef"
+  },
+  "trench:two": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "9733154.30"
+    },
+    "schedule": "35dec84eeefbe12fb22c7b300d38288969434bc19f07cfe4bd7f82a4a832e868"
+  },
+  "trench:rubles": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "13510399.02"
+    },
+    "schedule": "f2650582820535a405c0c1e907eedff8ec24cb3b1a9a3507de1dc438b63f47be"
+  },
+  "trench:five": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "2217789.08"
+    },
+    "schedule": "ac0164ee145f02544315ab279c6281b3b30cc39ba7b1ac83740b0656cd4aa01c"
+  },
+  "trench:decreasing-rate": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "28865431.87"
+    },
+    "schedule": "d2b9d54d1651e520fd03d377613e27fb99fd1b6ef280935fb63f8b3514892a60"
+  },
+  "trench:zero-interest": {
+    "rows": 360,
+    "summary": {
+      "loanAmount": "4000000.00",
+      "overpayment": "0.00"
+    },
+    "schedule": "28da38b181c054ed7e43e277a95b6d203919d87ce208426b98c9dce3c214b70c"
+  }
+}

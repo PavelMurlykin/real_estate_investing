@@ -63,7 +63,7 @@ export function CompanyGroupFormPage() {
         companyGroup,
       )
       await queryClient.invalidateQueries({ queryKey: ['company-groups'] })
-      navigate('/company-groups')
+      navigate('/property/company-groups')
     },
   })
   const fieldErrors = extractFieldErrors(mutation.error)
@@ -95,7 +95,7 @@ export function CompanyGroupFormPage() {
         title="Группа компаний не найдена"
         description="Проверьте адрес или вернитесь к списку."
         action={(
-          <Link className="button button--secondary" to="/company-groups">
+          <Link className="button button--secondary" to="/property/company-groups">
             К списку
           </Link>
         )}
@@ -106,8 +106,8 @@ export function CompanyGroupFormPage() {
   if (sessionQuery.isError) return <ErrorState title="Не удалось проверить вход" isRetrying={sessionQuery.isFetching} onRetry={() => sessionQuery.refetch()} />
   if (!sessionQuery.data?.isAuthenticated) {
     const nextPath = isEditing
-      ? `/app/company-groups/${companyGroupIdentifier}/edit`
-      : '/app/company-groups/new'
+      ? `/property/company-groups/${companyGroupIdentifier}/update`
+      : '/property/company-groups/create'
     return (
       <EmptyState
         title="Войдите для управления справочником"
@@ -115,7 +115,7 @@ export function CompanyGroupFormPage() {
         action={(
           <a
             className="button button--primary"
-            href={`/app/login?next=${encodeURIComponent(nextPath)}`}
+            href={`/users/login?next=${encodeURIComponent(nextPath)}`}
           >
             Войти
           </a>
@@ -129,7 +129,7 @@ export function CompanyGroupFormPage() {
         title="Недостаточно прав"
         description="Изменять группы компаний могут модераторы каталога."
         action={(
-          <Link className="button button--secondary" to="/company-groups">
+          <Link className="button button--secondary" to="/property/company-groups">
             К списку
           </Link>
         )}
@@ -169,7 +169,7 @@ export function CompanyGroupFormPage() {
           </p>
         </div>
         <div className="page-header__actions">
-          <Link className="button button--secondary" to="/company-groups">
+          <Link className="button button--secondary" to="/property/company-groups">
             Отмена
           </Link>
         </div>
@@ -224,7 +224,7 @@ export function CompanyGroupFormPage() {
           </Notice>
         ) : null}
         <div className="customer-form-actions">
-          <Link className="button button--secondary" to="/company-groups">
+          <Link className="button button--secondary" to="/property/company-groups">
             Отмена
           </Link>
           <button

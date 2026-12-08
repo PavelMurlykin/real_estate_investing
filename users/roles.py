@@ -66,13 +66,3 @@ class CatalogManagementRequiredMixin(UserPassesTestMixin):
     def test_func(self):
         """Return whether the request user can manage catalogs."""
         return can_manage_catalogs(self.request.user)
-
-
-class ExternalDataSyncRequiredMixin(UserPassesTestMixin):
-    """Require administrator-level access for external sync actions."""
-
-    raise_exception = True
-
-    def test_func(self):
-        """Return whether the request user can run sync actions."""
-        return can_sync_external_data(self.request.user)

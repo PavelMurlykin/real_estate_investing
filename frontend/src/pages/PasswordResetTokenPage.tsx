@@ -25,7 +25,7 @@ export function PasswordResetTokenPage() {
   const tokenMutation = useMutation({
     mutationFn: validatePasswordResetToken,
     onSuccess: () => {
-      navigate('/password/reset/confirm', { replace: true })
+      navigate('/users/password/reset/confirm', { replace: true })
     },
     onError: (error) => {
       if (error instanceof ApiError && error.status === 400) {
@@ -75,7 +75,7 @@ export function PasswordResetTokenPage() {
             </Notice>
           </header>
           <div className="auth-card__links">
-            <Link to="/password/reset">Запросить новую ссылку</Link>
+            <Link to="/users/password/reset">Запросить новую ссылку</Link>
           </div>
         </section>
       </div>

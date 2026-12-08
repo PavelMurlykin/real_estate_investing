@@ -17,7 +17,7 @@ const writeTest = (name, callback) => test(
 )
 
 async function openRoute(page, path) {
-  const response = await page.goto(new URL(`/app/${path}`, isolatedBaseUrl).href)
+  const response = await page.goto(new URL(`/${path}`, isolatedBaseUrl).href)
   assert.equal(response.status(), 200)
   await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor()
 }
@@ -105,7 +105,7 @@ for (const width of [360, 1280]) {
     const suffix = randomUUID().slice(0, 8)
     const name = `E2E ипотека ${suffix}`
 
-    await openRoute(page, 'mortgage-programs/new')
+    await openRoute(page, 'bank/mortgage-programs/new')
     await page.getByRole('button', { name: 'Создать программу' }).click()
     await page.getByText('Укажите название программы.', { exact: true }).waitFor()
     await page.getByLabel(/^Название/).fill(name)
@@ -139,7 +139,7 @@ for (const width of [360, 1280]) {
     const { page, trackCleanup } = await createAuthenticatedPage(
       context, 'moderator', { width, height: 900 },
     )
-    await openRoute(page, 'developer-programs/new')
+    await openRoute(page, 'bank/developer-programs/create')
     await chooseDictionary(page, /^Группа компаний/, 'E2E группа')
     await chooseDictionary(page, /^Жилой комплекс/, /^E2E квартал \(/)
     await chooseDictionary(page, /^Банк/, 'E2E банк')

@@ -6,7 +6,7 @@ from rest_framework.views import APIView
 
 from mortgage.excel import export_mortgage_excel
 from mortgage.word import export_mortgage_word, export_trench_mortgage_word
-from trench_mortgage.views import _export_trench_excel
+from trench_mortgage.calculations import _export_trench_excel
 
 from .calculation_property_service import build_unsaved_property
 from .mortgage_service import build_market_mortgage_export_data

@@ -78,7 +78,7 @@ export function SavedMortgageCalculationDetailPage() {
           action={(
             <a
               className="button button--primary"
-              href={`/app/login?next=${encodeURIComponent(`/app/mortgage/calculations/${calculationId}`)}`}
+              href={`/users/login?next=${encodeURIComponent(`/mortgage/calculations/${calculationId}`)}`}
             >
               Войти
             </a>
@@ -197,7 +197,7 @@ export function SavedMortgageCalculationDetailPage() {
             <span className="eyebrow">Объект недвижимости</span>
             <h2 id="saved-property-title">{property.realEstateComplex}</h2>
           </div>
-          <Link className="text-link" to={`/properties/${property.id}`}>
+          <Link className="text-link" to={`/property/${property.id}`}>
             Открыть объект <span aria-hidden="true">→</span>
           </Link>
         </div>

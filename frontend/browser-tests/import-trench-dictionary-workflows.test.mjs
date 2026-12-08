@@ -17,7 +17,7 @@ const writeTest = (name, callback) => test(
 )
 
 async function openRoute(page, path) {
-  const response = await page.goto(new URL(`/app/${path}`, isolatedBaseUrl).href)
+  const response = await page.goto(new URL(`/${path}`, isolatedBaseUrl).href)
   assert.equal(response.status(), 200)
   await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor()
 }
@@ -64,11 +64,11 @@ for (const width of [360, 1280]) {
     )
     for (const dictionaryKey of dictionaryKeys) {
       const name = `E2E ${dictionaryKey} ${randomUUID().slice(0, 6)}`
-      await openRoute(page, `dictionaries/${dictionaryKey}`)
+      await openRoute(page, `property/dictionaries/${dictionaryKey}`)
       const created = await saveDictionaryEntry(page, dictionaryKey, name)
       trackCleanup(`/api/v1/property-dictionaries/${dictionaryKey}/${created.id}/`)
       assert.equal(created.name, name)
-      await openRoute(page, `dictionaries/${dictionaryKey}/${created.id}/edit`)
+      await openRoute(page, `property/dictionaries/${dictionaryKey}/${created.id}/edit`)
       const updatedName = `${name} изменён`
       const updated = await saveDictionaryEntry(
         page, dictionaryKey, updatedName, created.id,
@@ -76,7 +76,7 @@ for (const width of [360, 1280]) {
       assert.equal(updated.description, 'E2E описание')
       await assertNoPageOverflow(page)
 
-      await openRoute(page, `dictionaries/${dictionaryKey}?q=${encodeURIComponent(updatedName)}`)
+      await openRoute(page, `property/dictionaries/${dictionaryKey}?q=${encodeURIComponent(updatedName)}`)
       const deletePath = `/api/v1/property-dictionaries/${dictionaryKey}/${created.id}/`
       const responsePromise = page.waitForResponse((response) => (
         response.request().method() === 'DELETE'
@@ -100,14 +100,14 @@ for (const width of [360, 1280]) {
     )
     await openRoute(page, `mortgage/trench?propertyId=${fixtureManifest.propertyId}`)
     await page.getByLabel('Дата первоначального взноса').fill('2026-10-01')
-    await page.getByLabel('Срок ипотеки, месяцев').fill('24')
-    await page.getByLabel('Годовая ставка, %').first().fill('7.5')
-    await page.getByLabel('Количество траншей').selectOption('2')
-    await page.getByLabel('Дата транша').nth(0).fill('2026-10-01')
-    await page.getByLabel('Дата транша').nth(1).fill('2027-01-15')
-    await page.getByLabel('Сумма транша, %').first().fill('40')
-    await page.getByLabel('Годовая ставка, %').nth(1).fill('2')
-    await page.getByLabel('Годовая ставка, %').nth(2).fill('7.5')
+    await page.getByLabel('Срок ипотеки, месяцев', { exact: true }).fill('24')
+    await page.getByLabel('Годовая ставка, %', { exact: true }).first().fill('7.5')
+    await page.getByRole('combobox', { name: /^Количество траншей/ }).selectOption('2')
+    await page.getByLabel('Дата транша', { exact: true }).nth(0).fill('2026-10-01')
+    await page.getByLabel('Дата транша', { exact: true }).nth(1).fill('2027-01-15')
+    await page.getByLabel('Сумма транша, %', { exact: true }).first().fill('40')
+    await page.getByLabel('Годовая ставка, %', { exact: true }).nth(1).fill('2')
+    await page.getByLabel('Годовая ставка, %', { exact: true }).nth(2).fill('7.5')
     await assertNoPageOverflow(page)
     const calculationResponsePromise = page.waitForResponse((response) => (
       response.request().method() === 'POST'
@@ -149,7 +149,7 @@ writeTest('developer program XLSX import is idempotent and rejects invalid workb
   const workbookPath = fileURLToPath(new URL(
     '../../browser_acceptance/fixtures/developer-programs.xlsx', import.meta.url,
   ))
-  await openRoute(page, 'developer-programs')
+  await openRoute(page, 'bank/developer-programs')
   await page.getByRole('button', { name: 'Импортировать' }).click()
   await page.getByText('Выберите XLSX-файл для импорта.', { exact: true }).waitFor()
 

@@ -49,7 +49,7 @@ export async function createPage(testContext, viewport, { touch = false } = {}) 
   return page
 }
 
-export async function openPage(testContext, viewport, route = '/app/', heading) {
+export async function openPage(testContext, viewport, route = '/', heading) {
   const page = await createPage(testContext, viewport)
   const response = await page.goto(new URL(route, baseUrl).href)
   assert.equal(response?.status(), 200, `Direct route failed: ${route}`)

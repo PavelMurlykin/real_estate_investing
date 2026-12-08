@@ -133,7 +133,7 @@ export function DeveloperListPage() {
         </div>
         {canManageCatalogs ? (
           <div className="page-header__actions">
-            <Link className="button button--primary" to="/developers/new">
+            <Link className="button button--primary" to="/property/developers/create">
               Добавить застройщика
             </Link>
           </div>
@@ -180,7 +180,7 @@ export function DeveloperListPage() {
           title="Застройщики не найдены"
           description="Измените параметры поиска или добавьте новую запись."
           action={canManageCatalogs ? (
-            <Link className="button button--primary" to="/developers/new">
+            <Link className="button button--primary" to="/property/developers/create">
               Добавить застройщика
             </Link>
           ) : undefined}
@@ -219,7 +219,7 @@ export function DeveloperListPage() {
                         <div className="row-actions">
                           <Link
                             className="row-action"
-                            to={`/developers/${developer.id}/edit`}
+                            to={`/property/developers/${developer.id}/update`}
                             aria-label={`Редактировать: ${developer.name}`}
                           >
                             ✎
@@ -272,7 +272,7 @@ export function DeveloperListPage() {
                   <div className="property-mobile-card__actions">
                     <Link
                       className="text-link"
-                      to={`/developers/${developer.id}/edit`}
+                      to={`/property/developers/${developer.id}/update`}
                     >
                       Редактировать
                     </Link>

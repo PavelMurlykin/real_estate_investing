@@ -50,7 +50,7 @@ export function SavedTrenchMortgageCalculationDetailPage() {
       await queryClient.invalidateQueries({
         queryKey: ['saved-trench-mortgage-calculations'],
       })
-      navigate('/mortgage/trench/calculations', { replace: true })
+      navigate('/mortgage/trench-calculations', { replace: true })
     },
   })
   useDocumentTitle(
@@ -85,8 +85,8 @@ export function SavedTrenchMortgageCalculationDetailPage() {
           action={(
             <a
               className="button button--primary"
-              href={`/app/login?next=${encodeURIComponent(
-                `/app/mortgage/trench/calculations/${calculationId}`,
+              href={`/users/login?next=${encodeURIComponent(
+                `/mortgage/trench-calculations/${calculationId}`,
               )}`}
             >
               Войти
@@ -105,7 +105,7 @@ export function SavedTrenchMortgageCalculationDetailPage() {
         action={(
           <Link
             className="button button--secondary"
-            to="/mortgage/trench/calculations"
+            to="/mortgage/trench-calculations"
           >
             К истории
           </Link>
@@ -143,7 +143,7 @@ export function SavedTrenchMortgageCalculationDetailPage() {
         <div className="page-header__actions">
           <Link
             className="button button--secondary"
-            to="/mortgage/trench/calculations"
+            to="/mortgage/trench-calculations"
           >
             К истории
           </Link>
@@ -229,7 +229,7 @@ export function SavedTrenchMortgageCalculationDetailPage() {
               {property.realEstateComplex}
             </h2>
           </div>
-          <Link className="text-link" to={`/properties/${property.id}`}>
+          <Link className="text-link" to={`/property/${property.id}`}>
             Открыть объект <span aria-hidden="true">→</span>
           </Link>
         </div>

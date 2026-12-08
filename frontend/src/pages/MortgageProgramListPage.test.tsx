@@ -34,7 +34,7 @@ const directory: MortgageProgramListResponse = {
     regionalLimitCount: 1,
     isActive: true,
     updatedAt: '2026-01-11T10:00:00Z',
-    detailUrl: '/mortgage-programs/5',
+    detailUrl: '/bank/mortgage-programs/5',
     legacyEditUrl: '/bank/?model=mortgage_program&edit=5',
   }],
 }
@@ -58,7 +58,7 @@ describe('MortgageProgramListPage', () => {
       expect(table.getByRole('columnheader', { name })).toBeInTheDocument()
     }
     expect(table.getByRole('link', { name: 'Семейная ипотека' }))
-      .toHaveAttribute('href', '/mortgage-programs/5')
+      .toHaveAttribute('href', '/bank/mortgage-programs/5')
     expect(table.getByRole('cell', { name: 'Для семей с детьми' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Добавить программу' }))
       .not.toBeInTheDocument()
@@ -72,7 +72,7 @@ describe('MortgageProgramListPage', () => {
     const fetchMock = vi.fn(async () => Response.json(directory))
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(<MortgageProgramListPage />, {
-      initialRoute: '/mortgage-programs?status=inactive',
+      initialRoute: '/bank/mortgage-programs?status=inactive',
       queryClient: queryClient(),
     })
 
@@ -112,8 +112,8 @@ describe('MortgageProgramListPage', () => {
     })
 
     expect(screen.getByRole('link', { name: 'Добавить программу' }))
-      .toHaveAttribute('href', '/mortgage-programs/new')
+      .toHaveAttribute('href', '/bank/mortgage-programs/new')
     expect(screen.getByRole('link', { name: 'Редактировать: Семейная ипотека' }))
-      .toHaveAttribute('href', '/mortgage-programs/5/edit')
+      .toHaveAttribute('href', '/bank/mortgage-programs/5/edit')
   })
 })

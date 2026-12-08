@@ -13,7 +13,7 @@ for (const mode of ['market', 'trench']) {
     const details = await page.request.get(isolatedBaseUrl + '/api/v1/properties/' + fixtureManifest.propertyId + '/')
     const property = await details.json()
     const prefix = '/api/v1/mortgage/' + (mode === 'trench' ? 'trench/' : '')
-    await page.goto(isolatedBaseUrl + '/app/mortgage' + (mode === 'trench' ? '/trench' : ''))
+    await page.goto(isolatedBaseUrl + '/mortgage' + (mode === 'trench' ? '/trench' : ''))
     await page.getByRole('heading', { name: 'Ипотечный калькулятор', exact: true }).waitFor()
     assert.equal(await page.locator('form').count(), 1)
     assert.equal(await page.getByRole('button', { name: 'Заполнить объект вручную' }).count(), 0)
@@ -31,8 +31,7 @@ for (const mode of ['market', 'trench']) {
       await fields.getByRole('listbox', { name: `Варианты: ${name}`, exact: true })
         .getByRole('option', { name: option.label, exact: true }).click()
     }
-    await choose('Город', 'cities', property.cityId, property.city)
-    await choose('Район', 'districts', property.districtId, property.district)
+    await choose('Населённый пункт', 'locations', property.localityId, property.city)
     await choose('Застройщик', 'developers', property.developerId, property.developer)
     await choose('Жилой комплекс', 'complexes', property.realEstateComplexId, property.realEstateComplex)
     await choose('Корпус', 'buildings', property.buildingId, property.building)
@@ -40,7 +39,8 @@ for (const mode of ['market', 'trench']) {
     await choose('Отделка', 'decorations', property.decorationId, property.decoration)
     const apartment = `UNIFIED-${mode}-${Date.now()}`
     await fields.getByLabel('Номер квартиры', { exact: true }).fill(apartment)
-    await fields.getByLabel('Площадь, м²', { exact: true }).fill('0')
+    const area = fields.getByRole('spinbutton', { name: 'Площадь, м²', exact: true })
+    await area.fill('100000000')
     await fields.getByLabel('Этаж', { exact: true }).fill('5')
     await page.getByLabel('Базовая стоимость, ₽', { exact: true }).fill('6300000')
     await page.getByLabel('Срок ипотеки, месяцев', { exact: true }).fill('24')
@@ -52,9 +52,9 @@ for (const mode of ['market', 'trench']) {
       return response
     }
     assert.equal((await calculate()).status(), 400)
-    assert.equal(await fields.getByLabel('Площадь, м²', { exact: true }).getAttribute('aria-invalid'), 'true')
-    assert.ok(await fields.getByLabel('Площадь, м²', { exact: true }).getAttribute('aria-describedby'))
-    await fields.getByLabel('Площадь, м²', { exact: true }).fill('45.67')
+    await area.and(page.locator('[aria-invalid="true"]')).waitFor()
+    assert.ok(await area.getAttribute('aria-describedby'))
+    await area.fill('45.67')
     const calculated = await calculate()
     assert.equal(calculated.status(), 200)
     assert.equal(calculated.request().postDataJSON().manualProperty.apartmentNumber, apartment)

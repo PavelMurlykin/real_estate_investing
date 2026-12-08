@@ -162,10 +162,10 @@ function createManagerQueryClient() {
 function renderCreateForm() {
   return renderWithProviders(
     <Routes>
-      <Route path="/complexes/new" element={<RealEstateComplexFormPage />} />
-      <Route path="/complexes/:complexId" element={<h1>ЖК сохранён</h1>} />
+      <Route path="/property/complexes/create" element={<RealEstateComplexFormPage />} />
+      <Route path="/property/complexes/:complexId" element={<h1>ЖК сохранён</h1>} />
     </Routes>,
-    { initialRoute: '/complexes/new', queryClient: createManagerQueryClient() },
+    { initialRoute: '/property/complexes/create', queryClient: createManagerQueryClient() },
   )
 }
 
@@ -185,9 +185,9 @@ function renderEditForm(overrides: Partial<RealEstateComplexDetail> = {}) {
     ],
   })
   return renderWithProviders(<Routes>
-    <Route path="/complexes/:complexId/edit" element={<RealEstateComplexFormPage />} />
-    <Route path="/complexes/:complexId" element={<h1>ЖК сохранён</h1>} />
-  </Routes>, { initialRoute: '/complexes/99/edit', queryClient })
+    <Route path="/property/complexes/:complexId/update" element={<RealEstateComplexFormPage />} />
+    <Route path="/property/complexes/:complexId" element={<h1>ЖК сохранён</h1>} />
+  </Routes>, { initialRoute: '/property/complexes/99/update', queryClient })
 }
 
 async function chooseOption(user: ReturnType<typeof userEvent.setup>, label: string, option: string) {
@@ -389,9 +389,9 @@ describe('RealEstateComplexFormPage', () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json(savedComplex))
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(<Routes>
-      <Route path="/complexes/:complexId/edit" element={<RealEstateComplexFormPage />} />
-      <Route path="/complexes/:complexId" element={<h1>ЖК сохранён</h1>} />
-    </Routes>, { initialRoute: '/complexes/99/edit', queryClient })
+      <Route path="/property/complexes/:complexId/update" element={<RealEstateComplexFormPage />} />
+      <Route path="/property/complexes/:complexId" element={<h1>ЖК сохранён</h1>} />
+    </Routes>, { initialRoute: '/property/complexes/99/update', queryClient })
     await user.click(screen.getByRole('radio', { name: 'Главное фото 2' }))
     expect(fetchMock).not.toHaveBeenCalled()
     await user.click(screen.getByRole('button', { name: 'Сохранить изменения' }))
@@ -416,9 +416,9 @@ describe('RealEstateComplexFormPage', () => {
   it('does not expose mutations to users without catalog permissions', () => {
     renderWithProviders(
       <Routes>
-        <Route path="/complexes/new" element={<RealEstateComplexFormPage />} />
+        <Route path="/property/complexes/create" element={<RealEstateComplexFormPage />} />
       </Routes>,
-      { initialRoute: '/complexes/new' },
+      { initialRoute: '/property/complexes/create' },
     )
 
     expect(screen.getByRole('heading', { name: 'Недостаточно прав' }))

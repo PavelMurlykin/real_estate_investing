@@ -9,7 +9,6 @@ from location.gar_import import load_region
 from location.migration_support import backfill_locations
 from location.models import Location
 from location.tests.test_gar import SPB
-from property.forms import RealEstateComplexForm
 from property.models import ApartmentDecoration, ApartmentLayout, Property, RealEstateComplex
 from api_v1.serializers import ManualCalculationPropertySerializer
 
@@ -123,22 +122,6 @@ def test_rejects_missing_invalid_and_inactive_locality(client, locality_catalog)
     pushkin.save(update_fields=['is_active'])
     payload['locationId'] = pushkin.pk
     assert client.post('/api/v1/complexes/', payload, content_type='application/json').status_code == 400
-
-
-@pytest.mark.django_db
-def test_fallback_form_accepts_locality_and_bounds_options(locality_catalog):
-    """Django fallback forms use the same binding service and bounded choices."""
-    payload = locality_payload(locality_catalog)
-    form = RealEstateComplexForm(data={
-        'name': payload['name'], 'developer': payload['developerId'],
-        'real_estate_class': payload['realEstateClassId'],
-        'real_estate_type': payload['realEstateTypeId'], 'location': payload['locationId'],
-    })
-    assert form.is_valid(), form.errors
-    assert len(list(form['location'].field.widget.choices)) <= 2
-    saved = form.save()
-    assert saved.district_id is None
-    assert saved.primary_location.name == 'Пушкин'
 
 
 @pytest.mark.django_db

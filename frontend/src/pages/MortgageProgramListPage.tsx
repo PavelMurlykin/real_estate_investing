@@ -96,7 +96,7 @@ export function MortgageProgramListPage() {
           <div className="page-header__actions">
             <Link
               className="button button--primary"
-              to="/mortgage-programs/new"
+              to="/bank/mortgage-programs/new"
             >
               Добавить программу
             </Link>
@@ -132,7 +132,7 @@ export function MortgageProgramListPage() {
           action={canManageCatalogs ? (
             <Link
               className="button button--primary"
-              to="/mortgage-programs/new"
+              to="/bank/mortgage-programs/new"
             >
               Добавить программу
             </Link>
@@ -168,7 +168,7 @@ export function MortgageProgramListPage() {
                   <td>
                     <Link
                       className="text-link"
-                      to={`/mortgage-programs/${mortgageProgram.id}`}
+                      to={`/bank/mortgage-programs/${mortgageProgram.id}`}
                     >
                       {mortgageProgram.name}
                     </Link>
@@ -187,7 +187,7 @@ export function MortgageProgramListPage() {
                       <div className="row-actions">
                         <Link
                           className="row-action"
-                          to={`/mortgage-programs/${mortgageProgram.id}/edit`}
+                          to={`/bank/mortgage-programs/${mortgageProgram.id}/edit`}
                           aria-label={`Редактировать: ${mortgageProgram.name}`}
                         >
                           ✎

@@ -69,10 +69,10 @@ describe('CompanyGroupListPage', () => {
     })
 
     expect(screen.getByRole('link', { name: 'Добавить группу' }))
-      .toHaveAttribute('href', '/company-groups/new')
+      .toHaveAttribute('href', '/property/company-groups/create')
     expect(
       screen.getByRole('link', { name: 'Редактировать: Группа Север' }),
-    ).toHaveAttribute('href', '/company-groups/7/edit')
+    ).toHaveAttribute('href', '/property/company-groups/7/update')
   })
 
   it('deletes an unused group after explicit confirmation', async () => {

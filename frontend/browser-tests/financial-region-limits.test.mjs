@@ -35,7 +35,7 @@ test('Location limit editor and both calculators use the same subject for Pushki
   const options = await read('/api/v1/mortgage/options/')
   const bank = options.banks.find((item) => item.id === fixtureManifest.bankId)
   try {
-    await page.goto(url(`/app/mortgage-programs/${programId}/edit`))
+    await page.goto(url(`/bank/mortgage-programs/${programId}/edit`))
     await page.getByRole('checkbox', { name: /Льготная программа/ }).check()
     await page.locator('input[name="creditLimit"]').fill('6000000')
     await page.getByRole('button', { name: 'Добавить регион', exact: true }).click()
@@ -69,10 +69,10 @@ test('Location limit editor and both calculators use the same subject for Pushki
       const profile = await read(`/api/v1/customers/${customer.id}/`)
       assert.equal(profile.desiredFinancialRegionLocationId, limit.regionLocationId)
       assert.equal(profile.calculated.preferentialCreditLimit, '3000000.00')
-      await page.goto(url(`/app/customers/${customer.id}`))
+      await page.goto(url(`/customers/${customer.id}`))
       await page.getByText('Регион лимита', { exact: true }).waitFor()
       for (const [path, action] of [['', 'Рассчитать ипотеку'], ['/trench', 'Рассчитать траншевую ипотеку']]) {
-        await page.goto(url(`/app/mortgage${path}?propertyId=${apartment.id}`))
+        await page.goto(url(`/mortgage${path}?propertyId=${apartment.id}`))
         await page.waitForFunction(() => Number(document.querySelector('input[name="propertyCost"]')?.value) === 5500000)
         for (const [label, name] of [['Банк', bank.name], ['Ипотечная программа', original.name]]) {
           const input = page.getByRole('combobox', { name: label, exact: true })

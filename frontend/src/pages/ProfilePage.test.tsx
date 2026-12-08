@@ -36,8 +36,8 @@ const profile: UserProfile = {
 function profileRoutes() {
   return (
     <Routes>
-      <Route path="/profile" element={<ProfilePage />} />
-      <Route path="/login" element={<h1>Требуется вход</h1>} />
+      <Route path="/users/profile/edit" element={<ProfilePage />} />
+      <Route path="/users/login" element={<h1>Требуется вход</h1>} />
     </Routes>
   )
 }
@@ -52,7 +52,7 @@ function authenticatedQueryClient() {
 describe('ProfilePage', () => {
   it('renders current data and keeps Django account fallbacks', () => {
     renderWithProviders(profileRoutes(), {
-      initialRoute: '/profile',
+      initialRoute: '/users/profile/edit',
       queryClient: authenticatedQueryClient(),
     })
 
@@ -63,12 +63,12 @@ describe('ProfilePage', () => {
     expect(screen.getByLabelText('Я агент недвижимости')).toBeChecked()
     expect(screen.getByLabelText('Название агентства')).toHaveValue('Север')
     expect(screen.getByRole('link', { name: 'Сменить пароль' }))
-      .toHaveAttribute('href', '/password/change')
+      .toHaveAttribute('href', '/users/password/change')
     expect(screen.queryByRole('link', { name: 'Прежняя версия профиля' })).not.toBeInTheDocument()
   })
 
   it('redirects anonymous visitors to login with a safe return path', () => {
-    renderWithProviders(profileRoutes(), { initialRoute: '/profile' })
+    renderWithProviders(profileRoutes(), { initialRoute: '/users/profile/edit' })
 
     expect(screen.getByRole('heading', { name: 'Требуется вход' }))
       .toBeInTheDocument()
@@ -88,7 +88,7 @@ describe('ProfilePage', () => {
     vi.stubGlobal('fetch', fetchMock)
     const queryClient = authenticatedQueryClient()
     renderWithProviders(profileRoutes(), {
-      initialRoute: '/profile',
+      initialRoute: '/users/profile/edit',
       queryClient,
     })
 
@@ -130,7 +130,7 @@ describe('ProfilePage', () => {
       { status: 400, headers: { 'Content-Type': 'application/json' } },
     )))
     renderWithProviders(profileRoutes(), {
-      initialRoute: '/profile',
+      initialRoute: '/users/profile/edit',
       queryClient: authenticatedQueryClient(),
     })
 
@@ -163,7 +163,7 @@ describe('ProfilePage', () => {
     queryClient.setQueryData(['session'], authenticatedSession)
     queryClient.setQueryData(['user-profile'], nonAgentProfile)
     renderWithProviders(profileRoutes(), {
-      initialRoute: '/profile',
+      initialRoute: '/users/profile/edit',
       queryClient,
     })
 

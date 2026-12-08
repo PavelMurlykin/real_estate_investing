@@ -77,11 +77,11 @@ function renderDictionaryPage(
   return renderWithProviders(
     <Routes>
       <Route
-        path="/dictionaries/:dictionaryKey"
+        path="/property/dictionaries/:dictionaryKey"
         element={<PropertyDictionaryPage />}
       />
       <Route
-        path="/dictionaries/:dictionaryKey/:entryId/edit"
+        path="/property/dictionaries/:dictionaryKey/:entryId/edit"
         element={<PropertyDictionaryPage />}
       />
     </Routes>,
@@ -91,7 +91,7 @@ function renderDictionaryPage(
 
 describe('PropertyDictionaryPage', () => {
   it('renders all tabs and a public responsive directory', () => {
-    renderDictionaryPage('/dictionaries/real-estate-classes')
+    renderDictionaryPage('/property/dictionaries/real-estate-classes')
 
     expect(screen.getByRole('heading', { name: 'Справочники объектов' }))
       .toBeInTheDocument()
@@ -101,7 +101,7 @@ describe('PropertyDictionaryPage', () => {
     )
     expect(screen.getByRole('link', { name: 'Планировки' })).toHaveAttribute(
       'href',
-      '/dictionaries/apartment-layouts',
+      '/property/dictionaries/apartment-layouts',
     )
     expect(screen.getByRole('table')).toHaveAccessibleName('Классы ЖК')
     expect(screen.getAllByText('Бизнес').length).toBeGreaterThan(0)
@@ -133,7 +133,7 @@ describe('PropertyDictionaryPage', () => {
     })
     vi.stubGlobal('fetch', fetchMock)
     renderDictionaryPage(
-      '/dictionaries/real-estate-classes',
+      '/property/dictionaries/real-estate-classes',
       managerSession,
     )
 
@@ -183,16 +183,16 @@ describe('PropertyDictionaryPage', () => {
     renderWithProviders(
       <Routes>
         <Route
-          path="/dictionaries/:dictionaryKey"
+          path="/property/dictionaries/:dictionaryKey"
           element={<PropertyDictionaryPage />}
         />
         <Route
-          path="/dictionaries/:dictionaryKey/:entryId/edit"
+          path="/property/dictionaries/:dictionaryKey/:entryId/edit"
           element={<PropertyDictionaryPage />}
         />
       </Routes>,
       {
-        initialRoute: '/dictionaries/real-estate-classes/7/edit',
+        initialRoute: '/property/dictionaries/real-estate-classes/7/edit',
         queryClient,
       },
     )
@@ -220,7 +220,7 @@ describe('PropertyDictionaryPage', () => {
       },
     )))
     renderDictionaryPage(
-      '/dictionaries/real-estate-classes',
+      '/property/dictionaries/real-estate-classes',
       managerSession,
     )
 

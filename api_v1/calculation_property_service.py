@@ -1,7 +1,6 @@
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
-from mortgage.forms import MortgageForm
-from mortgage.views import _create_manual_property
+from mortgage.forms import ManualPropertyForm
 from property.models import Property, RealEstateComplexBuilding
 from users.roles import can_manage_catalogs
 
@@ -24,17 +23,10 @@ MANUAL_PROPERTY_FIELDS = {
 
 
 def validate_manual_property(values):
-    """Reuse the established mortgage form for object fields and cascades."""
+    """Validate object fields and map errors back to the API field names."""
     data = {field: values[name]
             for name, field in MANUAL_PROPERTY_FIELDS.items() if name in values}
-    data.update({
-        'PROPERTY_COST': '1000000', 'DISCOUNT_MARKUP_TYPE': 'discount',
-        'DISCOUNT_MARKUP_VALUE': '0', 'INITIAL_PAYMENT_PERCENT': '20',
-        'INITIAL_PAYMENT_RUBLES': '200000',
-        'INITIAL_PAYMENT_DATE': '2026-01-01', 'MORTGAGE_TERM': '360',
-        'ANNUAL_RATE': '15', 'TRENCH_COUNT': '1', 'HAS_GRACE_PERIOD': 'no',
-    })
-    form = MortgageForm(data)
+    form = ManualPropertyForm(data)
     if not form.is_valid():
         names = {field: name for name, field in MANUAL_PROPERTY_FIELDS.items()}
         raise ValidationError({names.get(field, 'nonFieldErrors'): errors
@@ -64,9 +56,9 @@ def resolve_saved_property(validated_data, user):
         raise PermissionDenied(
             'Создание нового объекта доступно модератору каталога.'
         )
-    return _create_manual_property(
-        data, validated_data['parameters']['propertyCost']
-    )
+    property_object = build_unsaved_property(validated_data['parameters'])
+    property_object.save(force_insert=True)
+    return property_object
 
 
 def build_unsaved_property(parameters):

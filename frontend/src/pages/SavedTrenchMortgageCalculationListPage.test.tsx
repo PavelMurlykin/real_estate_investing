@@ -68,7 +68,7 @@ describe('SavedTrenchMortgageCalculationListPage', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Войти' })).toHaveAttribute(
       'href',
-      '/app/login?next=%2Fapp%2Fmortgage%2Ftrench%2Fcalculations',
+      '/users/login?next=%2Fmortgage%2Ftrench-calculations',
     )
   })
 
@@ -93,6 +93,6 @@ describe('SavedTrenchMortgageCalculationListPage', () => {
     expect(screen.getAllByText('Зелёный квартал')).toHaveLength(2)
     expect(
       screen.getAllByRole('link', { name: /Открыть расчёт/ })[0],
-    ).toHaveAttribute('href', '/mortgage/trench/calculations/17')
+    ).toHaveAttribute('href', '/mortgage/trench-calculations/17')
   })
 })

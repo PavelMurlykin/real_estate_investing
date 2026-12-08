@@ -102,7 +102,7 @@ def test_bank_list_is_public_filtered_and_query_efficient(
             'minimumInterestRate': '5.90',
             'isActive': True,
             'updatedAt': response.json()['results'][0]['updatedAt'],
-            'detailUrl': f"/banks/{bank_catalog['bank'].pk}",
+            'detailUrl': f"/bank/banks/{bank_catalog['bank'].pk}/",
             'legacyDetailUrl': f"/bank/banks/{bank_catalog['bank'].pk}/",
         }
     ]

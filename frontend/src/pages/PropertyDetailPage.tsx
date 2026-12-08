@@ -47,7 +47,7 @@ export function PropertyDetailPage() {
     && rawCustomerIdentifier > 0
     ? rawCustomerIdentifier
     : null
-  const catalogPath = `/properties${
+  const catalogPath = `/property${
     customerIdentifier ? `?customerId=${customerIdentifier}` : ''
   }`
   const navigate = useNavigate()
@@ -137,7 +137,7 @@ export function PropertyDetailPage() {
             <>
               <Link
                 className="button button--secondary"
-                to={`/properties/${property.id}/edit${customerIdentifier
+                to={`/property/${property.id}/update${customerIdentifier
                   ? `?customerId=${customerIdentifier}`
                   : ''}`}
               >

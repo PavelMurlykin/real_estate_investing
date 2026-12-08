@@ -19,7 +19,7 @@ test('imports and repeats canonical and legacy complex JSON for Pushkin and Stre
   assert.equal(createdStation.status(), 201, await createdStation.text())
   const station = await createdStation.json()
   trackCleanup(`/api/v1/location-dictionaries/metro/${station.id}/`)
-  await page.goto(url('/app/complexes'))
+  await page.goto(url('/property/complexes'))
   const photo = await page.evaluate(() => {
     const canvas = document.createElement('canvas')
     canvas.width = canvas.height = 8

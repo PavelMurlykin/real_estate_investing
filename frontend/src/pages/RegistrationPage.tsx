@@ -41,7 +41,7 @@ export function RegistrationPage() {
   const [errors, setErrors] = useState<AccountFormErrors>({})
   const registrationMutation = useMutation({
     mutationFn: registerUser,
-    onSuccess: () => navigate('/login?registered=1', { replace: true }),
+    onSuccess: () => navigate('/users/login?registered=1', { replace: true }),
     onError: (error) => setErrors(accountFormErrors(
       error,
       'Не удалось создать аккаунт. Повторите попытку.',
@@ -244,7 +244,7 @@ export function RegistrationPage() {
         </form>
 
         <div className="auth-card__links">
-          <p>Уже есть аккаунт? <Link to="/login">Войти</Link></p>
+          <p>Уже есть аккаунт? <Link to="/users/login">Войти</Link></p>
         </div>
       </section>
     </div>

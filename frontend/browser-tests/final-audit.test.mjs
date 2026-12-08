@@ -36,7 +36,8 @@ for (const [width, height] of [[360, 640], [720, 400], [720, 320], [1280, 900]])
     const started = new Promise((resolve) => { retryStarted = resolve })
     context.after(() => release())
     await mockCalculator(page, async (route, address) => {
-      if (address.pathname.includes('/regions/') && address.searchParams.has('q')) {
+      if (address.pathname === '/api/v1/catalog-options/locations/'
+        && address.searchParams.get('category') === 'region' && address.searchParams.has('q')) {
         requests++
         if (phase === 'pending') { retryStarted(); await gate }
         if (phase === 'error') return route.fulfill({ status: 503, json: { detail: 'Временный сбой.' } })
@@ -45,13 +46,13 @@ for (const [width, height] of [[360, 640], [720, 400], [720, 320], [1280, 900]])
       if (address.searchParams.has('q')) data.results = [{ id: 3, label: 'Новый регион' }]
       return route.fulfill({ json: data })
     })
-    for (const path of ['mortgage', 'mortgage/trench', 'login', 'register', 'password/reset']) {
-      await page.goto(baseUrl + '/app/' + path)
+    for (const path of ['mortgage', 'mortgage/trench', 'users/login', 'users/register', 'users/password/reset']) {
+      await page.goto(baseUrl + '/' + path)
       await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor()
       await assertFormTraversal(page, 40)
       await assertReactPageLayout(page)
     }
-    await page.goto(baseUrl + '/app/mortgage')
+    await page.goto(baseUrl + '/mortgage')
     const cost = page.getByLabel('Базовая стоимость, ₽', { exact: true })
     await cost.fill('6123456')
     const region = page.getByRole('combobox', { name: 'Регион', exact: true })
@@ -101,7 +102,7 @@ for (const theme of ['light', 'dark']) {
     const page = await createPage(context, { width: 360, height: 640 }, { touch: true })
     await page.addInitScript((value) => localStorage.setItem('theme-preference', value), theme)
     await mockCalculator(page, (route, address) => route.fulfill({ json: catalog(address) }))
-    await page.goto(baseUrl + '/app/mortgage')
+    await page.goto(baseUrl + '/mortgage')
     const region = page.getByRole('combobox', { name: 'Регион', exact: true })
     await region.tap()
     const list = page.getByRole('listbox', { name: 'Варианты: Регион' })
@@ -156,7 +157,7 @@ for (const width of [360, 1280]) for (const theme of ['light', 'dark']) {
         : phase === 'invalid' ? route.fulfill({ status: 400, json: { errors: { token: ['Ссылка для восстановления недействительна или устарела.'] } } })
           : route.fulfill({ json: { valid: true } })
     })
-    await page.goto(baseUrl + '/app/password/reset/audit-user/audit-token')
+    await page.goto(baseUrl + '/users/password/reset/audit-user/audit-token')
     const main = page.getByRole('main')
     await main.getByRole('heading', { name: 'Не удалось проверить ссылку' }).waitFor()
     await assertReactPageLayout(page)
@@ -168,15 +169,15 @@ for (const width of [360, 1280]) for (const theme of ['light', 'dark']) {
     assert.equal(attempts, 2, 'The pending token check must not be duplicated')
     phase = 'ready'
     release()
-    await page.waitForURL('**/app/password/reset/confirm')
+    await page.waitForURL('**/users/password/reset/confirm')
     await main.getByRole('heading', { name: 'Новый пароль', exact: true }).waitFor()
     assert.doesNotMatch(await main.innerText(), /audit-token/)
     await assertReactPageLayout(page)
     phase = 'invalid'
-    await page.goto(baseUrl + '/app/password/reset/audit-user/expired-audit-token')
+    await page.goto(baseUrl + '/users/password/reset/audit-user/expired-audit-token')
     await main.getByRole('heading', { name: 'Ссылка не работает', exact: true }).waitFor()
     assert.equal(await main.getByRole('button', { name: 'Повторить', exact: true }).count(), 0)
-    assert.equal(await main.getByRole('link', { name: 'Запросить новую ссылку' }).getAttribute('href'), '/app/password/reset')
+    assert.equal(await main.getByRole('link', { name: 'Запросить новую ссылку' }).getAttribute('href'), '/users/password/reset')
     await assertReactPageLayout(page)
   })
 }

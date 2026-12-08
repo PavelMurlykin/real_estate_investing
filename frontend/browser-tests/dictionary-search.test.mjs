@@ -38,11 +38,10 @@ async function clearChoice(page, name) {
 }
 
 const forms = [
-  ['properties/new', async (page) => {
-    assert.equal(await page.getByRole('combobox', { name: 'Город *', exact: true }).isDisabled(), true)
-    await keyboardChoice(page, 'Регион *', 'E2E регион')
-    await keyboardChoice(page, 'Город *', 'E2E город')
-    await keyboardChoice(page, 'Район *', 'E2E район')
+  ['property/create', async (page) => {
+    await keyboardChoice(page, 'Регион', 'E2E регион', /E2E регион/)
+    await keyboardChoice(page, 'Административный район', 'E2E район', /E2E район/)
+    await keyboardChoice(page, 'Населённый пункт', 'E2E город', /E2E город/)
     await keyboardChoice(page, 'Застройщик *', 'E2E застройщик', /^E2E застройщик(?: \(.*\))?$/)
     await keyboardChoice(page, 'Жилой комплекс *', 'E2E квартал')
     const building = page.getByRole('combobox', { name: 'Корпус *', exact: true })
@@ -58,14 +57,16 @@ const forms = [
       assert.equal(await input.inputValue(), '')
       assert.equal(await input.isDisabled(), true)
     }
-    assert.equal(await page.getByRole('combobox', { name: 'Город *', exact: true }).inputValue(), 'E2E город')
-    await clearChoice(page, 'Регион *')
-    assert.equal(await page.getByRole('combobox', { name: 'Город *', exact: true }).isDisabled(), true)
+    const locality = page.getByRole('combobox', { name: 'Населённый пункт', exact: true })
+    assert.match(await locality.inputValue(), /E2E город/)
+    await clearChoice(page, 'Регион')
+    assert.equal(await locality.inputValue(), '')
+    assert.equal(await page.getByRole('combobox', { name: 'Административный район', exact: true }).inputValue(), '')
   }],
-  ['customers/new', async (page) => {
-    assert.equal(await page.getByRole('combobox', { name: 'Желаемый район', exact: true }).isDisabled(), true)
-    await keyboardChoice(page, 'Желаемый город покупки', 'E2E город')
-    await keyboardChoice(page, 'Желаемый район', 'E2E район')
+  ['customers/create', async (page) => {
+    await keyboardChoice(page, 'Регион покупки', 'E2E регион', /E2E регион/)
+    await keyboardChoice(page, 'Административный район покупки', 'E2E район', /E2E район/)
+    await keyboardChoice(page, 'Населённый пункт покупки', 'E2E город', /E2E город/)
     const layout = await keyboardChoice(page, 'Планировки', 'E2E планировка', 'E2E планировка', true)
     await layout.click()
     await layout.fill('нет такого варианта')
@@ -76,23 +77,24 @@ const forms = [
     assert.equal(await page.getByRole('button', { name: 'Убрать: E2E планировка' }).evaluate((element) => element === document.activeElement), true)
     await page.keyboard.press('Enter')
     assert.equal(await page.getByRole('button', { name: 'Убрать: E2E планировка' }).count(), 0)
-    await clearChoice(page, 'Желаемый город покупки')
-    assert.equal(await page.getByRole('combobox', { name: 'Желаемый район', exact: true }).inputValue(), '')
-    assert.equal(await page.getByRole('combobox', { name: 'Желаемый район', exact: true }).isDisabled(), true)
+    await clearChoice(page, 'Регион покупки')
+    for (const name of ['Административный район покупки', 'Населённый пункт покупки']) {
+      assert.equal(await page.getByRole('combobox', { name, exact: true }).inputValue(), '')
+    }
   }],
-  ['developers/new', async (page) => {
+  ['property/developers/create', async (page) => {
     await keyboardChoice(page, 'Группа компаний', 'E2E группа')
     await keyboardChoice(page, 'Регионы', 'E2E регион', 'E2E регион', true)
   }],
-  ['banks/new', async (page) => {
+  ['bank/banks/create', async (page) => {
     await page.getByRole('button', { name: 'Добавить программу', exact: true }).click()
     await keyboardChoice(page, 'Ипотечная программа *', 'E2E ипотечная программа')
   }],
-  ['mortgage-programs/new', async (page) => {
+  ['bank/mortgage-programs/new', async (page) => {
     await page.getByRole('button', { name: 'Добавить регион', exact: true }).click()
     await keyboardChoice(page, 'Регион *', 'E2E регион')
   }],
-  ['developer-programs/new', async (page) => {
+  ['bank/developer-programs/create', async (page) => {
     const complex = page.getByRole('combobox', { name: 'Жилой комплекс', exact: true })
     assert.equal(await complex.isDisabled(), true)
     await keyboardChoice(page, 'Группа компаний *', 'E2E группа')
@@ -117,13 +119,13 @@ for (const width of [360, 768, 1280]) {
       page.on('request', (request) => {
         if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method())) writes.push(request.method() + ' ' + new URL(request.url()).pathname)
       })
-      await page.goto(isolatedBaseUrl + '/app/' + route)
+      await page.goto(isolatedBaseUrl + '/' + route)
       await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor()
       await check(page)
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
       assert.deepEqual(errors, [])
       assert.deepEqual(writes, [], 'Selecting a dictionary must never submit a form')
-      await screenshot(page, route.replace('/', '-') + '-' + width + '.png')
+      await screenshot(page, route.replaceAll('/', '-') + '-' + width + '.png')
     })
   }
 }

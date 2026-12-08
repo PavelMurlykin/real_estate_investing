@@ -133,11 +133,6 @@ def test_canonical_crud_memberships_and_geography(client, metro_geography):
     assert client.delete(catalog_url('metro-lines', line.pk)).status_code == 409
     assert client.delete(catalog_url('metro-lines', other)).status_code == 409
     assert station.lines.filter(pk=other).exists()
-    response = client.post('/locations/?legacy=1', {
-        'action': 'delete', 'model': 'metro_line', 'object_id': other,
-    })
-    assert response.status_code == 400
-    assert station.lines.filter(pk=other).exists()
     with pytest.raises(ProtectedError):
         with transaction.atomic():
             MetroLine.objects.filter(pk=other).delete()
@@ -202,7 +197,7 @@ def test_station_lists_have_bounded_queries(client, metro_geography, django_asse
 
 
 @pytest.mark.django_db
-def test_fallback_forms_use_canonical_fields_and_retain_primary(metro_geography):
+def test_admin_forms_use_canonical_fields_and_retain_primary(metro_geography):
     """Validate bounded Django selectors and preserve the primary membership."""
     system, line, station, locality = metro_geography
     form = MetroForm({

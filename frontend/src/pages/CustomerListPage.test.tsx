@@ -52,7 +52,7 @@ describe('CustomerListPage', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Войти' })).toHaveAttribute(
       'href',
-      '/app/login?next=%2Fapp%2Fcustomers',
+      '/users/login?next=%2Fcustomers',
     )
   })
 
@@ -73,6 +73,6 @@ describe('CustomerListPage', () => {
     ).toHaveAttribute('href', '/customers/12')
     expect(
       screen.getByRole('link', { name: 'Добавить клиента' }),
-    ).toHaveAttribute('href', '/customers/new')
+    ).toHaveAttribute('href', '/customers/create')
   })
 })

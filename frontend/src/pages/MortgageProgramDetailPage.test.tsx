@@ -45,9 +45,9 @@ function renderDetail(session?: Session) {
   if (session) queryClient.setQueryData(['session'], session)
   return renderWithProviders(
     <Routes>
-      <Route path="/mortgage-programs/:mortgageProgramId" element={<MortgageProgramDetailPage />} />
+      <Route path="/bank/mortgage-programs/:mortgageProgramId" element={<MortgageProgramDetailPage />} />
     </Routes>,
-    { initialRoute: '/mortgage-programs/5', queryClient },
+    { initialRoute: '/bank/mortgage-programs/5', queryClient },
   )
 }
 
@@ -66,7 +66,7 @@ describe('MortgageProgramDetailPage', () => {
     renderDetail(manager)
 
     expect(screen.getByRole('link', { name: 'Редактировать' }))
-      .toHaveAttribute('href', '/mortgage-programs/5/edit')
+      .toHaveAttribute('href', '/bank/mortgage-programs/5/edit')
     expect(screen.getByRole('button', { name: 'Удалить' })).toBeInTheDocument()
   })
 })

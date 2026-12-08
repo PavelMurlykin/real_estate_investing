@@ -90,7 +90,7 @@ describe('SavedMortgageCalculationListPage', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Войти' })).toHaveAttribute(
       'href',
-      '/app/login?next=%2Fapp%2Fmortgage%2Fcalculations',
+      '/users/login?next=%2Fmortgage%2Fcalculations',
     )
   })
 

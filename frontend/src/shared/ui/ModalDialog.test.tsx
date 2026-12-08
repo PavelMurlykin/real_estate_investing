@@ -9,7 +9,7 @@ import { ModalDialog } from './ModalDialog'
 function Example({ remove = () => undefined }: { remove?: () => void }) {
   const [open, setOpen] = useState(false)
   const [pending, setPending] = useState(false)
-  return <><button onClick={() => setOpen(true)}>Удалить запись</button><a href="/banks">К списку</a>
+  return <><button onClick={() => setOpen(true)}>Удалить запись</button><a href="/bank">К списку</a>
     {open ? <ModalDialog labelledBy="delete-title" describedBy="delete-description" pending={pending} onClose={() => setOpen(false)}>
       <h2 id="delete-title" tabIndex={-1}>Удалить?</h2><p id="delete-description">Запись исчезнет из списка.</p>
       <button disabled={pending} onClick={() => setOpen(false)}>Отмена</button>

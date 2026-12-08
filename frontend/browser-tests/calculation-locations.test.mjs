@@ -49,8 +49,8 @@ test('saved mortgage and tranche histories use Pushkin and Strelna without chang
     initialPaymentDate: '2026-01-15', mortgageTermMonths: 12, annualRate: '12.00', hasGracePeriod: false,
   }
   const histories = [
-    { api: '/api/v1/mortgage/calculations/', react: '/app/mortgage/calculations', native: '/mortgage/calculations/', program: 'market' },
-    { api: '/api/v1/mortgage/trench/calculations/', react: '/app/mortgage/trench/calculations', native: '/mortgage/trench-calculations/', program: 'trench' },
+    { api: '/api/v1/mortgage/calculations/', react: '/mortgage/calculations', program: 'market' },
+    { api: '/api/v1/mortgage/trench/calculations/', react: '/mortgage/trench-calculations', program: 'trench' },
   ]
   const saved = []
   for (const town of towns) {
@@ -97,34 +97,13 @@ test('saved mortgage and tranche histories use Pushkin and Strelna without chang
     const filtered = await read(`${history.api}?q=${encodeURIComponent('Стрельна')}`)
     assert.ok(filtered.results.some((row) => row.property.localityId === towns[1].localityId))
 
-    await page.goto(url(`${history.native}?legacy=1`))
-    const pending = page.waitForResponse((response) => {
-      const target = new URL(response.url())
-      return target.pathname === history.native && target.searchParams.get('localityId') === String(towns[0].localityId)
-    })
-    await page.getByRole('combobox', { name: 'Населённый пункт', exact: true }).fill('Пушкин')
-    await page.getByRole('option', { name: /г\. Пушкин · Пушкинский/ }).click()
-    assert.equal((await pending).status(), 200)
-    await page.locator('tbody').getByText(towns[0].project.name, { exact: false }).waitFor()
-    assert.equal(await page.locator('tbody').getByText(towns[1].project.name, { exact: false }).count(), 0)
-    assert.equal(new URL(page.url()).searchParams.get('legacy'), '1')
-    const regionChanged = page.waitForResponse((response) => {
-      const target = new URL(response.url())
-      return target.pathname === history.native && target.searchParams.get('regionLocationId')
-        && !target.searchParams.get('localityId')
-    })
-    await page.getByRole('combobox', { name: 'Регион', exact: true }).fill('Санкт-Петербург')
-    await page.getByRole('option', { name: /Санкт-Петербург/ }).click()
-    assert.equal((await regionChanged).status(), 200)
-    assert.equal(await page.locator('select[name="localityId"]').inputValue(), '')
-    await page.locator('tbody').getByText(towns[1].project.name, { exact: false }).waitFor()
   }
-  await page.goto(url(`/app/customers/${customer.id}`))
+  await page.goto(url(`/customers/${customer.id}`))
   await chooseLocality(customerEndpoint, towns[1])
   assert.equal(new URL(page.url()).searchParams.get('calculationLocalityId'), String(towns[1].localityId))
   for (const width of [1440, 360]) {
     await page.setViewportSize({ width, height: 1000 })
-    for (const path of [histories[0].react, histories[1].react, `/app/customers/${customer.id}`]) {
+    for (const path of [histories[0].react, histories[1].react, `/customers/${customer.id}`]) {
       await page.goto(url(path))
       await page.getByRole('combobox', { name: 'Населённый пункт', exact: true }).waitFor()
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth))

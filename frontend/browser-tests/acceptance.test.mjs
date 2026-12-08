@@ -7,23 +7,23 @@ import { assertReactPageLayout } from './page-layout-helpers.mjs'
 
 const homeHeading = 'Инвестиции в недвижимость — в единой системе'
 const publicPages = [
-  ['/app/', homeHeading],
-  ['/app/properties', 'Объекты недвижимости'],
-  ['/app/company-groups', 'Группы компаний'],
-  ['/app/developers', 'Застройщики'],
-  ['/app/complexes', 'Жилые комплексы'],
-  ['/app/banks', 'Банки и программы'],
-  ['/app/mortgage-programs', 'Ипотечные программы'],
-  ['/app/developer-programs', 'Программы застройщиков'],
-  ['/app/key-rate', 'Ключевая ставка'],
-  ['/app/dictionaries/real-estate-types', 'Справочники объектов'],
-  ['/app/locations/regions', 'Локации'],
-  ['/app/mortgage', 'Ипотечный калькулятор'],
-  ['/app/mortgage/trench', 'Ипотечный калькулятор'],
-  ['/app/login', 'Вход'],
-  ['/app/register', 'Регистрация'],
-  ['/app/password/reset', 'Восстановление пароля'],
-  ['/app/password/reset/confirm', 'Новый пароль'],
+  ['/', homeHeading],
+  ['/property', 'Объекты недвижимости'],
+  ['/property/company-groups', 'Группы компаний'],
+  ['/property/developers', 'Застройщики'],
+  ['/property/complexes', 'Жилые комплексы'],
+  ['/bank', 'Банки и программы'],
+  ['/bank/mortgage-programs', 'Ипотечные программы'],
+  ['/bank/developer-programs', 'Программы застройщиков'],
+  ['/bank/key-rate', 'Ключевая ставка'],
+  ['/property/dictionaries/real-estate-types', 'Справочники объектов'],
+  ['/locations/regions', 'Регионы'],
+  ['/mortgage', 'Ипотечный калькулятор'],
+  ['/mortgage/trench', 'Ипотечный калькулятор'],
+  ['/users/login', 'Вход'],
+  ['/users/register', 'Регистрация'],
+  ['/users/password/reset', 'Восстановление пароля'],
+  ['/users/password/reset/confirm', 'Новый пароль'],
 ]
 
 for (const width of [360, 768, 1280]) {
@@ -41,7 +41,7 @@ for (const width of [360, 768, 1280]) {
       const primary = page.getByRole('navigation', { name: 'Основная навигация' })
       assert.deepEqual(await primary.getByRole('link').evaluateAll((links) =>
         links.map((link) => new URL(link.href).pathname)), [
-        '/app/properties', '/app/mortgage',
+        '/property', '/mortgage',
       ])
       const overflow = await page.evaluate(() => ({
         present: document.documentElement.scrollWidth > window.innerWidth,
@@ -57,16 +57,16 @@ for (const width of [360, 768, 1280]) {
           })),
       }))
       assert.equal(overflow.present, false, JSON.stringify(overflow))
-      if (route === '/app/properties') await screenshot(page, `catalog-${width}.png`)
+      if (route === '/property') await screenshot(page, `catalog-${width}.png`)
     })
   }
 }
 
 for (const [route, heading] of [
-  ['/app/customers', 'Войдите, чтобы открыть список клиентов'],
-  ['/app/mortgage/calculations', 'Войдите, чтобы открыть историю'],
-  ['/app/mortgage/trench/calculations', 'Войдите, чтобы открыть историю'],
-  ['/app/banks/new', 'Войдите для управления банками'],
+  ['/customers', 'Войдите, чтобы открыть список клиентов'],
+  ['/mortgage/calculations', 'Войдите, чтобы открыть историю'],
+  ['/mortgage/trench-calculations', 'Войдите, чтобы открыть историю'],
+  ['/bank/banks/create', 'Войдите для управления банками'],
 ]) {
   test(`anonymous access to ${route} offers login with a return URL`, async (context) => {
     const page = await openPage(context, { width: 1280, height: 900 }, route, heading)
@@ -76,17 +76,17 @@ for (const [route, heading] of [
     await login.click()
     await page.getByRole('heading', { name: 'Вход', exact: true }).waitFor()
     const url = new URL(page.url())
-    assert.match(url.pathname, /^\/app\/login\/?$/)
+    assert.match(url.pathname, /^\/users\/login\/?$/)
     assert.equal(url.searchParams.get('next'), route)
     assert.equal(await page.getByLabel('Email или телефон').isVisible(), true)
   })
 }
 
-for (const route of ['/app/profile', '/app/password/change']) {
+for (const route of ['/users/profile/edit', '/users/password/change']) {
   test(`anonymous direct access to ${route} redirects to React login`, async (context) => {
     const page = await openPage(context, { width: 1280, height: 900 }, route, 'Вход')
     const url = new URL(page.url())
-    assert.match(url.pathname, /^\/app\/login\/?$/)
+    assert.match(url.pathname, /^\/users\/login\/?$/)
     assert.equal(url.searchParams.get('next'), route)
     assert.equal(await page.getByRole('alert').count(), 0)
   })
@@ -94,7 +94,7 @@ for (const route of ['/app/profile', '/app/password/change']) {
 
 test('anonymous users cannot open the property creation form', async (context) => {
   const page = await openPage(context, { width: 1280, height: 900 },
-    '/app/properties/new', 'Недостаточно прав')
+    '/property/create', 'Недостаточно прав')
   assert.equal(await page.getByRole('button', { name: /Сохранить|Создать/ }).count(), 0)
   await page.getByRole('link', { name: 'К каталогу', exact: true }).click()
   await page.getByRole('heading', { name: 'Объекты недвижимости', exact: true }).waitFor()
@@ -102,7 +102,7 @@ test('anonymous users cannot open the property creation form', async (context) =
 })
 
 test('catalog field filters and header ordering survive reload and browser history', async (context) => {
-  const page = await openPage(context, { width: 1280, height: 900 }, '/app/properties')
+  const page = await openPage(context, { width: 1280, height: 900 }, '/property')
   const table = page.getByRole('table', { name: 'Список объектов недвижимости' })
   const search = page.getByLabel('Номер квартиры')
   const apartment = (await table.locator('tbody tr').first().locator('td').nth(4).textContent()).trim()
@@ -135,7 +135,7 @@ test('catalog field filters and header ordering survive reload and browser histo
   await waitForCostOrder('descending')
   await page.getByRole('button', { name: 'Сбросить', exact: true }).click()
   await page.waitForURL((url) => url.search === '')
-  await table.getByRole('columnheader', { name: 'Город' }).and(page.locator('[aria-sort="ascending"]')).waitFor()
+  await table.getByRole('columnheader', { name: 'Населённый пункт' }).and(page.locator('[aria-sort="ascending"]')).waitFor()
   assert.equal(await search.inputValue(), '')
   assert.equal(await page.getByRole('alert').count(), 0)
 })
@@ -145,7 +145,7 @@ test('a failed catalog API request can be retried without losing navigation', as
   await page.route('**/api/v1/properties/**', (route) => route.fulfill({
     status: 503, contentType: 'application/json', body: '{}',
   }))
-  await page.goto(new URL('/app/properties', baseUrl).href)
+  await page.goto(new URL('/property', baseUrl).href)
   await page.getByRole('heading', { name: 'Не удалось загрузить данные' }).waitFor()
   assert.equal(await page.getByRole('navigation', { name: 'Основная навигация' }).isVisible(), true)
   await page.unroute('**/api/v1/properties/**')
@@ -155,8 +155,10 @@ test('a failed catalog API request can be retried without losing navigation', as
 })
 
 test('an unknown React URL provides a working way home', async (context) => {
-  const page = await openPage(context, { width: 360, height: 900 },
-    '/app/e2e-unknown-route', 'Такой страницы нет')
+  const page = await createPage(context, { width: 360, height: 900 })
+  const response = await page.goto(new URL('/e2e-unknown-route', baseUrl).href)
+  assert.equal(response?.status(), 404)
+  await page.getByRole('heading', { name: 'Такой страницы нет', exact: true }).waitFor()
   await page.getByRole('link', { name: 'Вернуться на главную', exact: true }).click()
   await page.getByRole('heading', { name: homeHeading, exact: true }).waitFor()
   assert.equal(await page.getByRole('alert').count(), 0)
@@ -179,7 +181,7 @@ test('key rate chart stays wide and compact, spaces years and enlarges points on
       ...point, id: index + 1, rateChange: null, isActive: true, updatedAt: '2026-11-05T00:00:00Z',
     })).reverse(),
   } }))
-  await page.goto(new URL('/app/key-rate', baseUrl).href)
+  await page.goto(new URL('/bank/key-rate', baseUrl).href)
 
   const graph = page.getByRole('img', { name: 'Динамика ключевой ставки' })
   await graph.waitFor()
@@ -255,7 +257,7 @@ test('mortgage program descriptions wrap and reset stays beside search', async (
       detailUrl: '/mortgage-programs/5', legacyEditUrl: '/bank/?model=mortgage_program&edit=5',
     }],
   } }))
-  await page.goto(new URL('/app/mortgage-programs', baseUrl).href)
+  await page.goto(new URL('/bank/mortgage-programs', baseUrl).href)
   const table = page.getByRole('table', { name: 'Список ипотечных программ' })
   const descriptionCell = table.getByRole('cell', { name: description })
   await table.getByRole('columnheader', { name: 'Действия' }).waitFor()
@@ -288,7 +290,7 @@ test('mortgage program descriptions wrap and reset stays beside search', async (
 })
 
 test('developer programs search as you type and keep reset after the filters on the same row', async (context) => {
-  const page = await openPage(context, { width: 1280, height: 900 }, '/app/developer-programs')
+  const page = await openPage(context, { width: 1280, height: 900 }, '/bank/developer-programs')
   const search = page.getByRole('searchbox', { name: 'Поиск' })
   const program = page.getByRole('combobox', { name: 'Программа', exact: true })
   const reset = page.getByRole('button', { name: 'Сбросить', exact: true })
@@ -322,7 +324,7 @@ test('developer programs search as you type and keep reset after the filters on 
 })
 
 test('bank search updates live and reset follows the program filter on the same row', async (context) => {
-  const page = await openPage(context, { width: 1280, height: 900 }, '/app/banks')
+  const page = await openPage(context, { width: 1280, height: 900 }, '/bank')
   const search = page.getByRole('searchbox', { name: 'Поиск' })
   const scope = page.getByRole('combobox', { name: 'Программы', exact: true })
   const reset = page.getByRole('button', { name: 'Сбросить', exact: true })
@@ -376,7 +378,7 @@ test('bank table fits narrow screens with long names and catalog actions', async
       detailUrl: `/banks/${index + 1}`, legacyDetailUrl: `/bank/banks/${index + 1}/`,
     })),
   } }))
-  await page.goto(new URL('/app/banks', baseUrl).href)
+  await page.goto(new URL('/bank', baseUrl).href)
   const table = page.getByRole('table', { name: 'Список банков' })
   await table.getByRole('columnheader', { name: 'Действия' }).waitFor()
   for (const width of [1280, 600, 360, 320]) {
@@ -418,7 +420,7 @@ test('wide tables keep accessible action labels and scrolling inside the card', 
       }],
     }),
   }))
-  await page.goto(new URL('/app/complexes', baseUrl).href)
+  await page.goto(new URL('/property/complexes', baseUrl).href)
   const table = page.getByRole('table', { name: 'Список жилых комплексов' })
   await table.waitFor()
   const count = await page.locator('.results-heading').boundingBox()

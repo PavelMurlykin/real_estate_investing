@@ -30,14 +30,14 @@ async function assertFormSpacing(page) {
 for (const width of [360, 768, 1280]) {
   for (const mode of ['market', 'trench']) {
     test(mode + ' calculator has one property control and clear spacing at ' + width + 'px', async (context) => {
-      const route = '/app/mortgage' + (mode === 'trench' ? '/trench' : '')
+      const route = '/mortgage' + (mode === 'trench' ? '/trench' : '')
       const page = await openPage(context, { width, height: 1000 }, route, 'Ипотечный калькулятор')
       await page.waitForLoadState('networkidle')
       assert.equal(await page.getByRole('link', { name: 'Django-версия' }).count(), 0)
       assert.equal(await page.getByRole('complementary', { name: 'Справочная информация' }).count(), 0)
       assert.equal(await page.getByLabel('Поиск объекта', { exact: true }).count(), 0)
       assert.equal(await page.getByRole('link', { name: 'История расчётов', exact: true }).getAttribute('href'),
-        '/app/mortgage/' + (mode === 'trench' ? 'trench/' : '') + 'calculations')
+        mode === 'trench' ? '/mortgage/trench-calculations' : '/mortgage/calculations')
       const control = page.getByRole('combobox', { name: 'Объект недвижимости', exact: true })
       assert.equal(await control.count(), 1)
       const response = await page.request.get(new URL('/api/v1/properties/?pageSize=100&ordering=realEstateComplex', baseUrl).href)

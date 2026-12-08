@@ -18,7 +18,7 @@ for (const width of [360, 1280]) {
       const bank = options.banks.find((entry) => entry.id === fixtureManifest.bankId)
       const program = options.programs.find((entry) => entry.bankId === bank.id && entry.programId === fixtureManifest.mortgageProgramId)
       assert.ok(program)
-      await page.goto(isolatedBaseUrl + '/app/mortgage' + (mode === 'trench' ? '/trench' : ''))
+      await page.goto(isolatedBaseUrl + '/mortgage' + (mode === 'trench' ? '/trench' : ''))
       await page.getByRole('heading', { name: 'Ипотечный калькулятор', exact: true }).waitFor()
       const bankInput = page.getByRole('combobox', { name: 'Банк', exact: true })
       const programInput = page.getByRole('combobox', { name: 'Ипотечная программа', exact: true })

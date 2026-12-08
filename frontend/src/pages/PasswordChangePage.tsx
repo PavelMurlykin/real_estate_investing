@@ -97,7 +97,7 @@ export function PasswordChangePage() {
     return (
       <Navigate
         replace
-        to="/login?next=%2Fapp%2Fpassword%2Fchange"
+        to="/users/login?next=%2Fusers%2Fpassword%2Fchange"
       />
     )
   }
@@ -188,7 +188,7 @@ export function PasswordChangePage() {
         </form>
 
         <div className="auth-card__links">
-          <Link to="/profile">Вернуться в профиль</Link>
+          <Link to="/users/profile/edit">Вернуться в профиль</Link>
         </div>
       </section>
     </div>

@@ -51,18 +51,8 @@ def test_national_job_survives_reload_and_is_not_duplicated(import_user):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('role', ['moderator', 'administrator'])
-def test_fallback_national_import_uses_the_same_access_rule(client, import_user, role):
-    """Queue the same job from Django pages without granting moderators access."""
-    client.force_login(import_user(role))
-    response = client.post(reverse('location:location_import'), {'action': 'national'})
-    assert response.status_code == (302 if role == 'administrator' else 403)
-    assert LocationImportJob.objects.count() == int(role == 'administrator')
-
-
-@pytest.mark.django_db
 def test_national_import_finishes_without_templates_or_old_tables(client, import_user):
-    """Use both entrypoints with rendering disabled and compare successive GAR imports."""
+    """Compare successive GAR imports with rendering disabled."""
     client.force_login(import_user('administrator'))
     with (
         patch('django.template.Template.render', side_effect=AssertionError('Template rendered')),
@@ -73,11 +63,11 @@ def test_national_import_finishes_without_templates_or_old_tables(client, import
         source = factory.return_value
         source.regions.return_value = ['78']
         source.extract_region.return_value = SPB
-        assert client.post(reverse('location:location_import'), {'action': 'national'}).status_code == 302
+        url = reverse('api_v1:location_import_job')
+        assert client.post(url, {}, content_type='application/json').status_code == 202
         first_job = LocationImportJob.objects.get()
         run_import_job(first_job)
         assert first_job.status == 'completed' and first_job.counts['cities']['created'] == 2
-        url = reverse('api_v1:location_import_job')
         assert client.post(url, {}, content_type='application/json').status_code == 202
         second_job = LocationImportJob.objects.exclude(pk=first_job.pk).get()
         run_import_job(second_job)

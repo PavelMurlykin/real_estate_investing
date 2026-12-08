@@ -81,14 +81,14 @@ const administratorSession: Session = {
   },
 }
 
-function renderPropertyDetail(session?: Session, initialRoute = '/properties/1') {
+function renderPropertyDetail(session?: Session, initialRoute = '/property/1') {
   const queryClient = createTestQueryClient()
   queryClient.setQueryData(['property', 1], propertyDetail)
   if (session) queryClient.setQueryData(['session'], session)
   return renderWithProviders(
     <Routes>
-      <Route path="/properties/:propertyId" element={<PropertyDetailPage />} />
-      <Route path="/properties" element={<h1>Каталог объектов</h1>} />
+      <Route path="/property/:propertyId" element={<PropertyDetailPage />} />
+      <Route path="/property" element={<h1>Каталог объектов</h1>} />
     </Routes>,
     { initialRoute, queryClient },
   )
@@ -143,7 +143,7 @@ describe('PropertyDetailPage', () => {
 
     expect(
       screen.getByRole('link', { name: 'Редактировать' }),
-    ).toHaveAttribute('href', '/properties/1/edit')
+    ).toHaveAttribute('href', '/property/1/update')
 
     await user.click(screen.getByRole('button', { name: 'Удалить' }))
     expect(screen.getByRole('alertdialog')).toHaveAccessibleName(
@@ -163,9 +163,9 @@ describe('PropertyDetailPage', () => {
   it('handles an invalid direct route without requesting the API', () => {
     renderWithProviders(
       <Routes>
-        <Route path="/properties/:propertyId" element={<PropertyDetailPage />} />
+        <Route path="/property/:propertyId" element={<PropertyDetailPage />} />
       </Routes>,
-      { initialRoute: '/properties/not-a-number' },
+      { initialRoute: '/property/not-a-number' },
     )
 
     expect(
@@ -174,11 +174,11 @@ describe('PropertyDetailPage', () => {
   })
 
   it('keeps the customer context in catalog and calculator navigation', () => {
-    renderPropertyDetail(undefined, '/properties/1?customerId=12')
+    renderPropertyDetail(undefined, '/property/1?customerId=12')
 
     expect(screen.getByRole('link', { name: 'К каталогу' })).toHaveAttribute(
       'href',
-      '/properties?customerId=12',
+      '/property?customerId=12',
     )
     expect(
       screen.getByRole('link', { name: 'Рассчитать ипотеку' }),

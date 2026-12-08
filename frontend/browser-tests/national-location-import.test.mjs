@@ -9,7 +9,7 @@ test('location filters are live and import errors leave controls reusable after 
   skip: isolatedWritesEnabled ? false : 'requires isolated stack', timeout: 120000,
 }, async (context) => {
   const { page } = await createAuthenticatedPage(context, 'administrator', { width: 1440, height: 1100 })
-  await page.goto(new URL('/app/locations/districts', isolatedBaseUrl).href)
+  await page.goto(new URL('/locations/districts', isolatedBaseUrl).href)
   const filters = page.getByRole('region', { name: 'Фильтры: Административные районы' })
   await filters.waitFor()
   assert.equal(await filters.getByRole('button', { name: 'Найти', exact: true }).count(), 0)
@@ -21,7 +21,7 @@ test('location filters are live and import errors leave controls reusable after 
   assert.ok(action.x >= tabs.x + tabs.width)
   await filters.getByLabel('Поиск', { exact: true }).fill('Тверской')
   await page.waitForURL((url) => url.searchParams.get('q') === 'Тверской')
-  await page.goto(new URL('/app/locations/regions', isolatedBaseUrl).href)
+  await page.goto(new URL('/locations/regions', isolatedBaseUrl).href)
   const importButton = page.getByRole('button', { name: 'Обновить данные', exact: true })
   let tries = 0
   const completed = { job: {
@@ -62,7 +62,7 @@ test('national import starts with no selected parents and survives a browser rel
   skip: isolatedWritesEnabled && process.env.BROWSER_TEST_LOCATION_LIVE === '1' ? false : 'requires explicit live import', timeout: 240000,
 }, async (context) => {
   const { page } = await createAuthenticatedPage(context, 'administrator', { width: 1280, height: 1000 })
-  await page.goto(new URL('/app/locations/cities', isolatedBaseUrl).href)
+  await page.goto(new URL('/locations/cities', isolatedBaseUrl).href)
   const button = page.getByRole('button', { name: 'Обновить данные' })
   await button.click()
   const endpoint = new URL('/api/v1/location-imports/', isolatedBaseUrl).href

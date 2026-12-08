@@ -107,19 +107,3 @@ def test_developer_program_api_returns_full_bank_fallback(
         'bank_ids': [],
         'programs': [],
     }
-
-
-@pytest.mark.django_db
-def test_mortgage_form_exposes_developer_program_integration(client):
-    """Render the endpoint URL and status message target on the form."""
-    response = client.get(reverse('mortgage:mortgage_calculator'))
-    response_content = response.content.decode()
-
-    assert response.status_code == 200
-    assert 'id="developer-mortgage-program-message"' in response_content
-    assert (
-        'data-developer-mortgage-programs-api-url="'
-        + reverse('mortgage:developer_mortgage_programs_api')
-        + '"'
-    ) in response_content
-    assert '20261117-locations-1' in response_content

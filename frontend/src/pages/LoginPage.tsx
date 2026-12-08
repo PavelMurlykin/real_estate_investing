@@ -17,27 +17,17 @@ import { ErrorState, PageLoadingState } from '@/shared/ui/AsyncState'
 
 function safeNextPath(requestedPath: string | null) {
   const fallback = '/'
-  if (!requestedPath) return fallback
+  if (!requestedPath?.startsWith('/') || requestedPath.startsWith('//')) return fallback
 
   try {
     const requestedUrl = new URL(requestedPath, window.location.origin)
     if (requestedUrl.origin !== window.location.origin) return fallback
-    if (
-      requestedUrl.pathname !== '/app'
-      && !requestedUrl.pathname.startsWith('/app/')
-    ) {
+    const { pathname, search, hash } = requestedUrl
+    if (/^\/(?:api|admin|static|media|health|app)(?:\/|$)/.test(pathname)
+      || /^\/users\/login(?:\/|$)/.test(pathname)) {
       return fallback
     }
-
-    const applicationPath = requestedUrl.pathname === '/app'
-      ? '/app/'
-      : requestedUrl.pathname
-    const routerPath = applicationPath.slice('/app'.length) || '/'
-    if (routerPath === '/login' || routerPath.startsWith('/login/')) {
-      return fallback
-    }
-    const suffix = `${requestedUrl.search}${requestedUrl.hash}`
-    return `${routerPath}${suffix}`
+    return `${pathname}${search}${hash}`
   } catch {
     return fallback
   }
@@ -190,9 +180,9 @@ export function LoginPage() {
 
         <div className="auth-card__links">
           <p>
-            Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
+            Нет аккаунта? <Link to="/users/register">Зарегистрироваться</Link>
           </p>
-          <Link to="/password/reset">Забыли пароль?</Link>
+          <Link to="/users/password/reset">Забыли пароль?</Link>
         </div>
       </section>
     </div>

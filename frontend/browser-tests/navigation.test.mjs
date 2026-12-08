@@ -4,19 +4,19 @@ import { test } from 'node:test'
 import { baseUrl, createPage, openPage, screenshot } from './helpers.mjs'
 
 test('desktop navigation highlights the section across dictionary tabs', async (context) => {
-  const page = await openPage(context, { width: 1440, height: 1000 }, '/app/locations/regions/')
+  const page = await openPage(context, { width: 1440, height: 1000 }, '/locations/regions/')
   const primary = page.getByRole('navigation', { name: 'Основная навигация' })
   assert.equal(await primary.getByRole('link').count(), 2)
   const sections = page.getByRole('navigation', { name: 'Разделы приложения' })
   assert.equal(await sections.getByRole('link', { name: 'Локации' }).getAttribute('aria-current'), 'page')
   await page.getByRole('navigation', { name: 'Справочники локаций' })
-    .getByRole('link', { name: 'Города', exact: true }).click()
-  await page.waitForURL('**/app/locations/cities')
+    .getByRole('link', { name: 'Населённые пункты', exact: true }).click()
+  await page.waitForURL('**/locations/localities')
   assert.equal(await sections.locator('[aria-current="page"]').count(), 1)
   assert.equal(await sections.getByRole('link', { name: 'Локации' }).getAttribute('aria-current'), 'page')
   await screenshot(page, 'navigation-desktop.png')
   await page.getByRole('link', { name: 'RealtyFlow — на главную' }).click()
-  await page.waitForURL((url) => /^\/app\/?$/.test(url.pathname))
+  await page.waitForURL((url) => /^\/?$/.test(url.pathname))
   await page.getByRole('heading', {
     name: 'Инвестиции в недвижимость — в единой системе',
   }).waitFor()
@@ -62,7 +62,7 @@ for (const width of [360, 780]) {
 
     await opener.click()
     await dialog.getByRole('link', { name: 'Банки', exact: true }).click()
-    await page.waitForURL('**/app/banks')
+    await page.waitForURL('**/bank')
     await dialog.waitFor({ state: 'hidden' })
     await page.waitForFunction(() => document.activeElement?.id === 'main-content')
     assert.equal(await page.getByRole('main').evaluate((element) => element === document.activeElement), true)
@@ -89,7 +89,7 @@ test('theme control cycles through system, light and dark modes', async (context
   const page = await createPage(context, { width: 360, height: 900 })
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.addInitScript(() => window.localStorage.removeItem('theme-preference'))
-  await page.goto(new URL('/app/', baseUrl).href)
+  await page.goto(new URL('/', baseUrl).href)
   await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor()
 
   let themeControl = page.getByRole('button', {
@@ -144,7 +144,7 @@ test('failed page downloads show recovery controls and preserve navigation', asy
   assert.equal(await page.getByRole('button', { name: 'Обновить страницу' }).isEnabled(), true)
   await screenshot(page, 'navigation-error.png')
   await page.getByRole('link', { name: 'На главную', exact: true }).click()
-  await page.waitForURL((url) => /^\/app\/?$/.test(url.pathname))
+  await page.waitForURL((url) => /^\/?$/.test(url.pathname))
   await page.getByRole('heading', {
     name: 'Инвестиции в недвижимость — в единой системе',
   }).waitFor()

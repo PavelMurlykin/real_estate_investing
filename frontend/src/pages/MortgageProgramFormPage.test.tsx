@@ -57,10 +57,10 @@ function managerClient() {
 function renderCreate() {
   return renderWithProviders(
     <Routes>
-      <Route path="/mortgage-programs/new" element={<MortgageProgramFormPage />} />
-      <Route path="/mortgage-programs/:mortgageProgramId" element={<h1>Программа сохранена</h1>} />
+      <Route path="/bank/mortgage-programs/new" element={<MortgageProgramFormPage />} />
+      <Route path="/bank/mortgage-programs/:mortgageProgramId" element={<h1>Программа сохранена</h1>} />
     </Routes>,
-    { initialRoute: '/mortgage-programs/new', queryClient: managerClient() },
+    { initialRoute: '/bank/mortgage-programs/new', queryClient: managerClient() },
   )
 }
 
@@ -85,9 +85,9 @@ describe('MortgageProgramFormPage', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(
       <Routes>
-        <Route path="/mortgage-programs/new" element={<MortgageProgramFormPage />} />
+        <Route path="/bank/mortgage-programs/new" element={<MortgageProgramFormPage />} />
       </Routes>,
-      { initialRoute: '/mortgage-programs/new' },
+      { initialRoute: '/bank/mortgage-programs/new' },
     )
 
     expect(screen.getByRole('heading', {
@@ -144,10 +144,10 @@ describe('MortgageProgramFormPage', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(
       <Routes>
-        <Route path="/mortgage-programs/:mortgageProgramId/edit" element={<MortgageProgramFormPage />} />
-        <Route path="/mortgage-programs/:mortgageProgramId" element={<h1>Программа сохранена</h1>} />
+        <Route path="/bank/mortgage-programs/:mortgageProgramId/edit" element={<MortgageProgramFormPage />} />
+        <Route path="/bank/mortgage-programs/:mortgageProgramId" element={<h1>Программа сохранена</h1>} />
       </Routes>,
-      { initialRoute: '/mortgage-programs/5/edit', queryClient: client },
+      { initialRoute: '/bank/mortgage-programs/5/edit', queryClient: client },
     )
 
     expect(await screen.findByLabelText('Условия *')).toHaveValue('Для семей с детьми')

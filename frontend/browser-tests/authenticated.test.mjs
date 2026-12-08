@@ -23,7 +23,7 @@ for (const width of [360, 1280]) {
       context, 'moderator', { width, height: 900 },
     )
     const name = `E2E группа ${randomUUID()}`
-    await page.goto(new URL('/app/company-groups/new', isolatedBaseUrl).href)
+    await page.goto(new URL('/property/company-groups/create', isolatedBaseUrl).href)
     await page.getByLabel(/^Название/).fill(name)
     const createResponsePromise = page.waitForResponse((response) => (
       response.request().method() === 'POST'
@@ -36,7 +36,7 @@ for (const width of [360, 1280]) {
 
     const updatedName = `${name} изменена`
     await page.goto(new URL(
-      `/app/company-groups/${created.id}/edit`, isolatedBaseUrl,
+      `/property/company-groups/${created.id}/update`, isolatedBaseUrl,
     ).href)
     await page.getByLabel(/^Название/).fill(updatedName)
     await page.getByRole('button', { name: 'Сохранить' }).click()
@@ -59,7 +59,7 @@ for (const width of [360, 1280]) {
       context, 'owner', { width, height: 900 },
     )
     const name = `E2E клиент ${randomUUID()}`
-    await page.goto(new URL('/app/customers/new', isolatedBaseUrl).href)
+    await page.goto(new URL('/customers/create', isolatedBaseUrl).href)
     await page.getByLabel(/^Имя/).fill(name)
     const createResponsePromise = page.waitForResponse((response) => (
       response.request().method() === 'POST'
@@ -105,13 +105,13 @@ writeTest('owner calculates after the selected property loads, saves and downloa
   const calculate = page.getByRole('button', { name: 'Рассчитать ипотеку' })
   try {
     await page.goto(new URL(
-      `/app/mortgage?propertyId=${fixtureManifest.propertyId}`,
+      `/mortgage?propertyId=${fixtureManifest.propertyId}`,
       isolatedBaseUrl,
     ).href)
     await page.getByText('Загружаем данные объекта…', { exact: true }).waitFor()
     assert.equal(await calculate.isDisabled(), true)
     await page.getByLabel('Дата первоначального взноса').fill('2026-10-01')
-    await page.getByLabel('Срок ипотеки, месяцев').fill('12')
+    await page.getByRole('spinbutton', { name: 'Срок ипотеки, месяцев', exact: true }).fill('12')
   } finally {
     propertyResponseGate.resolve()
   }
@@ -150,7 +150,7 @@ writeTest('regular owner is denied catalog writes and other private data', async
   const { page } = await createAuthenticatedPage(
     context, 'owner', { width: 360, height: 900 },
   )
-  await page.goto(new URL('/app/company-groups/new', isolatedBaseUrl).href)
+  await page.goto(new URL('/property/company-groups/create', isolatedBaseUrl).href)
   await page.getByRole('heading', { name: 'Недостаточно прав' }).waitFor()
   const csrfToken = await getCsrfToken(page.context())
   const status = await page.evaluate(async ({ csrfTokenValue }) => {
@@ -163,7 +163,7 @@ writeTest('regular owner is denied catalog writes and other private data', async
   }, { csrfTokenValue: csrfToken })
   assert.equal(status, 403)
   await page.goto(new URL(
-    `/app/customers/${fixtureManifest.otherCustomerId}`,
+    `/customers/${fixtureManifest.otherCustomerId}`,
     isolatedBaseUrl,
   ).href)
   await page.getByRole('heading', {

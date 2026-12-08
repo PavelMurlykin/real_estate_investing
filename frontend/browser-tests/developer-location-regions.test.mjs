@@ -24,7 +24,7 @@ test('developer Location regions retain Pushkin and Strelna projects and repeat 
     return result
   }
   const name = `E2E регионы ${Date.now()}`
-  await page.goto(url('/app/developers/new'))
+  await page.goto(url('/property/developers/create'))
   await page.getByLabel('Название *', { exact: true }).fill(name)
   await page.getByLabel('ИНН', { exact: true }).fill('7812345678')
   await page.getByRole('combobox', { name: 'Регионы', exact: true }).fill('Санкт-Петербург')
@@ -55,7 +55,7 @@ test('developer Location regions retain Pushkin and Strelna projects and repeat 
       propertyCost: '5000000.00', layoutId: template.layoutId, decorationId: template.decorationId,
     }))
   }
-  await page.goto(url(`/app/developers?q=${encodeURIComponent(name)}`))
+  await page.goto(url(`/property/developers?q=${encodeURIComponent(name)}`))
   await page.getByRole('combobox', { name: 'Регион', exact: true }).fill('Санкт-Петербург')
   const filtered = page.waitForResponse((reply) => new URL(reply.url()).pathname === '/api/v1/developers/'
     && new URL(reply.url()).searchParams.has('regionLocationId'))
@@ -63,7 +63,7 @@ test('developer Location regions retain Pushkin and Strelna projects and repeat 
   const filterResponse = await filtered
   assert.equal(filterResponse.status(), 200, await filterResponse.text())
   assert.equal((await filterResponse.json()).results[0].id, developer.id)
-  await page.goto(url(`/app/developers/${developer.id}/edit`))
+  await page.goto(url(`/property/developers/${developer.id}/update`))
   await page.getByRole('button', { name: /Убрать:.*Санкт-Петербург/ }).waitFor()
   await page.getByLabel('Юридический адрес', { exact: true }).fill('Сохранённый адрес')
   const updated = page.waitForResponse((reply) => reply.request().method() === 'PATCH'
@@ -107,7 +107,7 @@ test('developer Location regions retain Pushkin and Strelna projects and repeat 
   }
   for (const width of [1440, 360]) {
     await page.setViewportSize({ width, height: 1000 })
-    await page.goto(url(`/app/developers/${developer.id}/edit`))
+    await page.goto(url(`/property/developers/${developer.id}/update`))
     await page.getByRole('combobox', { name: 'Регионы', exact: true }).waitFor()
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth))
   }

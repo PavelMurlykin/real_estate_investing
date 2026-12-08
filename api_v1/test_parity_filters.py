@@ -77,26 +77,6 @@ def test_property_ranges_reject_invalid_bounds(client, parameter, value):
 
 
 @pytest.mark.django_db
-def test_fallback_property_list_applies_ranges_and_restores_exact_links(
-    client, property_catalog,
-):
-    """Apply the same range semantics and prefill old exact values."""
-    first_property, second_property = property_catalog
-    url = reverse('property:list')
-    response = client.get(url, {
-        'legacy': 1, 'filter_area_from': '42,51',
-        'filter_property_cost_to': '16800000.00',
-    })
-    assert list(response.context['properties']) == [second_property]
-    assert response.context['filters']['area_from'] == '42.51'
-
-    response = client.get(url, {'legacy': 1, 'filter_area': '42.5'})
-    assert list(response.context['properties']) == [first_property]
-    assert response.context['filters']['area_from'] == '42.5'
-    assert response.context['filters']['area_to'] == '42.5'
-
-
-@pytest.mark.django_db
 @pytest.mark.parametrize('kind', ['market', 'trench', 'customer'])
 def test_calculation_ranges_are_inclusive_and_filter_before_pagination(
     client, customer_users, customer_profile, saved_calculation_property, kind,

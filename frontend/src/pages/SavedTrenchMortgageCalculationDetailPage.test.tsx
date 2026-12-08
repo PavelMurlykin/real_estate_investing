@@ -120,12 +120,12 @@ describe('SavedTrenchMortgageCalculationDetailPage', () => {
     renderWithProviders(
       <Routes>
         <Route
-          path="/mortgage/trench/calculations/:calculationId"
+          path="/mortgage/trench-calculations/:calculationId"
           element={<SavedTrenchMortgageCalculationDetailPage />}
         />
       </Routes>,
       {
-        initialRoute: '/mortgage/trench/calculations/17',
+        initialRoute: '/mortgage/trench-calculations/17',
         queryClient,
       },
     )
@@ -162,11 +162,11 @@ describe('SavedTrenchMortgageCalculationDetailPage', () => {
     renderWithProviders(
       <Routes>
         <Route
-          path="/mortgage/trench/calculations/:calculationId"
+          path="/mortgage/trench-calculations/:calculationId"
           element={<SavedTrenchMortgageCalculationDetailPage />}
         />
       </Routes>,
-      { initialRoute: '/mortgage/trench/calculations/17' },
+      { initialRoute: '/mortgage/trench-calculations/17' },
     )
 
     expect(
@@ -200,16 +200,16 @@ describe('SavedTrenchMortgageCalculationDetailPage', () => {
     renderWithProviders(
       <Routes>
         <Route
-          path="/mortgage/trench/calculations/:calculationId"
+          path="/mortgage/trench-calculations/:calculationId"
           element={<SavedTrenchMortgageCalculationDetailPage />}
         />
         <Route
-          path="/mortgage/trench/calculations"
+          path="/mortgage/trench-calculations"
           element={<h1>История после удаления</h1>}
         />
       </Routes>,
       {
-        initialRoute: '/mortgage/trench/calculations/17',
+        initialRoute: '/mortgage/trench-calculations/17',
         queryClient,
       },
     )

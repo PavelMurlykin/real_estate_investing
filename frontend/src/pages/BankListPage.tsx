@@ -39,7 +39,7 @@ function BankIdentity({ bank }: { bank: BankListItem }) {
           />
         ) : bank.name.slice(0, 1).toUpperCase()}
       </span>
-      <Link className="text-link" to={`/banks/${bank.id}`}>
+      <Link className="text-link" to={`/bank/banks/${bank.id}`}>
         {bank.name}
       </Link>
     </div>
@@ -55,7 +55,7 @@ function BankProgramDisclosure({ bank }: { bank: BankListItem }) {
       <ul>
         {bank.programs.map((program) => (
           <li key={program.id}>
-            <Link className="text-link" to={'/mortgage-programs/' + program.mortgageProgramId}>
+            <Link className="text-link" to={'/bank/mortgage-programs/' + program.mortgageProgramId}>
               {program.mortgageProgramName}
             </Link>
             <span>
@@ -134,7 +134,7 @@ export function BankListPage() {
           </p>
         </div>
         {canManageCatalogs ? (
-          <Link className="button button--primary" to="/banks/new">Добавить банк</Link>
+          <Link className="button button--primary" to="/bank/banks/create">Добавить банк</Link>
         ) : null}
       </header>
 
@@ -166,7 +166,7 @@ export function BankListPage() {
           title="Банки не найдены"
           description="Измените параметры поиска или добавьте новую запись."
           action={canManageCatalogs ? (
-            <Link className="button button--primary" to="/banks/new">
+            <Link className="button button--primary" to="/bank/banks/create">
               Добавить банк
             </Link>
           ) : undefined}
@@ -212,7 +212,7 @@ export function BankListPage() {
                         <div className="row-actions">
                           <Link
                             className="row-action"
-                            to={`/banks/${bank.id}/edit`}
+                            to={`/bank/banks/${bank.id}/edit`}
                             aria-label={`Редактировать: ${bank.name}`}
                           >
                             ✎
@@ -245,7 +245,7 @@ export function BankListPage() {
                 <div className="property-mobile-card__heading">
                   <div>
                     <span>Банк</span>
-                    <h2><Link className="text-link" to={`/banks/${bank.id}`}>{bank.name}</Link></h2>
+                    <h2><Link className="text-link" to={`/bank/banks/${bank.id}`}>{bank.name}</Link></h2>
                   </div>
 
                 </div>
@@ -260,12 +260,12 @@ export function BankListPage() {
                 </dl>
                 <BankProgramDisclosure bank={bank} />
                 <div className="property-mobile-card__actions">
-                  <Link className="text-link" to={`/banks/${bank.id}`}>
+                  <Link className="text-link" to={`/bank/banks/${bank.id}`}>
                     Открыть
                   </Link>
                   {canManageCatalogs ? (
                     <>
-                      <Link className="text-link" to={`/banks/${bank.id}/edit`}>
+                      <Link className="text-link" to={`/bank/banks/${bank.id}/edit`}>
                         Редактировать
                       </Link>
                       <button

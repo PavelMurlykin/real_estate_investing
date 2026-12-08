@@ -110,7 +110,7 @@ export function DeveloperMortgageProgramListPage() {
         </div>
         {canManage ? (
           <div className="page-header__actions">
-            <Link className="button button--primary" to="/developer-programs/new">
+            <Link className="button button--primary" to="/bank/developer-programs/create">
               Добавить программу
             </Link>
           </div>
@@ -167,7 +167,7 @@ export function DeveloperMortgageProgramListPage() {
           title="Программы застройщиков не найдены"
           description="Измените фильтры или добавьте новую программу."
           action={canManage ? (
-            <Link className="button button--primary" to="/developer-programs/new">
+            <Link className="button button--primary" to="/bank/developer-programs/create">
               Добавить программу
             </Link>
           ) : undefined}
@@ -196,7 +196,7 @@ export function DeveloperMortgageProgramListPage() {
                 {results.map((program) => (
                   <tr key={program.id}>
                     <td>
-                      <Link className="text-link" to={`/developer-programs/${program.id}`}>
+                      <Link className="text-link" to={`/bank/developer-programs/${program.id}`}>
                         {program.companyGroupName}
                       </Link>
                       <small className="table-cell-note">{scopeName(program)}</small>
@@ -235,7 +235,7 @@ export function DeveloperMortgageProgramListPage() {
                         <div className="row-actions">
                           <Link
                             className="row-action"
-                            to={`/developer-programs/${program.id}/edit`}
+                            to={`/bank/developer-programs/${program.id}/edit`}
                             aria-label={`Редактировать: ${program.companyGroupName}, ${program.mortgageProgramName}`}
                           >✎</Link>
                           <button
@@ -262,7 +262,7 @@ export function DeveloperMortgageProgramListPage() {
                 <div className="property-mobile-card__heading">
                   <div>
                     <span>{program.bankName}</span>
-                    <h2><Link className="text-link" to={`/developer-programs/${program.id}`}>
+                    <h2><Link className="text-link" to={`/bank/developer-programs/${program.id}`}>
                       {program.companyGroupName}
                     </Link></h2>
                   </div>
@@ -278,9 +278,9 @@ export function DeveloperMortgageProgramListPage() {
                   <div><dt>Удорожание</dt><dd>{valueOrDash(program.priceIncreasePercent)}</dd></div>
                 </dl>
                 <div className="property-mobile-card__actions">
-                  <Link className="text-link" to={`/developer-programs/${program.id}`}>Открыть</Link>
+                  <Link className="text-link" to={`/bank/developer-programs/${program.id}`}>Открыть</Link>
                   {canManage ? (
-                    <Link className="text-link" to={`/developer-programs/${program.id}/edit`}>Редактировать</Link>
+                    <Link className="text-link" to={`/bank/developer-programs/${program.id}/edit`}>Редактировать</Link>
                   ) : null}
                 </div>
               </article>

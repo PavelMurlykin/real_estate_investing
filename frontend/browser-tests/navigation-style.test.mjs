@@ -11,8 +11,8 @@ for (const width of [360, 768, 1280]) for (const theme of ['light', 'dark']) {
     const page = await createPage(context, { width, height: 900 })
     await page.addInitScript((value) => localStorage.setItem('theme-preference', value), theme)
     await page.route('**/api/v1/auth/session/', (route) => route.fulfill({ json: fixtures.administrator }))
-    for (const [route, label] of [['banks', 'Разделы банков'], ['locations/regions', 'Справочники локаций'], ['dictionaries/real-estate-types', 'Справочники объектов']]) {
-      await page.goto(baseUrl + '/app/' + route)
+    for (const [route, label] of [['bank', 'Разделы банков'], ['locations/regions', 'Справочники локаций'], ['property/dictionaries/real-estate-types', 'Справочники объектов']]) {
+      await page.goto(baseUrl + '/' + route)
       const navigation = page.getByRole('navigation', { name: label, exact: true })
       await navigation.waitFor()
       await assertNavigationStyles(page)
@@ -53,7 +53,7 @@ for (const width of [360, 768, 1280]) for (const theme of ['light', 'dark']) {
       assert.equal(await navigation.evaluate((element) => element.contains(document.activeElement)), false)
     }
 
-    await page.goto(baseUrl + '/app/mortgage/trench/calculations/17')
+    await page.goto(baseUrl + '/mortgage/trench-calculations/17')
     const primary = page.getByRole('navigation', { name: 'Основная навигация' })
     await primary.getByRole('link', { name: 'Ипотечный калькулятор' }).and(page.locator('[aria-current="page"]')).waitFor()
     if (width <= 960) {
@@ -72,7 +72,7 @@ for (const width of [360, 768, 1280]) for (const theme of ['light', 'dark']) {
       await bank.focus()
       await bank.click({ modifiers: ['Control'] })
       const popup = await popupPromise
-      await popup.waitForURL((url) => /^\/app\/banks\/?$/.test(url.pathname))
+      await popup.waitForURL((url) => /^\/bank\/?$/.test(url.pathname))
       await popup.close()
       assert.equal(await dialog.isVisible(), true, 'Opening another tab must retain the menu')
       await page.keyboard.press('Escape')
@@ -81,7 +81,7 @@ for (const width of [360, 768, 1280]) for (const theme of ['light', 'dark']) {
       await opener.click()
       await bank.focus()
       await page.keyboard.press('Enter')
-      await page.waitForURL((url) => /^\/app\/banks\/?$/.test(url.pathname))
+      await page.waitForURL((url) => /^\/bank\/?$/.test(url.pathname))
       await dialog.waitFor({ state: 'hidden' })
       await page.waitForFunction(() => document.activeElement === document.querySelector('main'))
     } else {
@@ -99,7 +99,7 @@ test('navigation style remains accessible at phone, landscape and sidebar breakp
   await page.route('**/api/v1/auth/session/', (route) => route.fulfill({ json: fixtures.administrator }))
   for (const [width, height] of [[320, 568], [720, 480], [721, 480], [960, 600], [961, 600]]) {
     await page.setViewportSize({ width, height })
-    await page.goto(baseUrl + '/app/mortgage/trench/calculations/17')
+    await page.goto(baseUrl + '/mortgage/trench-calculations/17')
     await page.getByRole('navigation', { name: 'Основная навигация' }).waitFor()
     await assertNavigationStyles(page)
     if (width <= 960) {

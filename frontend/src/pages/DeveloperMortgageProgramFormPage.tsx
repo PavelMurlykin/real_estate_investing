@@ -146,7 +146,7 @@ export function DeveloperMortgageProgramFormPage() {
       await queryClient.invalidateQueries({
         queryKey: ['developer-mortgage-programs'],
       })
-      navigate(`/developer-programs/${program.id}`)
+      navigate(`/bank/developer-programs/${program.id}`)
     },
   })
   useDocumentTitle(isEditing
@@ -251,7 +251,7 @@ export function DeveloperMortgageProgramFormPage() {
   }
 
   const backLink = (
-    <Link className="button button--secondary" to="/developer-programs">
+    <Link className="button button--secondary" to="/bank/developer-programs">
       К списку
     </Link>
   )
@@ -268,8 +268,8 @@ export function DeveloperMortgageProgramFormPage() {
   if (sessionQuery.isError) return <ErrorState title="Не удалось проверить вход" isRetrying={sessionQuery.isFetching} onRetry={() => sessionQuery.refetch()} />
   if (!sessionQuery.data?.isAuthenticated) {
     const nextPath = isEditing
-      ? `/app/developer-programs/${identifier}/edit`
-      : '/app/developer-programs/new'
+      ? `/bank/developer-programs/${identifier}/edit`
+      : '/bank/developer-programs/create'
     return (
       <EmptyState
         title="Войдите для управления программами"
@@ -277,7 +277,7 @@ export function DeveloperMortgageProgramFormPage() {
         action={(
           <a
             className="button button--primary"
-            href={`/app/login?next=${encodeURIComponent(nextPath)}`}
+            href={`/users/login?next=${encodeURIComponent(nextPath)}`}
           >Войти</a>
         )}
       />

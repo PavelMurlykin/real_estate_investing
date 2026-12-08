@@ -7,7 +7,6 @@ import pytest
 from django.apps import apps
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
-from django.urls import reverse
 
 from api_v1.test_location_filters import (  # noqa: F401
     complex_catalog, filtered_catalog, import_user, locality_catalog,
@@ -18,26 +17,22 @@ from bank.models import MortgageProgramRegionalCreditLimit
 from customer.models import Customer, CustomerCalculation, CustomerTrenchCalculation
 from location.models import City, District, LegacyLocationMapping, LocationAlias, Region
 from mortgage.models import MortgageCalculation
-from property.forms import RealEstateComplexForm
 from property.models import Property, RealEstateComplex, RealEstateComplexBuilding, RealEstateComplexLocation
 from trench_mortgage.models import Trench, TrenchMortgageCalculation
 
 
 def catalog_endpoints():
-    """Exercise both API catalogs and the actual native page handlers."""
+    """Exercise both API catalogs."""
     return (
         ('/api/v1/complexes/', False), ('/api/v1/properties/', True),
-        (reverse('property:complex_list'), False), (reverse('property:list'), True),
     )
 
 
 def catalog_rows(client, path, parameters):
-    """Read a native page or a paginated API without hiding request failures."""
-    response = client.get(path, {'legacy': 1, **parameters})
+    """Read a paginated API without hiding request failures."""
+    response = client.get(path, parameters)
     assert response.status_code == 200, response.content
-    if path.startswith('/api/'):
-        return response.json()['results']
-    return list(response.context['page_obj'])
+    return response.json()['results']
 
 
 @pytest.mark.django_db
@@ -46,7 +41,6 @@ def test_catalog_sorting_and_scope_filters_before_pagination(client, filtered_ca
     for town in ('pushkin', 'strelna'):
         LocationAlias.objects.create(location=filtered_catalog[town][0], name='Сверка пригородов')
     for path, properties in catalog_endpoints():
-        native = not path.startswith('/api/')
         for town in ('pushkin', 'strelna'):
             location, project, _, apartment = filtered_catalog[town]
             for scopes in (
@@ -54,11 +48,11 @@ def test_catalog_sorting_and_scope_filters_before_pagination(client, filtered_ca
                 {'regionLocationId': location.region_id, 'districtLocationId': location.parent_id, 'localityId': location.pk},
             ):
                 rows = catalog_rows(client, path, scopes)
-                identifiers = {row.pk if native else row['id'] for row in rows}
+                identifiers = {row['id'] for row in rows}
                 assert identifiers == {apartment.pk if properties else project.pk}
                 row, = rows
-                assert (row.geographic_locality_name if native else row['city']) == location.name
-                assert (row.geographic_district_id if native else row['districtLocationId']) == location.parent_id
+                assert (row['city']) == location.name
+                assert (row['districtLocationId']) == location.parent_id
             conflict = catalog_rows(client, path, {
                 'localityId': location.pk,
                 'districtLocationId': filtered_catalog['strelna' if town == 'pushkin' else 'pushkin'][0].parent_id,
@@ -68,12 +62,11 @@ def test_catalog_sorting_and_scope_filters_before_pagination(client, filtered_ca
             parameters = {'search': 'Сверка пригородов', 'ordering': '-city' if descending else 'city',
                           'sort_by': 'city', 'sort_dir': 'desc' if descending else 'asc'}
             rows = catalog_rows(client, path, parameters)
-            assert [row.geographic_locality_name if native else row['city'] for row in rows] == (
+            assert [row['city'] for row in rows] == (
                 ['Стрельна', 'Пушкин'] if descending else ['Пушкин', 'Стрельна']
             )
-            if not native:
-                page = client.get(path, {**parameters, 'pageSize': 1, 'page': 2}).json()
-                assert page['results'][0]['city'] == ('Пушкин' if descending else 'Стрельна')
+            page = client.get(path, {**parameters, 'pageSize': 1, 'page': 2}).json()
+            assert page['results'][0]['city'] == ('Пушкин' if descending else 'Стрельна')
 
 
 @pytest.mark.django_db
@@ -83,9 +76,9 @@ def test_old_city_urls_map_to_canonical_territory_without_numeric_id_confusion(c
     root_city = City.objects.create(pk=900000, name='Санкт-Петербург', region=filtered_catalog['legacy'].district.city.region)
     LegacyLocationMapping.objects.create(model_name='city', legacy_id=root_city.pk, location_id=pushkin.region_id)
     for path, _ in catalog_endpoints():
-        key = 'city' if path == '/api/v1/properties/' else 'cityId' if path.startswith('/api/') else 'filter_city'
+        key = 'city' if path == '/api/v1/properties/' else 'cityId'
         rows = catalog_rows(client, path, {key: root_city.pk})
-        names = {row['city'] if path.startswith('/api/') else row.geographic_locality_name for row in rows}
+        names = {row['city'] for row in rows}
         assert {'Пушкин', 'Стрельна'} <= names
         assert not catalog_rows(client, path, {key: pushkin.pk})
         assert not catalog_rows(client, path, {key: root_city.pk, 'localityId': 999999999})
@@ -103,7 +96,7 @@ def test_complex_coverage_and_apartment_building_override_are_distinct(client, f
     secondary = RealEstateComplexLocation.objects.create(real_estate_complex=project, location=strelna)
     for path, properties in catalog_endpoints():
         rows = catalog_rows(client, path, {'localityId': strelna.pk})
-        identifiers = {row['id'] if path.startswith('/api/') else row.pk for row in rows}
+        identifiers = {row['id'] for row in rows}
         if properties:
             assert apartment.pk not in identifiers
         else:
@@ -116,14 +109,14 @@ def test_complex_coverage_and_apartment_building_override_are_distinct(client, f
     assert project.pk in {row['id'] for row in catalog_rows(client, '/api/v1/complexes/', {'localityId': strelna.pk})}
     for path, properties in catalog_endpoints():
         rows = catalog_rows(client, path, {'localityId': strelna.pk})
-        row = next(row for row in rows if (row['id'] if path.startswith('/api/') else row.pk) == (apartment.pk if properties else project.pk))
-        assert (row['city'] if path.startswith('/api/') else row.geographic_locality_name) == ('Стрельна' if properties else 'Пушкин')
+        row = next(row for row in rows if (row['id']) == (apartment.pk if properties else project.pk))
+        assert (row['city']) == ('Стрельна' if properties else 'Пушкин')
         assert not catalog_rows(client, path, {'localityId': strelna.pk, 'districtLocationId': pushkin.parent_id})
 
 
 @pytest.mark.django_db
 def test_catalog_reads_keep_finances_customers_and_all_original_fields(client, location_calculations):
-    """Compare original rows and associations after native/API searches and sorts."""
+    """Compare original rows and associations after API searches and sorts."""
     models = (Region, City, District, RealEstateComplex, RealEstateComplexLocation,
               RealEstateComplexBuilding, Property, Customer, CustomerCalculation,
               CustomerTrenchCalculation, MortgageCalculation, TrenchMortgageCalculation,
@@ -140,8 +133,8 @@ def test_catalog_reads_keep_finances_customers_and_all_original_fields(client, l
 
 
 @pytest.mark.django_db
-def test_native_selectors_are_bounded_and_queries_do_not_grow_per_result(client, filtered_catalog):
-    """Keep the HTML and query count bounded when apartment history grows."""
+def test_catalogs_use_fixed_query_counts_as_results_grow(client, filtered_catalog):
+    """Keep the query count bounded when the property catalog grows."""
     counts = {}
     for path, _ in catalog_endpoints():
         with CaptureQueriesContext(connection) as captured:
@@ -157,10 +150,6 @@ def test_native_selectors_are_bounded_and_queries_do_not_grow_per_result(client,
         with CaptureQueriesContext(connection) as captured:
             catalog_rows(client, path, {})
         assert len(captured) == counts[path]
-    response = client.get(reverse('property:list'), {'legacy': 1, 'localityId': filtered_catalog['pushkin'][0].pk})
-    assert response.content.count(b'data-remote-options=') >= 5
-    assert b'data-catalog-clear-on=' in response.content
-    assert 'Стрельна' not in response.content.decode()
 
 
 @pytest.mark.django_db
@@ -220,8 +209,7 @@ def test_legacy_district_ancestry_and_missing_primary_keep_old_identifiers(clien
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize('native_form', [False, True])
-def test_legacy_district_edit_moves_only_coarse_binding(client, filtered_catalog, native_form):
+def test_legacy_district_edit_moves_only_coarse_binding(client, filtered_catalog):
     """Keep the old request key, preserve history and retain a precise locality."""
     project = filtered_catalog['legacy']
     building = project.realestatecomplexbuilding_set.get()
@@ -230,16 +218,7 @@ def test_legacy_district_edit_moves_only_coarse_binding(client, filtered_catalog
     building.save(update_fields=['complex_location'])
     new_district = District.objects.create(name='Другой район', city=project.district.city)
     url = f'/api/v1/complexes/{project.pk}/'
-    if native_form:
-        form = RealEstateComplexForm(data={
-            'name': project.name, 'developer': project.developer_id, 'district': new_district.pk,
-            'real_estate_class': project.real_estate_class_id, 'real_estate_type': project.real_estate_type_id,
-        }, instance=project)
-        assert form.is_valid(), form.errors
-        form.save()
-        response = client.get(url)
-    else:
-        response = client.patch(url, {'districtId': new_district.pk}, content_type='application/json')
+    response = client.patch(url, {'districtId': new_district.pk}, content_type='application/json')
     assert response.status_code == 200, response.content
     assert response.json()['district'] == new_district.name
     previous.refresh_from_db()

@@ -85,7 +85,7 @@ export function CustomerDetailPage() {
   if (sessionQuery.isError) return <ErrorState title="Не удалось проверить вход" isRetrying={sessionQuery.isFetching} onRetry={() => sessionQuery.refetch()} />
 
   if (!sessionQuery.data?.isAuthenticated) {
-    const nextPath = `/app/customers/${customerIdentifier}`
+    const nextPath = `/customers/${customerIdentifier}`
     return (
       <EmptyState
         title="Войдите, чтобы открыть карточку клиента"
@@ -93,7 +93,7 @@ export function CustomerDetailPage() {
         action={(
           <a
             className="button button--primary"
-            href={`/app/login?next=${encodeURIComponent(nextPath)}`}
+            href={`/users/login?next=${encodeURIComponent(nextPath)}`}
           >
             Войти
           </a>
@@ -145,7 +145,7 @@ export function CustomerDetailPage() {
           </Link>
           <Link
             className="button button--secondary"
-            to={`/customers/${customer.id}/edit`}
+            to={`/customers/${customer.id}/update`}
           >
             Редактировать
           </Link>
@@ -226,7 +226,7 @@ export function CustomerDetailPage() {
         </dl>
         <Link
           className="button button--primary"
-          to={`/properties?${selection}`}
+          to={`/property?${selection}`}
         >
           Рассчитать ипотеку
         </Link>

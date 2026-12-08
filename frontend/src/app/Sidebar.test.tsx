@@ -25,22 +25,22 @@ const authenticatedSession: Session = {
 describe('Sidebar', () => {
   it.each([
     ['/', 'Главная'],
-    ['/properties/7/edit', 'Объекты недвижимости'],
-    ['/company-groups/7/edit', 'Группы компаний'],
-    ['/developers/7/edit', 'Застройщики'],
-    ['/complexes/7', 'Жилые комплексы'],
-    ['/mortgage-programs/7/edit', 'Ипотечные программы'],
-    ['/developer-programs/7/edit', 'Программы застройщиков'],
-    ['/key-rate', 'Ключевая ставка'],
+    ['/property/7/update', 'Объекты недвижимости'],
+    ['/property/company-groups/7/update', 'Группы компаний'],
+    ['/property/developers/7/update', 'Застройщики'],
+    ['/property/complexes/7', 'Жилые комплексы'],
+    ['/bank/mortgage-programs/7/edit', 'Ипотечные программы'],
+    ['/bank/developer-programs/7/edit', 'Программы застройщиков'],
+    ['/bank/key-rate', 'Ключевая ставка'],
     ['/mortgage/?propertyId=7', 'Ипотечный калькулятор'],
-    ['/customers/7/edit', 'Клиенты'],
-    ['/banks/7/edit', 'Банки'],
+    ['/customers/7/update', 'Клиенты'],
+    ['/bank/banks/7/edit', 'Банки'],
     ['/locations/metro', 'Локации'],
-    ['/dictionaries/window-views/3/edit', 'Справочники объектов'],
+    ['/property/dictionaries/window-views/3/edit', 'Справочники объектов'],
     ['/mortgage/calculations/12', 'Расчёты ипотеки'],
     ['/mortgage/trench', 'Траншевая ипотека'],
-    ['/mortgage/trench/calculations/17', 'История траншей'],
-    ['/customers/new', 'Добавить клиента'],
+    ['/mortgage/trench-calculations/17', 'История траншей'],
+    ['/customers/create', 'Добавить клиента'],
   ])('marks only the current section for %s', (initialRoute, sectionName) => {
     const queryClient = createTestQueryClient()
     queryClient.setQueryData(['session'], authenticatedSession)
@@ -57,7 +57,7 @@ describe('Sidebar', () => {
   it('marks profile navigation while changing a password', () => {
     const queryClient = createTestQueryClient()
     queryClient.setQueryData(['session'], authenticatedSession)
-    renderWithProviders(<Sidebar isOpen onClose={vi.fn()} />, { initialRoute: '/password/change', queryClient })
+    renderWithProviders(<Sidebar isOpen onClose={vi.fn()} />, { initialRoute: '/users/password/change', queryClient })
     expect(screen.getByRole('link', { name: 'Профиль' })).toHaveAttribute('aria-current', 'page')
   })
 
@@ -77,34 +77,34 @@ describe('Sidebar', () => {
     )
     expect(
       within(sidebar).getByRole('link', { name: 'Объекты недвижимости' }),
-    ).toHaveAttribute('href', '/properties')
+    ).toHaveAttribute('href', '/property')
     expect(
       within(sidebar).getByRole('link', { name: 'Группы компаний' }),
-    ).toHaveAttribute('href', '/company-groups')
+    ).toHaveAttribute('href', '/property/company-groups')
     expect(
       within(sidebar).getByRole('link', { name: 'Застройщики' }),
-    ).toHaveAttribute('href', '/developers')
+    ).toHaveAttribute('href', '/property/developers')
     expect(
       within(sidebar).getByRole('link', { name: 'Жилые комплексы' }),
-    ).toHaveAttribute('href', '/complexes')
+    ).toHaveAttribute('href', '/property/complexes')
     expect(
       within(sidebar).getByRole('link', { name: 'Справочники объектов' }),
-    ).toHaveAttribute('href', '/dictionaries/real-estate-types')
+    ).toHaveAttribute('href', '/property/dictionaries/real-estate-types')
     expect(
       within(sidebar).getByRole('link', { name: 'Локации' }),
     ).toHaveAttribute('href', '/locations/regions')
     expect(
       within(sidebar).getByRole('link', { name: 'Банки' }),
-    ).toHaveAttribute('href', '/banks')
+    ).toHaveAttribute('href', '/bank')
     expect(
       within(sidebar).getByRole('link', { name: 'Ипотечные программы' }),
-    ).toHaveAttribute('href', '/mortgage-programs')
+    ).toHaveAttribute('href', '/bank/mortgage-programs')
     expect(
       within(sidebar).getByRole('link', { name: 'Программы застройщиков' }),
-    ).toHaveAttribute('href', '/developer-programs')
+    ).toHaveAttribute('href', '/bank/developer-programs')
     expect(
       within(sidebar).getByRole('link', { name: 'Ключевая ставка' }),
-    ).toHaveAttribute('href', '/key-rate')
+    ).toHaveAttribute('href', '/bank/key-rate')
     expect(
       within(sidebar).getByRole('link', { name: 'Ипотечный калькулятор' }),
     ).toHaveAttribute('href', '/mortgage')
@@ -119,11 +119,11 @@ describe('Sidebar', () => {
     expect(within(sidebar).queryByText('Добавить клиента')).not.toBeInTheDocument()
     expect(within(sidebar).getByRole('link', { name: 'Войти' })).toHaveAttribute(
       'href',
-      '/login',
+      '/users/login',
     )
     expect(
       within(sidebar).getByRole('link', { name: 'Регистрация' }),
-    ).toHaveAttribute('href', '/register')
+    ).toHaveAttribute('href', '/users/register')
   })
 
   it('shows private workflows and account actions for authenticated users', () => {
@@ -135,7 +135,7 @@ describe('Sidebar', () => {
     expect(screen.getByText('Работа с клиентами')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Добавить клиента' })).toHaveAttribute(
       'href',
-      '/customers/new',
+      '/customers/create',
     )
     expect(screen.getByRole('link', { name: 'Клиенты' })).toHaveAttribute(
       'href',
@@ -150,7 +150,7 @@ describe('Sidebar', () => {
     expect(screen.getByText('Анна Иванова')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Профиль' })).toHaveAttribute(
       'href',
-      '/profile',
+      '/users/profile/edit',
     )
     expect(screen.getByRole('button', { name: 'Выйти' })).toBeEnabled()
   })

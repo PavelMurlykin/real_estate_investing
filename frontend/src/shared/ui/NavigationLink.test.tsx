@@ -5,14 +5,14 @@ import { NavigationLink } from './NavigationLink'
 
 describe('NavigationLink', () => {
   it.each([
-    ['/banks/7/edit?q=test', '/banks', false, true],
-    ['/banks/', '/banks', false, true],
-    ['/banks-extra', '/banks', false, false],
-    ['/mortgage/trench/calculations/7', '/mortgage', false, true],
-    ['/mortgage-programs', '/mortgage', false, false],
+    ['/bank/banks/7/edit?q=test', '/bank', false, true],
+    ['/bank/', '/bank', false, true],
+    ['/banks-extra', '/bank', false, false],
+    ['/mortgage/trench-calculations/7', '/mortgage', false, true],
+    ['/bank/mortgage-programs', '/mortgage', false, false],
     ['/mortgage/trench', '/mortgage', true, false],
     ['/', '/', true, true],
-    ['/properties', '/', true, false],
+    ['/property', '/', true, false],
   ] as const)('marks the correct section on %s for %s', (initialRoute, to, end, current) => {
     renderWithProviders(<NavigationLink to={to} label="Раздел" end={end} />, { initialRoute })
     const link = screen.getByRole('link', { name: 'Раздел' })
@@ -22,10 +22,10 @@ describe('NavigationLink', () => {
 
   it('honors aliases and excluded child paths', () => {
     renderWithProviders(<>
-      <NavigationLink to="/customers" label="Клиенты" excludedPaths={['/customers/new']} />
-      <NavigationLink to="/customers/new" label="Добавить" end />
-      <NavigationLink to="/profile" label="Профиль" activePaths={['/password/change']} />
-    </>, { initialRoute: '/customers/new' })
+      <NavigationLink to="/customers" label="Клиенты" excludedPaths={['/customers/create']} />
+      <NavigationLink to="/customers/create" label="Добавить" end />
+      <NavigationLink to="/users/profile/edit" label="Профиль" activePaths={['/users/password/change']} />
+    </>, { initialRoute: '/customers/create' })
     expect(screen.getByRole('link', { name: 'Клиенты' })).not.toHaveAttribute('aria-current')
     expect(screen.getByRole('link', { name: 'Добавить' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'Профиль' })).not.toHaveAttribute('aria-current')
@@ -33,7 +33,7 @@ describe('NavigationLink', () => {
 
   it('keeps the menu open for modified clicks and closes it for an ordinary click', () => {
     const onNavigate = vi.fn()
-    renderWithProviders(<NavigationLink to="/banks" label="Банки" onNavigate={onNavigate} />)
+    renderWithProviders(<NavigationLink to="/bank" label="Банки" onNavigate={onNavigate} />)
     const link = screen.getByRole('link', { name: 'Банки' })
     const preventDocumentNavigation = (event: MouseEvent) => event.preventDefault()
     document.addEventListener('click', preventDocumentNavigation)

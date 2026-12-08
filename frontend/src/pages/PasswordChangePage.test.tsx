@@ -27,9 +27,9 @@ const authenticatedSession: Session = {
 function passwordChangeRoutes() {
   return (
     <Routes>
-      <Route path="/password/change" element={<PasswordChangePage />} />
-      <Route path="/profile" element={<h1>Профиль</h1>} />
-      <Route path="/login" element={<h1>Требуется вход</h1>} />
+      <Route path="/users/password/change" element={<PasswordChangePage />} />
+      <Route path="/users/profile/edit" element={<h1>Профиль</h1>} />
+      <Route path="/users/login" element={<h1>Требуется вход</h1>} />
     </Routes>
   )
 }
@@ -54,7 +54,7 @@ async function fillPasswordFields(
 describe('PasswordChangePage', () => {
   it('renders accessible password fields with React profile navigation', () => {
     renderWithProviders(passwordChangeRoutes(), {
-      initialRoute: '/password/change',
+      initialRoute: '/users/password/change',
       queryClient: authenticatedQueryClient(),
     })
 
@@ -70,12 +70,12 @@ describe('PasswordChangePage', () => {
     )
     expect(screen.queryByRole('link', { name: 'Прежняя версия смены пароля' })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Вернуться в профиль' }))
-      .toHaveAttribute('href', '/profile')
+      .toHaveAttribute('href', '/users/profile/edit')
   })
 
   it('redirects anonymous visitors to the login page', () => {
     renderWithProviders(passwordChangeRoutes(), {
-      initialRoute: '/password/change',
+      initialRoute: '/users/password/change',
     })
 
     expect(screen.getByRole('heading', { name: 'Требуется вход' }))
@@ -88,7 +88,7 @@ describe('PasswordChangePage', () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(passwordChangeRoutes(), {
-      initialRoute: '/password/change',
+      initialRoute: '/users/password/change',
       queryClient: authenticatedQueryClient(),
     })
 
@@ -115,7 +115,7 @@ describe('PasswordChangePage', () => {
       { status: 400, headers: { 'Content-Type': 'application/json' } },
     )))
     renderWithProviders(passwordChangeRoutes(), {
-      initialRoute: '/password/change',
+      initialRoute: '/users/password/change',
       queryClient: authenticatedQueryClient(),
     })
 
@@ -141,7 +141,7 @@ describe('PasswordChangePage', () => {
     vi.stubGlobal('fetch', fetchMock)
     const queryClient = authenticatedQueryClient()
     renderWithProviders(passwordChangeRoutes(), {
-      initialRoute: '/password/change',
+      initialRoute: '/users/password/change',
       queryClient,
     })
 

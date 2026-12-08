@@ -154,7 +154,7 @@ export function BankFormPage() {
     onSuccess: async (bank) => {
       queryClient.setQueryData(['bank', bank.id], bank)
       await queryClient.invalidateQueries({ queryKey: ['banks'] })
-      navigate(`/banks/${bank.id}`)
+      navigate(`/bank/banks/${bank.id}`)
     },
   })
   useDocumentTitle(isEditing ? 'Редактирование банка' : 'Новый банк')
@@ -296,7 +296,7 @@ export function BankFormPage() {
         title="Банк не найден"
         description="Проверьте адрес или вернитесь к списку."
         action={(
-          <Link className="button button--secondary" to="/banks">
+          <Link className="button button--secondary" to="/bank">
             К списку
           </Link>
         )}
@@ -307,8 +307,8 @@ export function BankFormPage() {
   if (sessionQuery.isError) return <ErrorState title="Не удалось проверить вход" isRetrying={sessionQuery.isFetching} onRetry={() => sessionQuery.refetch()} />
   if (!sessionQuery.data?.isAuthenticated) {
     const nextPath = isEditing
-      ? `/app/banks/${bankIdentifier}/edit`
-      : '/app/banks/new'
+      ? `/bank/banks/${bankIdentifier}/edit`
+      : '/bank/banks/create'
     return (
       <EmptyState
         title="Войдите для управления банками"
@@ -316,7 +316,7 @@ export function BankFormPage() {
         action={(
           <a
             className="button button--primary"
-            href={`/app/login?next=${encodeURIComponent(nextPath)}`}
+            href={`/users/login?next=${encodeURIComponent(nextPath)}`}
           >
             Войти
           </a>
@@ -330,7 +330,7 @@ export function BankFormPage() {
         title="Недостаточно прав"
         description="Изменять банки могут модераторы каталога."
         action={(
-          <Link className="button button--secondary" to="/banks">
+          <Link className="button button--secondary" to="/bank">
             К списку
           </Link>
         )}
@@ -389,7 +389,7 @@ export function BankFormPage() {
           <p>Карточка банка и условия всех доступных ипотечных программ.</p>
         </div>
         <div className="page-header__actions">
-          <Link className="button button--secondary" to="/banks">
+          <Link className="button button--secondary" to="/bank">
             Отмена
           </Link>
         </div>
@@ -648,7 +648,7 @@ export function BankFormPage() {
           </Notice>
         ) : null}
         <div className="customer-form-actions">
-          <Link className="button button--secondary" to="/banks">
+          <Link className="button button--secondary" to="/bank">
             Отмена
           </Link>
           <button

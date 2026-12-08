@@ -10,8 +10,8 @@ import { PasswordResetRequestPage } from './PasswordResetRequestPage'
 function passwordResetRoutes() {
   return (
     <Routes>
-      <Route path="/password/reset" element={<PasswordResetRequestPage />} />
-      <Route path="/login" element={<h1>Вход</h1>} />
+      <Route path="/users/password/reset" element={<PasswordResetRequestPage />} />
+      <Route path="/users/login" element={<h1>Вход</h1>} />
     </Routes>
   )
 }
@@ -19,7 +19,7 @@ function passwordResetRoutes() {
 describe('PasswordResetRequestPage', () => {
   it('renders an accessible email form and both navigation fallbacks', () => {
     renderWithProviders(passwordResetRoutes(), {
-      initialRoute: '/password/reset',
+      initialRoute: '/users/password/reset',
     })
 
     expect(screen.getByRole('heading', { name: 'Восстановление пароля' }))
@@ -29,7 +29,7 @@ describe('PasswordResetRequestPage', () => {
       'email',
     )
     expect(screen.getByRole('link', { name: 'Вернуться ко входу' }))
-      .toHaveAttribute('href', '/login')
+      .toHaveAttribute('href', '/users/login')
     expect(screen.queryByRole('link', { name: 'Прежняя версия восстановления' })).not.toBeInTheDocument()
   })
 
@@ -38,7 +38,7 @@ describe('PasswordResetRequestPage', () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(passwordResetRoutes(), {
-      initialRoute: '/password/reset',
+      initialRoute: '/users/password/reset',
     })
 
     await user.click(screen.getByRole('button', {
@@ -61,7 +61,7 @@ describe('PasswordResetRequestPage', () => {
     ))
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(passwordResetRoutes(), {
-      initialRoute: '/password/reset',
+      initialRoute: '/users/password/reset',
     })
 
     await user.type(screen.getByLabelText('Email'), 'person@example.com')
@@ -92,7 +92,7 @@ describe('PasswordResetRequestPage', () => {
       { status: 400, headers: { 'Content-Type': 'application/json' } },
     )))
     renderWithProviders(passwordResetRoutes(), {
-      initialRoute: '/password/reset',
+      initialRoute: '/users/password/reset',
     })
 
     await user.type(screen.getByLabelText('Email'), 'invalid')

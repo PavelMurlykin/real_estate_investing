@@ -75,11 +75,11 @@ function createManagerQueryClient() {
 function renderCreateForm() {
   return renderWithProviders(
     <Routes>
-      <Route path="/developers/new" element={<DeveloperFormPage />} />
-      <Route path="/developers" element={<h1>Справочник сохранён</h1>} />
+      <Route path="/property/developers/create" element={<DeveloperFormPage />} />
+      <Route path="/property/developers" element={<h1>Справочник сохранён</h1>} />
     </Routes>,
     {
-      initialRoute: '/developers/new',
+      initialRoute: '/property/developers/create',
       queryClient: createManagerQueryClient(),
     },
   )
@@ -91,9 +91,9 @@ describe('DeveloperFormPage', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(
       <Routes>
-        <Route path="/developers/new" element={<DeveloperFormPage />} />
+        <Route path="/property/developers/create" element={<DeveloperFormPage />} />
       </Routes>,
-      { initialRoute: '/developers/new' },
+      { initialRoute: '/property/developers/create' },
     )
 
     expect(
@@ -103,7 +103,7 @@ describe('DeveloperFormPage', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Войти' })).toHaveAttribute(
       'href',
-      '/app/login?next=%2Fapp%2Fdevelopers%2Fnew',
+      '/users/login?next=%2Fproperty%2Fdevelopers%2Fcreate',
     )
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -206,13 +206,13 @@ describe('DeveloperFormPage', () => {
     renderWithProviders(
       <Routes>
         <Route
-          path="/developers/:developerId/edit"
+          path="/property/developers/:developerId/update"
           element={<DeveloperFormPage />}
         />
-        <Route path="/developers" element={<h1>Справочник сохранён</h1>} />
+        <Route path="/property/developers" element={<h1>Справочник сохранён</h1>} />
       </Routes>,
       {
-        initialRoute: '/developers/7/edit',
+        initialRoute: '/property/developers/7/update',
         queryClient,
       },
     )
@@ -248,9 +248,9 @@ describe('DeveloperFormPage', () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json(developer))
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(<Routes>
-      <Route path="/developers/:developerId/edit" element={<DeveloperFormPage />} />
-      <Route path="/developers" element={<h1>Справочник сохранён</h1>} />
-    </Routes>, { initialRoute: '/developers/7/edit', queryClient })
+      <Route path="/property/developers/:developerId/update" element={<DeveloperFormPage />} />
+      <Route path="/property/developers" element={<h1>Справочник сохранён</h1>} />
+    </Routes>, { initialRoute: '/property/developers/7/update', queryClient })
     expect(await screen.findByText(/Требуют уточнения: Не сопоставлен/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Сохранить изменения' }))
     await screen.findByRole('heading', { name: 'Справочник сохранён' })

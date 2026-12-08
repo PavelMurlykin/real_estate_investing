@@ -6,10 +6,6 @@ import { chromium } from 'playwright-core'
 const expectedDatabaseName = 'react_browser_acceptance'
 const allowedWritePathPatterns = [
   /^\/api\/v1\/developers\/import-registry\/$/,
-  /^\/mortgage\/$/,
-  /^\/locations\/$/,
-  /^\/property\/\d+\/update\/$/,
-  /^\/customers\/\d+\/update\/$/,
   /^\/api\/v1\/complexes\/\d+\/locations\/$/,
   /^\/api\/v1\/complexes\/import\/$/,
   /^\/api\/v1\/auth\/(?:login|logout)\/$/,
@@ -155,7 +151,7 @@ export async function createAuthenticatedPage(testContext, role, viewport) {
 
   const page = await context.newPage()
   page.setDefaultTimeout(12000)
-  await page.goto(new URL('/app/login', isolatedBaseUrl).href)
+  await page.goto(new URL('/users/login', isolatedBaseUrl).href)
   await page.getByLabel('Email или телефон').fill(fixtureManifest.accounts[role].email)
   await page.getByLabel('Пароль').fill(accountPassword)
   const loginResponsePromise = page.waitForResponse((response) => (

@@ -98,7 +98,7 @@ describe('RealEstateComplexListPage', () => {
     expect(table.getByText(/Пушкинский район · Санкт-Петербург/)).toBeInTheDocument()
     await userEvent.setup().click(table.getByRole('button', { name: 'Населённый пункт' }))
     await waitFor(() => expect(fetchMock.mock.calls.some(([path]) => String(path).includes('ordering=city'))).toBe(true))
-    expect(fetchMock.mock.calls.some(([path]) => String(path).includes('/complexes/options/'))).toBe(false)
+    expect(fetchMock.mock.calls.some(([path]) => String(path).includes('/property/complexes/options/'))).toBe(false)
   })
   it('renders a public responsive directory with a React detail route', () => {
     renderWithProviders(<RealEstateComplexListPage />, {
@@ -111,7 +111,7 @@ describe('RealEstateComplexListPage', () => {
       'Список жилых комплексов',
     )
     expect(screen.getAllByRole('link', { name: 'Белые ночи' })[0])
-      .toHaveAttribute('href', '/complexes/7')
+      .toHaveAttribute('href', '/property/complexes/7')
     expect(screen.queryByRole('link', { name: 'Добавить ЖК' }))
       .not.toBeInTheDocument()
     expect(screen.queryByText('Импорт жилых комплексов из JSON'))

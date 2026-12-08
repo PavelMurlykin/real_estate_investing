@@ -291,8 +291,8 @@ export function CustomerFormPage() {
 
   if (!sessionQuery.data?.isAuthenticated) {
     const nextPath = isEditing
-      ? `/app/customers/${customerIdentifier}/edit`
-      : '/app/customers/new'
+      ? `/customers/${customerIdentifier}/update`
+      : '/customers/create'
     return (
       <EmptyState
         title="Войдите, чтобы работать с клиентами"
@@ -300,7 +300,7 @@ export function CustomerFormPage() {
         action={(
           <a
             className="button button--primary"
-            href={`/app/login?next=${encodeURIComponent(nextPath)}`}
+            href={`/users/login?next=${encodeURIComponent(nextPath)}`}
           >
             Войти
           </a>

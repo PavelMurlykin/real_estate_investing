@@ -155,68 +155,70 @@ export function App() {
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<HomePage />} />
-        <Route path="login" element={<LoginPage />} />
-        <Route path="register" element={<RegistrationPage />} />
-        <Route path="profile" element={<ProfilePage />} />
-        <Route path="password/change" element={<PasswordChangePage />} />
+        <Route path="users/login" element={<LoginPage />} />
+        <Route path="users/register" element={<RegistrationPage />} />
+        <Route path="users/profile/edit" element={<ProfilePage />} />
+        <Route path="users/password/change" element={<PasswordChangePage />} />
         <Route
-          path="password/reset"
+          path="users/password/reset"
           element={<PasswordResetRequestPage />}
         />
         <Route
-          path="password/reset/:userIdentifier/:token"
+          path="users/password/reset/:userIdentifier/:token"
           element={<PasswordResetTokenPage />}
         />
         <Route
-          path="password/reset/confirm"
+          path="users/password/reset/confirm"
           element={<PasswordResetConfirmPage />}
         />
-        <Route path="properties" element={<PropertyListPage />} />
-        <Route path="properties/new" element={<PropertyFormPage />} />
+        <Route path="property" element={<PropertyListPage />} />
+        <Route path="property/create" element={<PropertyFormPage />} />
         <Route
-          path="properties/:propertyId"
+          path="property/:propertyId"
           element={<PropertyDetailPage />}
         />
         <Route
-          path="properties/:propertyId/edit"
+          path="property/:propertyId/update"
           element={<PropertyFormPage />}
         />
-        <Route path="company-groups" element={<CompanyGroupListPage />} />
+        <Route path="property/company-groups" element={<CompanyGroupListPage />} />
         <Route
-          path="company-groups/new"
+          path="property/company-groups/create"
           element={<CompanyGroupFormPage />}
         />
         <Route
-          path="company-groups/:companyGroupId/edit"
+          path="property/company-groups/:companyGroupId/update"
           element={<CompanyGroupFormPage />}
         />
-        <Route path="developers" element={<DeveloperListPage />} />
-        <Route path="developers/new" element={<DeveloperFormPage />} />
+        <Route path="property/developers" element={<DeveloperListPage />} />
+        <Route path="property/developers/create" element={<DeveloperFormPage />} />
         <Route
-          path="developers/:developerId/edit"
+          path="property/developers/:developerId/update"
           element={<DeveloperFormPage />}
         />
-        <Route path="complexes" element={<RealEstateComplexListPage />} />
+        <Route path="property/complexes" element={<RealEstateComplexListPage />} />
         <Route
-          path="complexes/new"
+          path="property/complexes/create"
           element={<RealEstateComplexFormPage />}
         />
         <Route
-          path="complexes/:complexId"
+          path="property/complexes/:complexId"
           element={<RealEstateComplexDetailPage />}
         />
         <Route
-          path="complexes/:complexId/edit"
+          path="property/complexes/:complexId/update"
           element={<RealEstateComplexFormPage />}
         />
+        <Route path="property/dictionaries" element={<PropertyDictionaryPage />} />
         <Route
-          path="dictionaries/:dictionaryKey"
+          path="property/dictionaries/:dictionaryKey"
           element={<PropertyDictionaryPage />}
         />
         <Route
-          path="dictionaries/:dictionaryKey/:entryId/edit"
+          path="property/dictionaries/:dictionaryKey/:entryId/edit"
           element={<PropertyDictionaryPage />}
         />
+        <Route path="locations" element={<LocationDictionaryPage />} />
         <Route path="locations/localities" element={<GeographyPage />} />
         <Route
           path="locations/:dictionaryKey"
@@ -226,51 +228,51 @@ export function App() {
           path="locations/:dictionaryKey/:entryId/edit"
           element={<LocationDictionaryPage />}
         />
-        <Route path="banks" element={<BankListPage />} />
-        <Route path="banks/new" element={<BankFormPage />} />
-        <Route path="banks/:bankId" element={<BankDetailPage />} />
-        <Route path="banks/:bankId/edit" element={<BankFormPage />} />
+        <Route path="bank" element={<BankListPage />} />
+        <Route path="bank/banks/create" element={<BankFormPage />} />
+        <Route path="bank/banks/:bankId" element={<BankDetailPage />} />
+        <Route path="bank/banks/:bankId/edit" element={<BankFormPage />} />
         <Route
-          path="mortgage-programs"
+          path="bank/mortgage-programs"
           element={<MortgageProgramListPage />}
         />
         <Route
-          path="mortgage-programs/new"
+          path="bank/mortgage-programs/new"
           element={<MortgageProgramFormPage />}
         />
         <Route
-          path="mortgage-programs/:mortgageProgramId"
+          path="bank/mortgage-programs/:mortgageProgramId"
           element={<MortgageProgramDetailPage />}
         />
         <Route
-          path="mortgage-programs/:mortgageProgramId/edit"
+          path="bank/mortgage-programs/:mortgageProgramId/edit"
           element={<MortgageProgramFormPage />}
         />
         <Route
-          path="developer-programs"
+          path="bank/developer-programs"
           element={<DeveloperMortgageProgramListPage />}
         />
         <Route
-          path="developer-programs/new"
+          path="bank/developer-programs/create"
           element={<DeveloperMortgageProgramFormPage />}
         />
         <Route
-          path="developer-programs/:developerProgramId"
+          path="bank/developer-programs/:developerProgramId"
           element={<DeveloperMortgageProgramDetailPage />}
         />
         <Route
-          path="developer-programs/:developerProgramId/edit"
+          path="bank/developer-programs/:developerProgramId/edit"
           element={<DeveloperMortgageProgramFormPage />}
         />
-        <Route path="key-rate" element={<KeyRatePage />} />
+        <Route path="bank/key-rate" element={<KeyRatePage />} />
         <Route path="customers" element={<CustomerListPage />} />
-        <Route path="customers/new" element={<CustomerFormPage />} />
+        <Route path="customers/create" element={<CustomerFormPage />} />
         <Route
           path="customers/:customerId"
           element={<CustomerDetailPage />}
         />
         <Route
-          path="customers/:customerId/edit"
+          path="customers/:customerId/update"
           element={<CustomerFormPage />}
         />
         <Route path="mortgage" element={<MortgageCalculatorPage />} />
@@ -287,11 +289,11 @@ export function App() {
           element={<SavedMortgageCalculationDetailPage />}
         />
         <Route
-          path="mortgage/trench/calculations"
+          path="mortgage/trench-calculations"
           element={<SavedTrenchMortgageCalculationListPage />}
         />
         <Route
-          path="mortgage/trench/calculations/:calculationId"
+          path="mortgage/trench-calculations/:calculationId"
           element={<SavedTrenchMortgageCalculationDetailPage />}
         />
         <Route path="*" element={<NotFoundPage />} />

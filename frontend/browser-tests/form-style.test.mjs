@@ -10,7 +10,7 @@ for (const width of [360, 1280]) {
     test(`form controls, keyboard focus and validation remain consistent in ${theme} at ${width}px`, async (context) => {
       const page = await createPage(context, { width, height: 900 })
       await page.addInitScript((theme) => localStorage.setItem('theme-preference', theme), theme)
-      await page.goto(baseUrl + '/app/login')
+      await page.goto(baseUrl + '/users/login')
       const identifier = page.getByRole('textbox', { name: 'Email или телефон', exact: true })
       await identifier.waitFor()
       await assertReactPageLayout(page)
@@ -39,8 +39,8 @@ for (const width of [360, 1280]) {
       assert.notEqual(invalidBorder, colors.border)
       await assertReactPageLayout(page)
       await screenshot(page, `form-validation-${theme}-${width}.png`)
-      for (const route of ['register', 'password/reset', 'password/reset/confirm', 'mortgage', 'mortgage/trench']) {
-        await page.goto(baseUrl + '/app/' + route)
+      for (const route of ['users/register', 'users/password/reset', 'users/password/reset/confirm', 'mortgage', 'mortgage/trench']) {
+        await page.goto(baseUrl + '/' + route)
         await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor()
         await assertReactPageLayout(page)
         await assertFormKeyboard(page)

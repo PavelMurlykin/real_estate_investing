@@ -1050,7 +1050,7 @@ export function MortgageCalculatorPage({
         {!sessionQuery.data?.isAuthenticated ? (
           <a
             className="button button--primary"
-            href={`/app/login?next=${encodeURIComponent(loginReturnPath)}`}
+            href={`/users/login?next=${encodeURIComponent(loginReturnPath)}`}
           >
             Войти
           </a>
@@ -1064,7 +1064,7 @@ export function MortgageCalculatorPage({
               className="button button--primary"
               to={calculationType === 'market'
                 ? `/mortgage/calculations/${activeSaveMutation.data.id}`
-                : `/mortgage/trench/calculations/${activeSaveMutation.data.id}`}
+                : `/mortgage/trench-calculations/${activeSaveMutation.data.id}`}
             >
               Открыть сохранённый расчёт
             </Link>
@@ -1124,7 +1124,7 @@ export function MortgageCalculatorPage({
             Настройки
           </button>
           <Link className="button button--secondary" to={calculationType === 'market'
-            ? '/mortgage/calculations' : '/mortgage/trench/calculations'}>
+            ? '/mortgage/calculations' : '/mortgage/trench-calculations'}>
             История расчётов
           </Link>
         </div>

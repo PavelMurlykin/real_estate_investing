@@ -94,9 +94,9 @@ function renderDetail(session?: Session, detail = complexDetail) {
   if (session) queryClient.setQueryData(['session'], session)
   return renderWithProviders(
     <Routes>
-      <Route path="/complexes/:complexId" element={<RealEstateComplexDetailPage />} />
+      <Route path="/property/complexes/:complexId" element={<RealEstateComplexDetailPage />} />
     </Routes>,
-    { initialRoute: '/complexes/7', queryClient },
+    { initialRoute: '/property/complexes/7', queryClient },
   )
 }
 
@@ -195,7 +195,7 @@ describe('RealEstateComplexDetailPage', () => {
     renderDetail(managerSession)
 
     expect(screen.getByRole('link', { name: 'Редактировать' }))
-      .toHaveAttribute('href', '/complexes/7/edit')
+      .toHaveAttribute('href', '/property/complexes/7/update')
     const trigger = screen.getByRole('button', { name: 'Удалить' })
     await user.click(trigger)
     const dialog = within(screen.getByRole('alertdialog'))

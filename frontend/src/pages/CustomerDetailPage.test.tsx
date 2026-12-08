@@ -147,7 +147,7 @@ describe('CustomerDetailPage', () => {
     expect(screen.getByText('Евро-3')).toBeInTheDocument()
     expect(
       screen.getByRole('link', { name: 'Рассчитать ипотеку' }),
-    ).toHaveAttribute('href', '/properties?customerId=12')
+    ).toHaveAttribute('href', '/property?customerId=12')
     expect(screen.queryByRole('link', { name: 'Открыть Django-версию карточки' })).not.toBeInTheDocument()
     expect(
       screen.getByRole('table', { name: 'Связанные расчёты клиента' }),

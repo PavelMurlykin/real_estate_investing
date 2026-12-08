@@ -1,12 +1,35 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>RealtyFlow — инвестиции в недвижимость</title>
+    <script>
+      (function () {
+        var storedTheme = null;
+        try {
+          storedTheme = localStorage.getItem('theme-preference');
+        } catch (error) {
+          // Keep the system preference when browser storage is unavailable.
+        }
+        var themePreference = storedTheme === 'dark'
+          || storedTheme === 'light'
+          || storedTheme === 'system'
+          ? storedTheme
+          : 'system';
+        var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+        var theme = themePreference === 'system' ? systemTheme : themePreference;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Для работы интерфейса необходимо включить JavaScript.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

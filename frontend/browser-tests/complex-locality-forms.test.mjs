@@ -8,7 +8,7 @@ test('creates and edits a complex by locality without a legacy district', {
   const { page, trackCleanup } = await createAuthenticatedPage(context, 'moderator', { width: 1440, height: 1100 })
   const base = (path) => new URL(path, isolatedBaseUrl).href
   const name = `E2E населённый пункт ${Date.now()}`
-  await page.goto(base('/app/complexes/new'))
+  await page.goto(base('/property/complexes/create'))
   await page.getByLabel('Название ЖК *', { exact: true }).fill(name)
   for (const [label, option] of [['Застройщик *', /^E2E застройщик \(E2E группа\)$/], ['Класс ЖК *', /E2E комфорт/], ['Тип недвижимости *', /E2E квартира/]]) {
     await page.getByRole('combobox', { name: label, exact: true }).click()
@@ -76,7 +76,7 @@ test('creates and edits a complex by locality without a legacy district', {
     await page.setViewportSize({ width, height: 1000 })
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true)
   }
-  await page.goto(base('/app/properties/new'))
+  await page.goto(base('/property/create'))
   for (const [label, option] of [['Застройщик *', /^E2E застройщик \(E2E группа\)$/], ['Жилой комплекс *', name], ['Корпус *', '1'], ['Планировка *', 'E2E планировка'], ['Отделка *', 'E2E отделка']]) {
     await page.getByRole('combobox', { name: label, exact: true }).click()
     await page.getByRole('option', { name: option, exact: true }).click()
@@ -145,12 +145,12 @@ test('edits legacy complexes through canonical React fields while retaining apar
     await page.getByRole('heading', { name: project.name, exact: true }).waitFor()
     return result
   }
-  await page.goto(base(`/app/complexes/${project.id}/edit`))
+  await page.goto(base(`/property/complexes/${project.id}/update`))
   await page.getByText(/Населённый пункт пока не уточнён/).waitFor()
   await page.getByLabel('Описание', { exact: true }).fill('Сохранить территорию и связи')
   const unchanged = await save()
   assert.deepEqual(unchanged.location, project.location)
-  await page.goto(base(`/app/complexes/${project.id}/edit`))
+  await page.goto(base(`/property/complexes/${project.id}/update`))
   await page.getByRole('combobox', { name: 'Регион', exact: true }).fill('Санкт-Петербург')
   await page.getByRole('option', { name: /Санкт-Петербург/ }).click()
   await page.getByRole('combobox', { name: 'Населённый пункт *', exact: true }).fill('Пушкин')
@@ -165,7 +165,7 @@ test('edits legacy complexes through canonical React fields while retaining apar
   assert.equal(assigned.status(), 200, await assigned.text())
   try {
     for (let repetition = 0; repetition < 2; repetition += 1) {
-      await page.goto(base(`/app/complexes/${project.id}/edit`))
+      await page.goto(base(`/property/complexes/${project.id}/update`))
       const locality = page.getByRole('combobox', { name: 'Населённый пункт *', exact: true })
       await locality.waitFor()
       if (repetition === 0) {

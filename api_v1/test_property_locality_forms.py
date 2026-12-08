@@ -3,11 +3,11 @@
 import pytest
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
-from django.urls import reverse
 
-from api_v1.test_location_filters import filtered_catalog, locality_catalog, complex_catalog, import_user
+from api_v1.test_location_filters import (  # noqa: F401
+    complex_catalog, filtered_catalog, import_user, locality_catalog,
+)
 from location.models import City, District, Location, Region
-from property.forms import PropertyForm
 from property.location_context import set_primary_location
 from property.models import Property, RealEstateComplexBuilding, WindowView
 
@@ -67,30 +67,6 @@ def test_create_edit_apartment_keeps_geography_on_building_only(client, filtered
     response = client.patch(f'/api/v1/properties/{identifier}/', {'buildingId': strelna_building.pk}, content_type='application/json')
     assert response.status_code == 200 and response.json()['localityId'] == strelna.pk
     assert counts == [model.objects.count() for model in [Region, City, District, Location]]
-
-
-@pytest.mark.django_db
-def test_native_property_form_preserves_selected_territory_and_rejects_conflicting_helpers(client, filtered_catalog):
-    """Use current building ancestry and retain entered values after validation errors."""
-    strelna, project, building, apartment = filtered_catalog['strelna']
-    pushkin = filtered_catalog['pushkin'][0]
-    form = PropertyForm(instance=apartment)
-    assert form.initial['locality'] == strelna.pk
-    assert form.initial['district_location'] == strelna.parent_id
-    assert all(len(form.fields[name].widget.choices) <= 52 for name in ['locality', 'complex', 'building'])
-    payload = {
-        'building': building.pk, 'apartment_number': 'NEW', 'area': '52.00', 'floor': 3,
-        'property_cost': '7000000.00', 'layout': apartment.layout_id, 'decoration': apartment.decoration_id,
-    }
-    form = PropertyForm(data=payload)
-    assert form.is_valid(), form.errors
-    payload['locality'] = pushkin.pk
-    form = PropertyForm(data=payload)
-    assert not form.is_valid() and 'building' in form.errors
-    response = client.get(reverse('property:update', args=[apartment.pk]))
-    assert response.status_code == 200
-    assert 'п. Стрельна' in response.content.decode()
-    assert 'property-form-data' not in response.content.decode()
 
 
 @pytest.mark.django_db

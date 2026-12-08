@@ -23,10 +23,10 @@ function passwordResetConfirmRoutes() {
   return (
     <Routes>
       <Route
-        path="/password/reset/confirm"
+        path="/users/password/reset/confirm"
         element={<PasswordResetConfirmPage />}
       />
-      <Route path="/login" element={<h1>Вход с новым паролем</h1>} />
+      <Route path="/users/login" element={<h1>Вход с новым паролем</h1>} />
     </Routes>
   )
 }
@@ -47,7 +47,7 @@ async function fillNewPasswordFields(
 describe('PasswordResetConfirmPage', () => {
   it('renders accessible new-password fields and React recovery navigation', () => {
     renderWithProviders(passwordResetConfirmRoutes(), {
-      initialRoute: '/password/reset/confirm',
+      initialRoute: '/users/password/reset/confirm',
     })
 
     expect(screen.getByRole('heading', { name: 'Новый пароль' }))
@@ -57,7 +57,7 @@ describe('PasswordResetConfirmPage', () => {
       'new-password',
     )
     expect(screen.getByRole('link', { name: 'Запросить новую ссылку' }))
-      .toHaveAttribute('href', '/password/reset')
+      .toHaveAttribute('href', '/users/password/reset')
     expect(screen.queryByRole('link', { name: 'Прежняя версия восстановления' })).not.toBeInTheDocument()
   })
 
@@ -66,7 +66,7 @@ describe('PasswordResetConfirmPage', () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(passwordResetConfirmRoutes(), {
-      initialRoute: '/password/reset/confirm',
+      initialRoute: '/users/password/reset/confirm',
     })
 
     await fillNewPasswordFields(user)
@@ -92,7 +92,7 @@ describe('PasswordResetConfirmPage', () => {
       { status: 400, headers: { 'Content-Type': 'application/json' } },
     )))
     renderWithProviders(passwordResetConfirmRoutes(), {
-      initialRoute: '/password/reset/confirm',
+      initialRoute: '/users/password/reset/confirm',
     })
 
     await fillNewPasswordFields(user)
@@ -120,7 +120,7 @@ describe('PasswordResetConfirmPage', () => {
       { status: 400, headers: { 'Content-Type': 'application/json' } },
     )))
     renderWithProviders(passwordResetConfirmRoutes(), {
-      initialRoute: '/password/reset/confirm',
+      initialRoute: '/users/password/reset/confirm',
     })
 
     await fillNewPasswordFields(user)
@@ -142,7 +142,7 @@ describe('PasswordResetConfirmPage', () => {
     vi.stubGlobal('fetch', fetchMock)
     const queryClient = createTestQueryClient()
     renderWithProviders(passwordResetConfirmRoutes(), {
-      initialRoute: '/password/reset/confirm',
+      initialRoute: '/users/password/reset/confirm',
       queryClient,
     })
 

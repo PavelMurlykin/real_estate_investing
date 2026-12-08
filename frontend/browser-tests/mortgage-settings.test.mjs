@@ -22,7 +22,7 @@ for (const width of [360, 768, 1280]) {
     test(`${mode} modifiers, keyboard and always-visible steppers at ${width}px`, async (context) => {
       const page = await createPage(context, { width, height: 1000 })
       await mockCatalogs(page)
-      await page.goto(new URL(`/app/mortgage${mode === 'trench' ? '/trench' : ''}`, baseUrl).href)
+      await page.goto(new URL(`/mortgage${mode === 'trench' ? '/trench' : ''}`, baseUrl).href)
       const settings = page.getByRole('button', { name: 'Настройки', exact: true })
       await settings.waitFor()
       await page.waitForLoadState('networkidle')
@@ -63,7 +63,7 @@ for (const width of [360, 768, 1280]) {
       assert.equal(await dialog.getByRole('radio', { name: '0,01 п.п.' }).isChecked(), true)
       await page.keyboard.press('Escape')
       assert.equal(await settings.evaluate((element) => element === document.activeElement), true)
-      const otherMode = mode === 'market' ? '/app/mortgage/trench' : '/app/mortgage'
+      const otherMode = mode === 'market' ? '/mortgage/trench' : '/mortgage'
       await page.goto(new URL(otherMode, baseUrl).href)
       await settings.click()
       assert.equal(await dialog.getByLabel('Шаг изменения больших сумм, ₽', { exact: true }).inputValue(), '25000')
@@ -126,7 +126,7 @@ for (const pointer of ['mouse', 'touch', 'keyboard']) {
   test(`holding ${pointer} repeats configured steps and stops on release`, async (context) => {
     const page = await createPage(context, { width: 768, height: 1000 }, { touch: pointer === 'touch' })
     await mockCatalogs(page)
-    await page.goto(new URL('/app/mortgage', baseUrl).href)
+    await page.goto(new URL('/mortgage', baseUrl).href)
     await page.getByRole('button', { name: 'Настройки', exact: true }).click()
     const dialog = page.getByRole('dialog')
     await dialog.getByLabel('Шаг изменения больших сумм, ₽', { exact: true }).fill('25000')

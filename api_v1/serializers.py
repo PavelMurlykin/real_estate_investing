@@ -688,7 +688,7 @@ class BankListItemSerializer(serializers.Serializer):
 
     def get_detail_url(self, bank):
         """Return the React bank detail route."""
-        return f'/banks/{bank.pk}'
+        return reverse('bank:bank_detail', kwargs={'pk': bank.pk})
 
     def get_legacy_detail_url(self, bank):
         """Return the preserved Django bank detail URL."""
@@ -966,7 +966,7 @@ class MortgageProgramListItemSerializer(serializers.Serializer):
 
     def get_detail_url(self, mortgage_program):
         """Return the React canonical program detail route."""
-        return f'/mortgage-programs/{mortgage_program.pk}'
+        return reverse('react_frontend:mortgage_program_detail', kwargs={'pk': mortgage_program.pk})
 
     def get_legacy_edit_url(self, mortgage_program):
         """Return the preserved Django catalog edit URL."""
@@ -1485,7 +1485,7 @@ class DeveloperMortgageProgramSerializer(serializers.Serializer):
 
     def get_detail_url(self, developer_program):
         """Return the React developer-program detail route."""
-        return f'/developer-programs/{developer_program.pk}'
+        return reverse('react_frontend:developer_program_detail', kwargs={'pk': developer_program.pk})
 
     def get_legacy_edit_url(self, developer_program):
         """Return the preserved Django edit form URL."""
@@ -4265,7 +4265,7 @@ class PropertyWriteSerializer(serializers.ModelSerializer):
 
 
 class ManualCalculationPropertySerializer(serializers.Serializer):
-    """Validate calculator object data through the existing Django form."""
+    """Validate object data sent by either calculator."""
 
     cityId = serializers.IntegerField(min_value=1, required=False, allow_null=True)
     districtId = serializers.IntegerField(min_value=1, required=False, allow_null=True)
@@ -4284,7 +4284,7 @@ class ManualCalculationPropertySerializer(serializers.Serializer):
     decorationId = serializers.IntegerField(min_value=1)
 
     def validate(self, attributes):
-        """Keep object relationship checks identical across the two UIs."""
+        """Validate that the selected apartment data describes one building."""
         from .calculation_property_service import validate_manual_property
 
         return validate_manual_property(attributes)

@@ -37,28 +37,29 @@ const primaryItems: SidebarNavigationItem[] = [
 const realEstateItems: SidebarNavigationItem[] = [
   {
     label: 'Объекты недвижимости',
-    to: '/properties',
+    to: '/property',
+    excludedPaths: ['/property/company-groups', '/property/developers', '/property/complexes', '/property/dictionaries'],
     icon: 'property',
   },
   {
     label: 'Группы компаний',
-    to: '/company-groups',
+    to: '/property/company-groups',
     icon: 'company',
   },
   {
     label: 'Застройщики',
-    to: '/developers',
+    to: '/property/developers',
     icon: 'developer',
   },
   {
     label: 'Жилые комплексы',
-    to: '/complexes',
+    to: '/property/complexes',
     icon: 'complex',
   },
   {
     label: 'Справочники объектов',
-    to: '/dictionaries/real-estate-types',
-    activePaths: ['/dictionaries/*'],
+    to: '/property/dictionaries/real-estate-types',
+    activePaths: ['/property/dictionaries/*'],
     icon: 'dictionary',
   },
 ]
@@ -72,22 +73,24 @@ const catalogItems: SidebarNavigationItem[] = [
   },
   {
     label: 'Банки',
-    to: '/banks',
+    to: '/bank',
+    end: true,
+    activePaths: ['/bank/banks/*'],
     icon: 'bank',
   },
   {
     label: 'Ипотечные программы',
-    to: '/mortgage-programs',
+    to: '/bank/mortgage-programs',
     icon: 'program',
   },
   {
     label: 'Программы застройщиков',
-    to: '/developer-programs',
+    to: '/bank/developer-programs',
     icon: 'offer',
   },
   {
     label: 'Ключевая ставка',
-    to: '/key-rate',
+    to: '/bank/key-rate',
     icon: 'rate',
   },
 ]
@@ -110,14 +113,14 @@ const calculationItems: SidebarNavigationItem[] = [
 const privateItems: SidebarNavigationItem[] = [
   {
     label: 'Добавить клиента',
-    to: '/customers/new',
+    to: '/customers/create',
     end: true,
     icon: 'addCustomer',
   },
   {
     label: 'Клиенты',
     to: '/customers',
-    excludedPaths: ['/customers/new'],
+    excludedPaths: ['/customers/create'],
     icon: 'customer',
   },
   {
@@ -127,7 +130,7 @@ const privateItems: SidebarNavigationItem[] = [
   },
   {
     label: 'История траншей',
-    to: '/mortgage/trench/calculations',
+    to: '/mortgage/trench-calculations',
     icon: 'history',
   },
 ]
@@ -170,7 +173,7 @@ export function Sidebar({ isOpen, isMobile = false, onClose }: SidebarProps) {
       requestWithoutResponse('/api/v1/auth/logout/', { method: 'POST' }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['session'] })
-      window.location.assign('/app/')
+      window.location.assign('/')
     },
   })
 
@@ -212,7 +215,7 @@ export function Sidebar({ isOpen, isMobile = false, onClose }: SidebarProps) {
               </div>
             </div>
             <div className="account-actions">
-              <NavigationLink to="/profile" label="Профиль" activePaths={['/password/change']} onNavigate={onClose} />
+              <NavigationLink to="/users/profile/edit" label="Профиль" activePaths={['/users/password/change']} onNavigate={onClose} />
               <button
                 className="navigation-link"
                 type="button"
@@ -228,8 +231,8 @@ export function Sidebar({ isOpen, isMobile = false, onClose }: SidebarProps) {
           </>
         ) : (
           <div className="account-actions account-actions--anonymous">
-            <NavigationLink to="/login" label="Войти" onNavigate={onClose} />
-            <NavigationLink className="account-actions__primary" to="/register" label="Регистрация" onNavigate={onClose} />
+            <NavigationLink to="/users/login" label="Войти" onNavigate={onClose} />
+            <NavigationLink className="account-actions__primary" to="/users/register" label="Регистрация" onNavigate={onClose} />
           </div>
         )}
       </div>

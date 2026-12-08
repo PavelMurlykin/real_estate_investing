@@ -51,9 +51,9 @@ function renderDetail(session?: Session) {
   if (session) queryClient.setQueryData(['session'], session)
   return renderWithProviders(
     <Routes>
-      <Route path="/banks/:bankId" element={<BankDetailPage />} />
+      <Route path="/bank/banks/:bankId" element={<BankDetailPage />} />
     </Routes>,
-    { initialRoute: '/banks/7', queryClient },
+    { initialRoute: '/bank/banks/7', queryClient },
   )
 }
 
@@ -78,7 +78,7 @@ describe('BankDetailPage', () => {
     renderDetail(managerSession)
 
     expect(screen.getByRole('link', { name: 'Редактировать' }))
-      .toHaveAttribute('href', '/banks/7/edit')
+      .toHaveAttribute('href', '/bank/banks/7/edit')
     expect(screen.getByRole('button', { name: 'Удалить' })).toBeEnabled()
   })
 })

@@ -9,17 +9,17 @@
 - React 19, TypeScript, Vite, React Router, TanStack Query, Zod — `frontend/package.json`.
 - Настройки и маршруты Django — `real_estate_investing/settings.py`, `real_estate_investing/urls.py`.
 - Реальный клиент — `frontend/src/`: `app/`, `pages/`, `features/`, `api/`, `shared/`.
-- `/app/` и переходы со старых страниц — `react_frontend/`; не путай эту Django app с исходниками React.
+- Выдача Vite HTML и перенаправление закладок `/app/` — в `react_frontend/`.
 - `/api/v1/` — `api_v1/urls.py`, `views.py`, `serializers.py` и тематические `*_service.py`.
 - Предметные Django apps: `property`, `location`, `bank`, `mortgage`, `trench_mortgage`, `customer`, `users`, `core`, `homepage`.
-- Старые страницы — `templates/`, JavaScript для них — `static/js/`.
+- Собранный интерфейс Vite — `static/react/`. Django admin использует встроенные шаблоны.
 
 ## Как собирать контекст задачи
 
 Для страницы начни с её пути в `frontend/src/pages`, клиентского запроса и
 соответствующего маршрута `api_v1/urls.py`. Затем прочитай только обработчик,
-используемые сервисы/модели и ближайшие тесты. Для расчётов проверь паритет
-с `mortgage/` или `trench_mortgage/` и `api_v1/test_calculation_parity.py`.
+используемые сервисы/модели и ближайшие тесты. Для расчётов проверь
+`mortgage/` или `trench_mortgage/` и контрольные сценарии `api_v1/test_calculation_parity.py`.
 Для доступа к клиентским данным проверь серверный ownership filter и негативные тесты.
 
 При изменении UI учитывай загрузку, пустой список, ошибки, клавиатуру и узкий экран.

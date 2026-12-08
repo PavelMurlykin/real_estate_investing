@@ -17,7 +17,7 @@ const writeTest = (name, callback) => test(
 )
 
 async function openRoute(page, path) {
-  const response = await page.goto(new URL(`/app/${path}`, isolatedBaseUrl).href)
+  const response = await page.goto(new URL(`/${path}`, isolatedBaseUrl).href)
   assert.equal(response.status(), 200)
   await page.getByRole('main').getByRole('heading', { level: 1 }).waitFor()
 }
@@ -55,7 +55,7 @@ async function deleteDetailRecord(page, apiPath, status = 204) {
 for (const width of [360, 1280]) {
   writeTest(`complex deletion keeps keyboard focus inside the dialog at ${width}px`, async (context) => {
     const { page } = await createAuthenticatedPage(context, 'moderator', { width, height: 900 })
-    await openRoute(page, `complexes/${fixtureManifest.complexId}`)
+    await openRoute(page, `property/complexes/${fixtureManifest.complexId}`)
     const trigger = page.getByRole('button', { name: 'Удалить', exact: true })
     await trigger.click()
     const dialog = page.getByRole('alertdialog', { name: 'Удалить жилой комплекс?' })
@@ -87,12 +87,12 @@ for (const width of [360, 1280]) {
     const complexName = `E2E квартал ${suffix}`
     const apartmentNumber = `E2E-${suffix}`
 
-    await openRoute(page, 'developers/new')
+    await openRoute(page, 'property/developers/create')
     await page.getByLabel(/^Название/).fill(developerName)
     await chooseDictionary(page, 'Регионы', 'E2E регион')
     const developer = await submitRecord(page, '/api/v1/developers/', 'Создать застройщика')
     trackCleanup(`/api/v1/developers/${developer.id}/`)
-    await openRoute(page, `developers?q=${encodeURIComponent(developerName)}`)
+    await openRoute(page, `property/developers?q=${encodeURIComponent(developerName)}`)
     await page.getByText(developerName, { exact: true }).filter({ visible: true }).waitFor()
     await page.getByRole('link', { name: /Редактировать/ }).click()
     await page.getByRole('textbox', { name: 'Описание', exact: true }).fill(
@@ -103,7 +103,7 @@ for (const width of [360, 1280]) {
     )
     assert.equal(updatedDeveloper.regions.length, 1)
 
-    await openRoute(page, 'complexes/new')
+    await openRoute(page, 'property/complexes/create')
     await page.getByLabel(/^Название ЖК/).fill(complexName)
     await selectComplexChoice(page, /^Застройщик \*/, developerName)
     await selectComplexChoice(page, /^Класс ЖК/, 'E2E комфорт')
@@ -124,7 +124,7 @@ for (const width of [360, 1280]) {
     await submitRecord(page, `/api/v1/complexes/${complex.id}/`, 'Сохранить изменения', 'PATCH')
     await page.getByRole('heading', { name: complexName, level: 1, exact: true }).waitFor()
 
-    await openRoute(page, 'properties/new')
+    await openRoute(page, 'property/create')
     await chooseDictionary(page, /^Застройщик \*/, developerName)
     await chooseDictionary(page, /^Жилой комплекс/, complexName)
     await chooseDictionary(page, /^Корпус \*/, 'E2E-1')
@@ -145,18 +145,18 @@ for (const width of [360, 1280]) {
     assert.equal(updatedProperty.propertyCost, '5200000.00')
     assert.equal(updatedProperty.building, 'E2E-1')
 
-    await openRoute(page, `complexes/${complex.id}`)
+    await openRoute(page, `property/complexes/${complex.id}`)
     await deleteDetailRecord(page, `/api/v1/complexes/${complex.id}/`, 409)
     await page.getByRole('alertdialog').getByRole('alert').waitFor()
     await page.getByRole('alertdialog').getByRole('button', { name: 'Отмена' }).click()
 
-    await openRoute(page, `properties/${property.id}`)
+    await openRoute(page, `property/${property.id}`)
     await deleteDetailRecord(page, `/api/v1/properties/${property.id}/`)
     await page.getByRole('heading', { name: 'Объекты недвижимости', exact: true }).waitFor()
-    await openRoute(page, `complexes/${complex.id}`)
+    await openRoute(page, `property/complexes/${complex.id}`)
     await deleteDetailRecord(page, `/api/v1/complexes/${complex.id}/`)
     await page.getByRole('heading', { name: 'Жилые комплексы', exact: true }).waitFor()
-    await openRoute(page, `developers?q=${encodeURIComponent(developerName)}`)
+    await openRoute(page, `property/developers?q=${encodeURIComponent(developerName)}`)
     await page.getByText(developerName, { exact: true }).filter({ visible: true }).waitFor()
     await page.getByRole('button', { name: /Удалить/ }).click()
     await page.getByRole('alertdialog').getByRole('button', { name: 'Удалить', exact: true }).click()
@@ -168,7 +168,7 @@ for (const width of [360, 1280]) {
       context, 'moderator', { width, height: 900 },
     )
     const name = `E2E банк ${randomUUID().slice(0, 8)}`
-    await openRoute(page, 'banks/new')
+    await openRoute(page, 'bank/banks/create')
     await page.getByLabel(/^Название/).fill(name)
     await page.getByRole('button', { name: 'Добавить программу' }).click()
     await chooseDictionary(page, /^Ипотечная программа/, 'E2E ипотечная программа')

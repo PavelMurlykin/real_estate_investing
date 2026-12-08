@@ -43,7 +43,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django_bootstrap5',
     'rest_framework',
     'api_v1.apps.ApiV1Config',
     'react_frontend.apps.ReactFrontendConfig',
@@ -61,7 +60,6 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'react_frontend.middleware.LegacyFrontendRedirectMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -70,19 +68,16 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'real_estate_investing.urls'
 
-TEMPLATES_DIR = BASE_DIR / 'templates'
-
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [TEMPLATES_DIR],
+        'DIRS': [],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'users.context_processors.application_roles',
             ],
         },
     },
@@ -153,19 +148,9 @@ AUTHENTICATION_BACKENDS = [
     'users.backends.EmailOrPhoneBackend',
 ]
 
-REACT_FRONTEND_LEGACY_REDIRECTS_ENABLED = os.getenv(
-    'REACT_FRONTEND_LEGACY_REDIRECTS_ENABLED',
-    'False',
-).strip().lower() in ('1', 'true', 'yes', 'on')
-
-if REACT_FRONTEND_LEGACY_REDIRECTS_ENABLED:
-    LOGIN_URL = '/app/login/'
-    LOGIN_REDIRECT_URL = '/app/'
-    LOGOUT_REDIRECT_URL = '/app/'
-else:
-    LOGIN_URL = 'users:login'
-    LOGIN_REDIRECT_URL = 'homepage:index'
-    LOGOUT_REDIRECT_URL = 'homepage:index'
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'homepage:index'
+LOGOUT_REDIRECT_URL = 'homepage:index'
 
 EMAIL_BACKEND = os.getenv(
     'EMAIL_BACKEND',

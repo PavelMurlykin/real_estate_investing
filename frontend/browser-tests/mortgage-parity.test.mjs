@@ -25,7 +25,7 @@ for (const mode of ['market', 'trench']) {
       await route.continue()
     })
     try {
-      await page.goto(new URL('/app/mortgage' + (mode === 'trench' ? '/trench' : ''), isolatedBaseUrl).href)
+      await page.goto(new URL('/mortgage' + (mode === 'trench' ? '/trench' : ''), isolatedBaseUrl).href)
       await page.getByRole('heading', { name: 'Ипотечный калькулятор', exact: true }).waitFor()
       await page.getByLabel('Срок ипотеки, месяцев', { exact: true }).fill('24')
       const [response] = await Promise.all([
@@ -44,9 +44,9 @@ for (const mode of ['market', 'trench']) {
 
 for (const width of [360, 1280]) {
   for (const mode of ['market', 'trench']) {
-    calculationTest(mode + ' quick form preserves Django field rules at ' + width + 'px', async (context) => {
+    calculationTest(mode + ' quick form validates term and dates at ' + width + 'px', async (context) => {
       const prefix = '/api/v1/mortgage/' + (mode === 'trench' ? 'trench/' : '')
-      const route = '/app/mortgage' + (mode === 'trench' ? '/trench' : '')
+      const route = '/mortgage' + (mode === 'trench' ? '/trench' : '')
       const page = await createIsolatedPage(context, { width, height: 1000 }, {
         allowedUnsafeRequests: ['POST ' + prefix + 'calculate/'],
       })
@@ -80,11 +80,6 @@ for (const width of [360, 1280]) {
       assert.equal(invalid.status(), 400)
       await page.getByText('Дата первоначального взноса слишком поздняя для указанного срока ипотеки.', { exact: true }).waitFor()
 
-      await page.goto(new URL('/mortgage/?legacy=1', isolatedBaseUrl).href)
-      await page.locator('#mortgage_term_years').fill('12.5')
-      assert.equal(await page.locator('#mortgage_term_months').inputValue(), '144')
-      await page.locator('#mortgage_term_months').fill('25')
-      assert.equal(await page.locator('#mortgage_term_years').inputValue(), '2')
     })
   }
 }
@@ -93,7 +88,7 @@ calculationTest('maximum rate and term fully repay the market loan', async (cont
   const page = await createIsolatedPage(context, { width: 1280, height: 1000 }, {
     allowedUnsafeRequests: ['POST /api/v1/mortgage/calculate/'],
   })
-  await page.goto(new URL('/app/mortgage', isolatedBaseUrl).href)
+  await page.goto(new URL('/mortgage', isolatedBaseUrl).href)
   await page.getByLabel('Срок ипотеки, месяцев', { exact: true }).fill('600')
   await page.getByLabel('Годовая ставка, %', { exact: true }).fill('100')
   const [response] = await Promise.all([
@@ -130,7 +125,7 @@ for (const mode of ['market', 'trench']) {
       name: mode === 'market' ? 'Рассчитать ипотеку' : 'Рассчитать траншевую ипотеку', exact: true,
     })
     try {
-      const route = '/app/mortgage' + (mode === 'trench' ? '/trench' : '')
+      const route = '/mortgage' + (mode === 'trench' ? '/trench' : '')
       await page.goto(new URL(route + '?propertyId=' + fixtureManifest.propertyId + '&propertyCost=6300000', isolatedBaseUrl).href)
       await page.getByText('Загружаем данные объекта…', { exact: true }).waitFor()
       assert.equal(await calculate.isDisabled(), true)

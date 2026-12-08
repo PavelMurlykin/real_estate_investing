@@ -188,7 +188,7 @@ export function RealEstateComplexFormPage() {
         ['real-estate-complex', savedComplex.id],
         savedComplex,
       )
-      navigate(`/complexes/${savedComplex.id}`)
+      navigate(`/property/complexes/${savedComplex.id}`)
     },
     onError: (error) => setFieldErrors(parseApiErrors(error)),
   })
@@ -286,7 +286,7 @@ export function RealEstateComplexFormPage() {
       <EmptyState
         title="Жилой комплекс не найден"
         description="Проверьте адрес страницы и вернитесь к списку."
-        action={<Link className="button button--secondary" to="/complexes">К списку</Link>}
+        action={<Link className="button button--secondary" to="/property/complexes">К списку</Link>}
       />
     )
   }
@@ -299,7 +299,7 @@ export function RealEstateComplexFormPage() {
       <EmptyState
         title="Недостаточно прав"
         description="Создавать и изменять жилые комплексы могут только модераторы."
-        action={<Link className="button button--secondary" to="/complexes">К списку</Link>}
+        action={<Link className="button button--secondary" to="/property/complexes">К списку</Link>}
       />
     )
   }
@@ -323,7 +323,7 @@ export function RealEstateComplexFormPage() {
           <p>Основные сведения, локация, корпуса и доступность метро.</p>
         </div>
         <div className="page-header__actions">
-          <Link className="button button--secondary" to="/complexes">
+          <Link className="button button--secondary" to="/property/complexes">
             Отмена
           </Link>
         </div>
@@ -527,7 +527,7 @@ export function RealEstateComplexFormPage() {
               ? 'Сохраняем…'
               : isEditing ? 'Сохранить изменения' : 'Создать ЖК'}
           </button>
-          <Link className="button button--secondary" to="/complexes">
+          <Link className="button button--secondary" to="/property/complexes">
             Отмена
           </Link>
         </div>

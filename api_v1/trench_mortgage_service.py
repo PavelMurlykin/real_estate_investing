@@ -3,8 +3,8 @@ from decimal import Decimal, ROUND_HALF_UP
 from django.db import transaction
 from django.urls import reverse
 
-from mortgage.views import _build_saved_trench_calculation_data
-from trench_mortgage.views import (
+from trench_mortgage.calculations import (
+    build_saved_trench_calculation_data,
     _calculate_trench_mortgage,
     _parse_trench_inputs,
     _prepare_mortgage_data,
@@ -290,7 +290,7 @@ def serialize_saved_trench_mortgage_list_item(
 
 def build_saved_trench_mortgage_data(calculation):
     """Rebuild the established report payload for detail and export."""
-    return _build_saved_trench_calculation_data(calculation)
+    return build_saved_trench_calculation_data(calculation)
 
 
 def serialize_saved_trench_mortgage_detail(calculation):

@@ -29,7 +29,7 @@ const program: DeveloperMortgageProgram = {
   isActive: true,
   createdAt: '2026-01-10T10:00:00Z',
   updatedAt: '2026-01-11T10:00:00Z',
-  detailUrl: '/developer-programs/9',
+  detailUrl: '/bank/developer-programs/9',
   legacyEditUrl: '/bank/developer-programs/9/edit/',
   legacyCatalogUrl: '/bank/developer-programs/',
 }
@@ -50,9 +50,9 @@ function renderDetail(session?: Session) {
   if (session) client.setQueryData(['session'], session)
   return renderWithProviders(
     <Routes>
-      <Route path="/developer-programs/:developerProgramId" element={<DeveloperMortgageProgramDetailPage />} />
+      <Route path="/bank/developer-programs/:developerProgramId" element={<DeveloperMortgageProgramDetailPage />} />
     </Routes>,
-    { initialRoute: '/developer-programs/9', queryClient: client },
+    { initialRoute: '/bank/developer-programs/9', queryClient: client },
   )
 }
 
@@ -73,7 +73,7 @@ describe('DeveloperMortgageProgramDetailPage', () => {
     renderDetail(manager)
 
     expect(screen.getByRole('link', { name: 'Редактировать' }))
-      .toHaveAttribute('href', '/developer-programs/9/edit')
+      .toHaveAttribute('href', '/bank/developer-programs/9/edit')
     expect(screen.getByRole('button', { name: 'Удалить' })).toBeInTheDocument()
   })
 })

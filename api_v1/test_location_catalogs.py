@@ -1,3 +1,5 @@
+from urllib.parse import parse_qs, urlsplit
+
 """Verify canonical dictionaries, protected identities and geographic tree writes."""
 
 import pytest
@@ -213,8 +215,8 @@ def test_dictionary_permissions_keep_import_separate(client, import_user, filter
 
 
 @pytest.mark.django_db
-def test_csrf_legacy_links_native_forms_and_bounded_queries(client, filtered_catalog, import_user):
-    """Share canonical behavior with fallback pages and translate old edit IDs explicitly."""
+def test_csrf_legacy_links_and_bounded_queries(client, filtered_catalog, import_user):
+    """Keep route and geographic API compatibility with existing catalog bookmarks."""
     location = filtered_catalog['pushkin'][0]
     protected = Client(enforce_csrf_checks=True)
     protected.force_login(catalog_user('moderator'))
@@ -223,22 +225,20 @@ def test_csrf_legacy_links_native_forms_and_bounded_queries(client, filtered_cat
     LegacyLocationMapping.objects.create(model_name='city', legacy_id=legacy.pk, location=location)
     assert client.get(endpoint('localities', legacy.pk), {'legacy': 1}).json()['id'] == location.pk
     assert client.get(endpoint('localities', legacy.pk)).status_code == 404
-    for model, search in [('region', 'Санкт-Петербург'), ('district', 'Пушкинский'), ('locality', 'Пушкин'), ('city', 'Стрельна')]:
+    for model, search, path in (
+        ('region', 'Санкт-Петербург', '/locations/'),
+        ('district', 'Пушкинский', '/locations/districts/'),
+        ('locality', 'Пушкин', '/locations/localities/'),
+        ('city', 'Стрельна', '/locations/cities/'),
+    ):
         response = client.get('/locations/', {'model': model, 'legacy': 1, 'q': search})
-        assert response.status_code == 200, response.content
-        assert search in response.content.decode()
-    saved = client.post(f'/locations/?model=locality&legacy=1&locationId={location.pk}', {
-        'name': location.name, 'typeId': location.location_type_id,
-        'parentId': location.parent_id, 'isActive': True,
-    })
-    assert saved.status_code == 302
-    from django.http import QueryDict
-    from react_frontend.middleware import build_react_frontend_url
-    target = build_react_frontend_url('location:location_catalog', {}, QueryDict(
-        f'model=locality&locationId={location.pk}',
-    ))
-    assert target == f'/app/locations/localities/?editLocationId={location.pk}'
-    assert client.get('/locations/', {'legacy': 1, 'locationId': 'bad'}).status_code == 404
+        assert response.status_code == 302
+        destination = urlsplit(response.url)
+        assert destination.path == path
+        assert parse_qs(destination.query) == {'q': [search]}
+    edit = client.get('/locations/', {'model': 'locality', 'locationId': location.pk})
+    assert edit.status_code == 302
+    assert edit.url == f'/locations/localities/?editLocationId={location.pk}'
     with CaptureQueriesContext(connection) as captured:
         response = client.get(endpoint('localities'), {'pageSize': 100})
     assert response.status_code == 200 and len(captured) <= 5

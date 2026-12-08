@@ -93,7 +93,7 @@ function TrenchCalculationMobileCard({
       </dl>
       <Link
         className="text-link"
-        to={`/mortgage/trench/calculations/${calculation.id}`}
+        to={`/mortgage/trench-calculations/${calculation.id}`}
       >
         Открыть расчёт <span aria-hidden="true">→</span>
       </Link>
@@ -184,8 +184,8 @@ export function SavedTrenchMortgageCalculationListPage() {
           action={(
             <a
               className="button button--primary"
-              href={`/app/login?next=${encodeURIComponent(
-                '/app/mortgage/trench/calculations',
+              href={`/users/login?next=${encodeURIComponent(
+                '/mortgage/trench-calculations',
               )}`}
             >
               Войти
@@ -269,7 +269,7 @@ export function SavedTrenchMortgageCalculationListPage() {
             ? 'По вашему запросу ничего не найдено.'
             : 'Выберите объект, рассчитайте траншевую ипотеку и сохраните результат.'}
           action={searchParameters.get('q') ? null : (
-            <Link className="button button--primary" to="/properties">
+            <Link className="button button--primary" to="/property">
               Выбрать объект
             </Link>
           )}
@@ -341,7 +341,7 @@ export function SavedTrenchMortgageCalculationListPage() {
                     <td>
                       <Link
                         className="row-action"
-                        to={`/mortgage/trench/calculations/${calculation.id}`}
+                        to={`/mortgage/trench-calculations/${calculation.id}`}
                         aria-label={`Открыть расчёт от ${formatDateTime(
                           calculation.createdAt,
                         )}`}

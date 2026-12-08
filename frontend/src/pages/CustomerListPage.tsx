@@ -89,7 +89,7 @@ export function CustomerListPage() {
           action={(
             <a
               className="button button--primary"
-              href={`/app/login?next=${encodeURIComponent('/app/customers')}`}
+              href={`/users/login?next=${encodeURIComponent('/customers')}`}
             >
               Войти
             </a>
@@ -119,7 +119,7 @@ export function CustomerListPage() {
           </p>
         </div>
         <div className="page-header__actions">
-          <Link className="button button--primary" to="/customers/new">
+          <Link className="button button--primary" to="/customers/create">
             Добавить клиента
           </Link>
         </div>
@@ -149,7 +149,7 @@ export function CustomerListPage() {
             ? 'Измените поисковую фразу или сбросьте фильтры.'
             : 'Добавьте первого клиента, чтобы сохранить его запрос и бюджет.'}
           action={searchParameters.get('q') ? null : (
-            <Link className="button button--primary" to="/customers/new">
+            <Link className="button button--primary" to="/customers/create">
               Добавить клиента
             </Link>
           )}

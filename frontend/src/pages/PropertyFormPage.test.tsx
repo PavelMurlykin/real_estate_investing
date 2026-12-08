@@ -135,10 +135,10 @@ function renderCreateForm() {
   const queryClient = createManagerQueryClient()
   return renderWithProviders(
     <Routes>
-      <Route path="/properties/new" element={<PropertyFormPage />} />
-      <Route path="/properties/:propertyId" element={<h1>Объект сохранён</h1>} />
+      <Route path="/property/create" element={<PropertyFormPage />} />
+      <Route path="/property/:propertyId" element={<h1>Объект сохранён</h1>} />
     </Routes>,
-    { initialRoute: '/properties/new', queryClient },
+    { initialRoute: '/property/create', queryClient },
   )
 }
 
@@ -233,9 +233,9 @@ describe('PropertyFormPage', () => {
   it('does not expose the form to users without catalog permissions', () => {
     renderWithProviders(
       <Routes>
-        <Route path="/properties/new" element={<PropertyFormPage />} />
+        <Route path="/property/create" element={<PropertyFormPage />} />
       </Routes>,
-      { initialRoute: '/properties/new' },
+      { initialRoute: '/property/create' },
     )
 
     expect(
@@ -328,10 +328,10 @@ describe('PropertyFormPage', () => {
     mockLocationCatalogs()
     renderWithProviders(
       <Routes>
-        <Route path="/properties/:propertyId/edit" element={<PropertyFormPage />} />
-        <Route path="/properties/:propertyId" element={<h1>Объект сохранён</h1>} />
+        <Route path="/property/:propertyId/update" element={<PropertyFormPage />} />
+        <Route path="/property/:propertyId" element={<h1>Объект сохранён</h1>} />
       </Routes>,
-      { initialRoute: '/properties/12/edit', queryClient },
+      { initialRoute: '/property/12/update', queryClient },
     )
 
     expect(await screen.findByLabelText('Номер квартиры *')).toHaveValue('101')
@@ -358,9 +358,9 @@ describe('PropertyFormPage', () => {
     vi.stubGlobal('fetch', writes)
     mockLocationCatalogs()
     renderWithProviders(<Routes>
-      <Route path="/properties/:propertyId/edit" element={<PropertyFormPage />} />
-      <Route path="/properties/:propertyId" element={<h1>Объект сохранён</h1>} />
-    </Routes>, { initialRoute: '/properties/12/edit', queryClient })
+      <Route path="/property/:propertyId/update" element={<PropertyFormPage />} />
+      <Route path="/property/:propertyId" element={<h1>Объект сохранён</h1>} />
+    </Routes>, { initialRoute: '/property/12/update', queryClient })
     await screen.findByText(/Населённый пункт корпуса ещё не уточнён/)
     expect(screen.getByRole('combobox', { name: 'Населённый пункт' })).toHaveValue('')
     await user.click(screen.getByRole('button', { name: 'Сохранить изменения' }))

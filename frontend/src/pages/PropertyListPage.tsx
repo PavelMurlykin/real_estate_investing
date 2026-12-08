@@ -46,7 +46,7 @@ function PropertyMobileCard({
         <div><dt>Этаж</dt><dd>{property.floor}</dd></div>
       </dl>
       <div className="property-mobile-card__actions">
-        <Link className="text-link" to={`/properties/${property.id}${customerQuery}`}>
+        <Link className="text-link" to={`/property/${property.id}${customerQuery}`}>
           Подробнее <span aria-hidden="true">→</span>
         </Link>
         <Link
@@ -126,7 +126,7 @@ export function PropertyListPage() {
             К карточке клиента
           </Link>
         ) : sessionQuery.data?.capabilities.manageCatalogs ? (
-          <Link className="button button--primary" to="/properties/new">
+          <Link className="button button--primary" to="/property/create">
             Добавить объект
           </Link>
         ) : null}
@@ -188,7 +188,7 @@ export function PropertyListPage() {
                       <div className="row-actions">
                         <Link
                           className="row-action"
-                          to={`/properties/${property.id}${customerQuery}`}
+                          to={`/property/${property.id}${customerQuery}`}
                           aria-label={`Открыть квартиру ${property.apartmentNumber}`}
                         >
                           →

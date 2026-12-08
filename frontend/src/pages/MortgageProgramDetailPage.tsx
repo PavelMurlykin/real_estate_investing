@@ -39,7 +39,7 @@ export function MortgageProgramDetailPage() {
       queryClient.removeQueries({
         queryKey: ['mortgage-program', mortgageProgramIdentifier],
       })
-      navigate('/mortgage-programs')
+      navigate('/bank/mortgage-programs')
     },
   })
   useDocumentTitle(programQuery.data?.name ?? 'Ипотечная программа')
@@ -50,7 +50,7 @@ export function MortgageProgramDetailPage() {
         title="Ипотечная программа не найдена"
         description="Проверьте адрес или вернитесь к списку программ."
         action={(
-          <Link className="button button--secondary" to="/mortgage-programs">
+          <Link className="button button--secondary" to="/bank/mortgage-programs">
             К списку
           </Link>
         )}
@@ -81,14 +81,14 @@ export function MortgageProgramDetailPage() {
           <p>Канонические условия, лимиты по регионам и имена из источников.</p>
         </div>
         <div className="page-header__actions">
-          <Link className="button button--secondary" to="/mortgage-programs">
+          <Link className="button button--secondary" to="/bank/mortgage-programs">
             К списку
           </Link>
           {canManageCatalogs ? (
             <>
               <Link
                 className="button button--secondary"
-                to={`/mortgage-programs/${mortgageProgram.id}/edit`}
+                to={`/bank/mortgage-programs/${mortgageProgram.id}/edit`}
               >
                 Редактировать
               </Link>

@@ -7,10 +7,10 @@ import { TopNavigation } from './TopNavigation'
 
 describe('TopNavigation', () => {
   it.each([
-    ['/properties/3/edit', 'Объекты недвижимости'],
+    ['/property/3/update', 'Объекты недвижимости'],
     ['/mortgage/trench', 'Ипотечный калькулятор'],
     ['/mortgage/calculations/7', 'Ипотечный калькулятор'],
-    ['/mortgage/trench/calculations/8', 'Ипотечный калькулятор'],
+    ['/mortgage/trench-calculations/8', 'Ипотечный калькулятор'],
   ])('marks the parent section on %s', (initialRoute, name) => {
     renderWithProviders(<TopNavigation onOpenSidebar={vi.fn()} theme="system" onCycleTheme={vi.fn()} />, { initialRoute })
     expect(screen.getByRole('link', { name })).toHaveAttribute('aria-current', 'page')
@@ -39,7 +39,7 @@ describe('TopNavigation', () => {
     )
     expect(
       screen.getByRole('link', { name: 'Объекты недвижимости' }),
-    ).toHaveAttribute('href', '/properties')
+    ).toHaveAttribute('href', '/property')
     expect(
       screen.getByRole('link', { name: 'Ипотечный калькулятор' }),
     ).toHaveAttribute('href', '/mortgage')

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createAuthenticatedPage, fixtureManifest, getCsrfToken, isolatedBaseUrl, isolatedWritesEnabled } from './isolated-helpers.mjs'
 
-test('creates apartments in Pushkin and Strelna and edits effective building geography in React and Django', {
+test('creates apartments in Pushkin and Strelna and edits effective building geography through React', {
   skip: isolatedWritesEnabled ? false : 'requires isolated stack', timeout: 120000,
 }, async (context) => {
   const { page, trackCleanup } = await createAuthenticatedPage(context, 'moderator', { width: 1440, height: 1100 })
@@ -31,7 +31,7 @@ test('creates apartments in Pushkin and Strelna and edits effective building geo
     projects.push({ project, locality })
   }
   for (const record of projects) {
-    await page.goto(url('/app/properties/new'))
+    await page.goto(url('/property/create'))
     await page.getByRole('combobox', { name: 'Населённый пункт', exact: true }).fill(record.locality.name)
     await page.getByRole('option', { name: new RegExp(`${record.locality.name} ·`) }).click()
     for (const [label, choice] of [
@@ -64,7 +64,7 @@ test('creates apartments in Pushkin and Strelna and edits effective building geo
   const override = await request.put(url(`/api/v1/complexes/${pushkin.project.id}/locations/`), { headers, data: bindings })
   assert.equal(override.status(), 200, await override.text())
   try {
-    await page.goto(url(`/app/properties/${pushkin.apartment.id}/edit`))
+    await page.goto(url(`/property/${pushkin.apartment.id}/update`))
     const locality = page.getByRole('combobox', { name: 'Населённый пункт', exact: true })
     await locality.waitFor()
     await page.waitForFunction((input) => input.value.includes('Пушкин'), await locality.elementHandle())
@@ -79,29 +79,9 @@ test('creates apartments in Pushkin and Strelna and edits effective building geo
     assert.equal(apartment.propertyCost, pushkin.apartment.propertyCost)
     assert.deepEqual(apartment.images, pushkin.apartment.images)
 
-    await page.goto(url(`/property/${strelna.apartment.id}/update/?legacy=1`))
-    const nativeLocality = page.getByRole('combobox', { name: /^Населённый пункт/ })
-    assert.match(await nativeLocality.inputValue(), /Стрельна/)
-    await page.getByRole('combobox', { name: /^Административный район/ }).click()
-    await page.getByRole('option', { name: 'Не выбрано', exact: true }).click()
-    await nativeLocality.fill('Пушкин')
-    await page.getByRole('option', { name: /г\. Пушкин · Пушкинский/ }).click()
-    await page.getByRole('combobox', { name: /^Жилой комплекс/ }).fill(pushkin.project.name)
-    await page.getByRole('option', { name: pushkin.project.name, exact: true }).click()
-    await page.getByRole('combobox', { name: /^Корпус/ }).fill('1')
-    await page.getByRole('option', { name: '1', exact: true }).click()
-    await page.getByText('Локация квартиры соответствует выбранному корпусу.', { exact: true }).waitFor()
-    const nativeSaved = page.waitForResponse((reply) => reply.request().method() === 'POST' && new URL(reply.url()).pathname === `/property/${strelna.apartment.id}/update/`)
-    await page.getByRole('button', { name: 'Сохранить', exact: true }).click()
-    assert.equal((await nativeSaved).status(), 302)
-    const moved = await read(`/api/v1/properties/${strelna.apartment.id}/`)
-    assert.equal(moved.localityId, pushkin.locality.id)
-    assert.equal(moved.buildingId, pushkin.apartment.buildingId)
-    assert.equal(moved.propertyCost, strelna.apartment.propertyCost)
-    assert.deepEqual(moved.images, strelna.apartment.images)
     for (const width of [1440, 360]) {
       await page.setViewportSize({ width, height: 1000 })
-      await page.goto(url(`/app/properties/${pushkin.apartment.id}/edit`))
+      await page.goto(url(`/property/${pushkin.apartment.id}/update`))
       await page.getByLabel('Номер квартиры *', { exact: true }).waitFor()
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth))
     }

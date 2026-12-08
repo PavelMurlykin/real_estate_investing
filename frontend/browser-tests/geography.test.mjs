@@ -6,7 +6,7 @@ test('finds Pushkin and Strelna and refines complex territory without changing l
   skip: isolatedWritesEnabled ? false : 'requires isolated stack', timeout: 90000,
 }, async (context) => {
   const { page } = await createAuthenticatedPage(context, 'moderator', { width: 1440, height: 1100 })
-  await page.goto(new URL('/app/locations/localities', isolatedBaseUrl).href)
+  await page.goto(new URL('/locations/localities', isolatedBaseUrl).href)
   assert.equal(await page.getByRole('button', { name: 'Обновить данные' }).count(), 0)
   const search = page.getByRole('region', { name: 'Фильтры: Населённые пункты' })
     .getByLabel('Поиск', { exact: true })
@@ -18,7 +18,7 @@ test('finds Pushkin and Strelna and refines complex territory without changing l
   await page.getByRole('cell', { name: 'Петродворцовый район', exact: true }).waitFor()
   const complexPath = `/api/v1/complexes/${fixtureManifest.geographyComplexId}/`
   const original = await page.context().request.get(new URL(complexPath, isolatedBaseUrl).href).then((response) => response.json())
-  await page.goto(new URL(`/app/complexes/${fixtureManifest.geographyComplexId}`, isolatedBaseUrl).href)
+  await page.goto(new URL(`/property/complexes/${fixtureManifest.geographyComplexId}`, isolatedBaseUrl).href)
   const panel = page.getByRole('region', { name: 'Территории ЖК', exact: true })
   const territory = panel.getByRole('combobox', { name: 'Территория 1 *', exact: true })
   await territory.fill('Пушкин')

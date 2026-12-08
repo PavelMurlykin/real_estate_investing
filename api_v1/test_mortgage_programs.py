@@ -125,8 +125,8 @@ def test_mortgage_program_list_is_public_filtered_and_query_efficient(
             'isActive': True,
             'updatedAt': response.json()['results'][0]['updatedAt'],
             'detailUrl': (
-                '/mortgage-programs/'
-                f"{mortgage_program_catalog['family_program'].pk}"
+                '/bank/mortgage-programs/'
+                f"{mortgage_program_catalog['family_program'].pk}/"
             ),
             'legacyEditUrl': (
                 '/bank/?model=mortgage_program&edit='

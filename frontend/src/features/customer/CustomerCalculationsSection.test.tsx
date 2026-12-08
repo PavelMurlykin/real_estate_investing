@@ -100,7 +100,7 @@ describe('CustomerCalculationsSection', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Новый расчёт' })).toHaveAttribute(
       'href',
-      '/properties?customerId=12',
+      '/property?customerId=12',
     )
 
     await user.click(screen.getByRole('checkbox', {

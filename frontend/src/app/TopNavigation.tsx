@@ -75,7 +75,7 @@ export function TopNavigation({
       </NavLink>
 
       <SectionNavigation className="top-navigation" label="Основная навигация" items={[
-        { to: '/properties', label: 'Объекты недвижимости' },
+        { to: '/property', label: 'Объекты недвижимости' },
         { to: '/mortgage', label: 'Ипотечный калькулятор' },
       ]} />
 

@@ -65,11 +65,11 @@ function createManagerQueryClient() {
 function renderCreateForm() {
   return renderWithProviders(
     <Routes>
-      <Route path="/banks/new" element={<BankFormPage />} />
-      <Route path="/banks/:bankId" element={<h1>Банк сохранён</h1>} />
+      <Route path="/bank/banks/create" element={<BankFormPage />} />
+      <Route path="/bank/banks/:bankId" element={<h1>Банк сохранён</h1>} />
     </Routes>,
     {
-      initialRoute: '/banks/new',
+      initialRoute: '/bank/banks/create',
       queryClient: createManagerQueryClient(),
     },
   )
@@ -99,9 +99,9 @@ describe('BankFormPage', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(
       <Routes>
-        <Route path="/banks/new" element={<BankFormPage />} />
+        <Route path="/bank/banks/create" element={<BankFormPage />} />
       </Routes>,
-      { initialRoute: '/banks/new' },
+      { initialRoute: '/bank/banks/create' },
     )
 
     expect(screen.getByRole('heading', {
@@ -109,7 +109,7 @@ describe('BankFormPage', () => {
     })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Войти' })).toHaveAttribute(
       'href',
-      '/app/login?next=%2Fapp%2Fbanks%2Fnew',
+      '/users/login?next=%2Fbank%2Fbanks%2Fcreate',
     )
     expect(fetchMock).not.toHaveBeenCalled()
   })
@@ -174,10 +174,10 @@ describe('BankFormPage', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(
       <Routes>
-        <Route path="/banks/:bankId/edit" element={<BankFormPage />} />
-        <Route path="/banks/:bankId" element={<h1>Банк сохранён</h1>} />
+        <Route path="/bank/banks/:bankId/edit" element={<BankFormPage />} />
+        <Route path="/bank/banks/:bankId" element={<h1>Банк сохранён</h1>} />
       </Routes>,
-      { initialRoute: '/banks/7/edit', queryClient },
+      { initialRoute: '/bank/banks/7/edit', queryClient },
     )
 
     const nameInput = await screen.findByLabelText('Название *')

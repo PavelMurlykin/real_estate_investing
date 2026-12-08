@@ -2,60 +2,15 @@ from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from math import pow
 from types import SimpleNamespace
-
 import openpyxl
 from dateutil.relativedelta import relativedelta
 from django.http import HttpResponse
 from openpyxl.styles import Alignment, Font, NamedStyle
 from openpyxl.utils import get_column_letter
-
-from mortgage.utils import format_currency
 from .models import Trench, TrenchMortgageCalculation
 
+
 MAX_TRENCH_COUNT = 5
-
-
-def _resolve_trench_count(form):
-    """Описание метода _resolve_trench_count.
-
-    Выполняет прикладную операцию текущего модуля.
-
-    Аргументы:
-        form: Входной параметр, влияющий на работу метода.
-
-    Возвращает:
-        Any: Тип результата определяется вызывающим кодом.
-    """
-    raw_count = None
-    if form.is_bound:
-        raw_count = form.data.get('TRENCH_COUNT')
-    elif 'TRENCH_COUNT' in form.initial:
-        raw_count = form.initial.get('TRENCH_COUNT')
-    else:
-        raw_count = form.fields['TRENCH_COUNT'].initial
-
-    try:
-        count = int(raw_count or 1)
-    except (TypeError, ValueError):
-        count = 1
-
-    return max(1, min(MAX_TRENCH_COUNT, count))
-
-
-def _resolve_default_rate(form):
-    """Описание метода _resolve_default_rate.
-
-    Выполняет прикладную операцию текущего модуля.
-
-    Аргументы:
-        form: Входной параметр, влияющий на работу метода.
-
-    Возвращает:
-        Any: Тип результата определяется вызывающим кодом.
-    """
-    if form.is_bound:
-        return str(form.data.get('ANNUAL_RATE', '')).strip()
-    return str(form.initial.get('ANNUAL_RATE', '')).strip()
 
 
 def _build_trench_input_rows(
@@ -693,77 +648,6 @@ def _build_trench_payment_schedule(trenches, mortgage_end_date):
     return payment_schedule
 
 
-def _format_result(calculation):
-    """Описание метода _format_result.
-
-    Выполняет прикладную операцию текущего модуля.
-
-    Аргументы:
-        calculation: Входной параметр, влияющий на работу метода.
-
-    Возвращает:
-        Any: Тип результата определяется вызывающим кодом.
-    """
-    formatted = {
-        'final_property_cost': format_currency(
-            calculation['final_property_cost']
-        ),
-        'initial_payment': format_currency(calculation['initial_payment']),
-        'initial_payment_date': calculation['initial_payment_date'].strftime(
-            '%d.%m.%Y'
-        ),
-        'total_loan_amount': format_currency(calculation['total_loan_amount']),
-        'total_overpayment': format_currency(calculation['total_overpayment']),
-        'trenches': [],
-    }
-
-    for trench in calculation['trenches']:
-        formatted['trenches'].append(
-            {
-                'number': trench['number'],
-                'date': trench['date'].strftime('%d.%m.%Y'),
-                'percent': '{:.2f}'.format(trench['percent']),
-                'amount': format_currency(trench['amount']),
-                'annual_rate': '{:.2f}'.format(trench['annual_rate']),
-                'monthly_payment': format_currency(trench['monthly_payment']),
-                'payments_count': trench['payments_count'],
-                'remaining_debt': format_currency(trench['remaining_debt']),
-                'overpayment': format_currency(trench['overpayment']),
-            }
-        )
-
-    return formatted
-
-
-def _format_payment_schedule(payment_schedule):
-    """Описание метода _format_payment_schedule.
-
-    Выполняет прикладную операцию текущего модуля.
-
-    Аргументы:
-        payment_schedule: Входной параметр, влияющий на работу метода.
-
-    Возвращает:
-        Any: Тип результата определяется вызывающим кодом.
-    """
-    formatted_schedule = []
-    for payment in payment_schedule:
-        formatted_schedule.append(
-            {
-                'payment_number': payment['payment_number'],
-                'payment_date': payment['payment_date'].strftime('%d.%m.%Y'),
-                'payment_amount': format_currency(payment['payment_amount']),
-                'interest_amount': format_currency(payment['interest_amount']),
-                'principal_amount': format_currency(
-                    payment['principal_amount']
-                ),
-                'remaining_debt': format_currency(payment['remaining_debt']),
-            }
-        )
-
-    return formatted_schedule
-
-
 def _save_trench_calculation(calculation, user=None):
     """Описание метода _save_trench_calculation.
 
@@ -1061,3 +945,60 @@ def _export_trench_excel(calculation):
 
     wb.save(response)
     return response
+
+
+def build_saved_trench_calculation_data(calculation):
+    """Build an export/report payload from a saved trench calculation."""
+    trenches = []
+    previous_monthly_payment = 0.0
+    mortgage_end_date = calculation.initial_payment_date + relativedelta(
+        months=calculation.mortgage_term
+    )
+    for trench in calculation.trenches.all():
+        monthly_payment = float(trench.monthly_payment)
+        trench_monthly_payment = monthly_payment - previous_monthly_payment
+        previous_monthly_payment = monthly_payment
+        months_remaining = _calculate_months_remaining(
+            trench.trench_date, mortgage_end_date
+        )
+        overpayment = _calculate_trench_overpayment(
+            trench_monthly_payment,
+            float(trench.trench_amount),
+            months_remaining,
+        )
+        trenches.append(
+            {
+                'number': trench.trench_number,
+                'date': trench.trench_date,
+                'percent': float(trench.trench_percent),
+                'amount': float(trench.trench_amount),
+                'annual_rate': float(trench.annual_rate),
+                'trench_monthly_payment': trench_monthly_payment,
+                'monthly_payment': monthly_payment,
+                'payments_count': trench.payments_count,
+                'remaining_debt': float(trench.remaining_debt),
+                'overpayment': overpayment,
+            }
+        )
+
+    return {
+        'property_obj': calculation.property,
+        'property_cost': float(calculation.final_property_cost),
+        'base_property_cost': float(calculation.base_property_cost),
+        'discount_markup_type': calculation.discount_markup_type,
+        'discount_markup_value': float(calculation.discount_markup_value),
+        'final_property_cost': float(calculation.final_property_cost),
+        'initial_payment_percent': float(calculation.initial_payment_percent),
+        'initial_payment': float(calculation.initial_payment_amount),
+        'initial_payment_date': calculation.initial_payment_date,
+        'mortgage_term': calculation.mortgage_term,
+        'mortgage_end_date': mortgage_end_date,
+        'annual_rate': float(calculation.annual_rate),
+        'trench_count': calculation.trench_count,
+        'total_loan_amount': float(calculation.total_loan_amount),
+        'total_overpayment': float(calculation.total_overpayment),
+        'trenches': trenches,
+        'payment_schedule': _build_trench_payment_schedule(
+            trenches, mortgage_end_date
+        ),
+    }

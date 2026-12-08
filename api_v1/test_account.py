@@ -391,8 +391,7 @@ def test_password_reset_request_sends_react_link_without_enumerating_users(
         'requested': True
     }
     assert len(mail.outbox) == 1
-    assert '/app/password/reset/' in mail.outbox[0].body
-    assert '/users/password/reset/' not in mail.outbox[0].body
+    assert '/users/password/reset/' in mail.outbox[0].body
 
 
 @pytest.mark.django_db

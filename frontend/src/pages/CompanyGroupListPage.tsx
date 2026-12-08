@@ -104,7 +104,7 @@ export function CompanyGroupListPage() {
         </div>
         {canManageCatalogs ? (
           <div className="page-header__actions">
-            <Link className="button button--primary" to="/company-groups/new">
+            <Link className="button button--primary" to="/property/company-groups/create">
               Добавить группу
             </Link>
           </div>
@@ -137,7 +137,7 @@ export function CompanyGroupListPage() {
             ? 'Измените название или сбросьте фильтр.'
             : 'Добавьте первую группу, чтобы привязать к ней застройщиков.'}
           action={searchParameters.get('q') ? null : canManageCatalogs ? (
-            <Link className="button button--primary" to="/company-groups/new">
+            <Link className="button button--primary" to="/property/company-groups/create">
               Добавить группу
             </Link>
           ) : undefined}
@@ -170,7 +170,7 @@ export function CompanyGroupListPage() {
                         <div className="row-actions">
                           <Link
                             className="row-action"
-                            to={`/company-groups/${companyGroup.id}/edit`}
+                            to={`/property/company-groups/${companyGroup.id}/update`}
                             aria-label={`Редактировать: ${companyGroup.name}`}
                           >
                             ✎
@@ -216,7 +216,7 @@ export function CompanyGroupListPage() {
                   <div className="property-mobile-card__actions">
                     <Link
                       className="text-link"
-                      to={`/company-groups/${companyGroup.id}/edit`}
+                      to={`/property/company-groups/${companyGroup.id}/update`}
                     >
                       Редактировать
                     </Link>

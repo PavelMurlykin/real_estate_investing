@@ -36,7 +36,7 @@ export function BankDetailPage() {
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['banks'] })
       queryClient.removeQueries({ queryKey: ['bank', bankIdentifier] })
-      navigate('/banks')
+      navigate('/bank')
     },
   })
   useDocumentTitle(bankQuery.data?.name ?? 'Карточка банка')
@@ -47,7 +47,7 @@ export function BankDetailPage() {
         title="Банк не найден"
         description="Проверьте адрес или вернитесь к списку банков."
         action={(
-          <Link className="button button--secondary" to="/banks">
+          <Link className="button button--secondary" to="/bank">
             К списку
           </Link>
         )}
@@ -81,14 +81,14 @@ export function BankDetailPage() {
           </p>
         </div>
         <div className="page-header__actions">
-          <Link className="button button--secondary" to="/banks">
+          <Link className="button button--secondary" to="/bank">
             К списку
           </Link>
           {canManageCatalogs ? (
             <>
               <Link
                 className="button button--secondary"
-                to={`/banks/${bank.id}/edit`}
+                to={`/bank/banks/${bank.id}/edit`}
               >
                 Редактировать
               </Link>

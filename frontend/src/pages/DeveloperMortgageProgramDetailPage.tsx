@@ -40,7 +40,7 @@ export function DeveloperMortgageProgramDetailPage() {
       queryClient.removeQueries({
         queryKey: ['developer-mortgage-program', identifier],
       })
-      navigate('/developer-programs')
+      navigate('/bank/developer-programs')
     },
   })
   useDocumentTitle(
@@ -54,7 +54,7 @@ export function DeveloperMortgageProgramDetailPage() {
       <EmptyState
         title="Программа застройщика не найдена"
         description="Проверьте адрес или вернитесь к списку."
-        action={<Link className="button button--secondary" to="/developer-programs">К списку</Link>}
+        action={<Link className="button button--secondary" to="/bank/developer-programs">К списку</Link>}
       />
     )
   }
@@ -79,10 +79,10 @@ export function DeveloperMortgageProgramDetailPage() {
           <p>{program.mortgageProgramName} · {program.bankName}</p>
         </div>
         <div className="page-header__actions">
-          <Link className="button button--secondary" to="/developer-programs">К списку</Link>
+          <Link className="button button--secondary" to="/bank/developer-programs">К списку</Link>
           {canManage ? (
             <>
-              <Link className="button button--secondary" to={`/developer-programs/${program.id}/edit`}>
+              <Link className="button button--secondary" to={`/bank/developer-programs/${program.id}/edit`}>
                 Редактировать
               </Link>
               <button

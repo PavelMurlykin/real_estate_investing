@@ -168,7 +168,7 @@ export function SavedMortgageCalculationListPage() {
           action={(
             <a
               className="button button--primary"
-              href={`/app/login?next=${encodeURIComponent('/app/mortgage/calculations')}`}
+              href={`/users/login?next=${encodeURIComponent('/mortgage/calculations')}`}
             >
               Войти
             </a>
@@ -249,7 +249,7 @@ export function SavedMortgageCalculationListPage() {
             ? 'По вашему запросу ничего не найдено.'
             : 'Выберите объект, рассчитайте ипотеку и сохраните результат.'}
           action={searchParameters.get('q') ? null : (
-            <Link className="button button--primary" to="/properties">
+            <Link className="button button--primary" to="/property">
               Выбрать объект
             </Link>
           )}

@@ -18,7 +18,7 @@ test('catalog fits the desktop content and scrolls inside the table on mobile', 
     await route.fulfill({ response, json: payload })
   })
 
-  await page.goto(new URL('/app/properties', baseUrl).href)
+  await page.goto(new URL('/property', baseUrl).href)
   const region = page.getByRole('region', { name: 'Прокрутка: Список объектов недвижимости' })
   const table = region.getByRole('table')
   await table.getByText('Жилой комплекс на Большой Приморской набережной').waitFor()
@@ -46,7 +46,7 @@ test('catalog fits the desktop content and scrolls inside the table on mobile', 
 })
 
 test('catalog searches while typing and sorts the full server selection by header', async (context) => {
-  const page = await openPage(context, { width: 1440, height: 1000 }, '/app/properties')
+  const page = await openPage(context, { width: 1440, height: 1000 }, '/property')
   const table = page.getByRole('table', { name: 'Список объектов недвижимости' })
   const apartment = (await table.locator('tbody tr').first().locator('td').nth(4).textContent()).trim()
   const loaded = page.waitForResponse((response) => {
@@ -74,7 +74,7 @@ test('nested bank table remains searchable and sortable at 360px', async (contex
   const banks = await response.json()
   const bank = banks.results.find((candidate) => candidate.programCount > 0)
   assert.ok(bank, 'Acceptance fixture must contain a bank with programs')
-  await page.goto(new URL(`/app/banks/${bank.id}`, baseUrl).href)
+  await page.goto(new URL(`/bank/banks/${bank.id}`, baseUrl).href)
   const table = page.getByRole('table', { name: `Ипотечные программы банка ${bank.name}` })
   await table.waitFor({ state: 'visible' })
   const name = (await table.locator('tbody tr td').first().textContent()).trim()
@@ -87,7 +87,7 @@ test('nested bank table remains searchable and sortable at 360px', async (contex
 
 for (const type of ['market', 'trench']) {
   test(`${type} schedule searches beyond its twelve-row preview and sorts all payments`, async (context) => {
-    const page = await openPage(context, { width: 1280, height: 1000 }, type === 'market' ? '/app/mortgage' : '/app/mortgage/trench')
+    const page = await openPage(context, { width: 1280, height: 1000 }, type === 'market' ? '/mortgage' : '/mortgage/trench')
     const path = type === 'market' ? '/api/v1/mortgage/calculate/' : '/api/v1/mortgage/trench/calculate/'
     // Calculation is a side-effect-free POST; all other API writes remain blocked.
     await page.route(`**${path}`, (route) => route.continue())

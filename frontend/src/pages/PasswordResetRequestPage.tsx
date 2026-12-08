@@ -120,9 +120,9 @@ export function PasswordResetRequestPage() {
         </form>
 
         <div className="auth-card__links">
-          <Link to="/login">Вернуться ко входу</Link>
+          <Link to="/users/login">Вернуться ко входу</Link>
           {sessionQuery.data?.isAuthenticated ? (
-            <Link to="/password/change">Изменить пароль по текущему</Link>
+            <Link to="/users/password/change">Изменить пароль по текущему</Link>
           ) : null}
         </div>
       </section>

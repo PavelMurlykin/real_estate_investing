@@ -62,7 +62,7 @@ const program: DeveloperMortgageProgram = {
   isActive: true,
   createdAt: '2026-01-10T10:00:00Z',
   updatedAt: '2026-01-11T10:00:00Z',
-  detailUrl: '/developer-programs/9',
+  detailUrl: '/bank/developer-programs/9',
   legacyEditUrl: '/bank/developer-programs/9/edit/',
   legacyCatalogUrl: '/bank/developer-programs/',
 }
@@ -78,10 +78,10 @@ function managerClient() {
 function renderCreate() {
   return renderWithProviders(
     <Routes>
-      <Route path="/developer-programs/new" element={<DeveloperMortgageProgramFormPage />} />
-      <Route path="/developer-programs/:developerProgramId" element={<h1>Программа сохранена</h1>} />
+      <Route path="/bank/developer-programs/create" element={<DeveloperMortgageProgramFormPage />} />
+      <Route path="/bank/developer-programs/:developerProgramId" element={<h1>Программа сохранена</h1>} />
     </Routes>,
-    { initialRoute: '/developer-programs/new', queryClient: managerClient() },
+    { initialRoute: '/bank/developer-programs/create', queryClient: managerClient() },
   )
 }
 
@@ -98,8 +98,8 @@ describe('DeveloperMortgageProgramFormPage', () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(<Routes>
-      <Route path="/developer-programs/:developerProgramId/edit" element={<DeveloperMortgageProgramFormPage />} />
-    </Routes>, { initialRoute: '/developer-programs/9/edit', queryClient: client })
+      <Route path="/bank/developer-programs/:developerProgramId/edit" element={<DeveloperMortgageProgramFormPage />} />
+    </Routes>, { initialRoute: '/bank/developer-programs/9/edit', queryClient: client })
     expect(await screen.findByLabelText('Жилой комплекс')).toHaveValue('ЖК Речной (Север Девелопмент)')
     await chooseOption(user, 'Группа компаний *', 'Группа Север')
     expect(screen.getByLabelText('Жилой комплекс')).toHaveValue('ЖК Речной (Север Девелопмент)')
@@ -120,9 +120,9 @@ describe('DeveloperMortgageProgramFormPage', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(
       <Routes>
-        <Route path="/developer-programs/new" element={<DeveloperMortgageProgramFormPage />} />
+        <Route path="/bank/developer-programs/create" element={<DeveloperMortgageProgramFormPage />} />
       </Routes>,
-      { initialRoute: '/developer-programs/new' },
+      { initialRoute: '/bank/developer-programs/create' },
     )
 
     expect(screen.getByRole('heading', {
@@ -187,10 +187,10 @@ describe('DeveloperMortgageProgramFormPage', () => {
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(
       <Routes>
-        <Route path="/developer-programs/:developerProgramId/edit" element={<DeveloperMortgageProgramFormPage />} />
-        <Route path="/developer-programs/:developerProgramId" element={<h1>Программа сохранена</h1>} />
+        <Route path="/bank/developer-programs/:developerProgramId/edit" element={<DeveloperMortgageProgramFormPage />} />
+        <Route path="/bank/developer-programs/:developerProgramId" element={<h1>Программа сохранена</h1>} />
       </Routes>,
-      { initialRoute: '/developer-programs/9/edit', queryClient: client },
+      { initialRoute: '/bank/developer-programs/9/edit', queryClient: client },
     )
 
     expect(await screen.findByLabelText('Жилой комплекс')).toHaveValue('ЖК Речной (Север Девелопмент)')

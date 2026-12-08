@@ -4,7 +4,7 @@ import {
   createAuthenticatedPage, fixtureManifest, getCsrfToken, isolatedBaseUrl, isolatedWritesEnabled,
 } from './isolated-helpers.mjs'
 
-test('catalogs sort and filter Pushkin and Strelna consistently in React and Django', {
+test('catalogs sort and filter Pushkin and Strelna consistently on the original page URLs', {
   skip: isolatedWritesEnabled ? false : 'requires isolated stack', timeout: 180000,
 }, async (context) => {
   const { page, trackCleanup } = await createAuthenticatedPage(context, 'moderator', { width: 1440, height: 1100 })
@@ -44,8 +44,8 @@ test('catalogs sort and filter Pushkin and Strelna consistently in React and Dja
   }
   const [pushkin, strelna] = records
   const catalogs = [
-    { api: '/api/v1/complexes/', react: '/app/complexes', native: '/property/complexes/', key: 'project' },
-    { api: '/api/v1/properties/', react: '/app/properties', native: '/property/', key: 'apartment' },
+    { api: '/api/v1/complexes/', react: '/property/complexes', key: 'project' },
+    { api: '/api/v1/properties/', react: '/property', key: 'apartment' },
   ]
   for (const catalog of catalogs) {
     await page.goto(url(`${catalog.react}?search=${encodeURIComponent(marker)}&ordering=city&pageSize=1`))
@@ -76,25 +76,17 @@ test('catalogs sort and filter Pushkin and Strelna consistently in React and Dja
     assert.equal(selected.totalCount, 1)
     assert.equal(selected.results[0].id, pushkin[catalog.key].id)
 
-    await page.goto(url(`${catalog.native}?legacy=1&filter_city=999999&search=${encodeURIComponent(marker)}&sort_by=city`))
-    await page.getByRole('combobox', { name: 'Населённый пункт', exact: true }).waitFor()
-    const nativeFiltered = page.waitForResponse((response) => {
+    await page.goto(url(`${catalog.react}/?filter_city=999999&search=${encodeURIComponent(marker)}&sort_by=city`))
+    assert.equal(new URL(page.url()).searchParams.get(catalog.key === 'apartment' ? 'city' : 'cityId'), '999999')
+    const strelnaFiltered = page.waitForResponse((response) => {
       const target = new URL(response.url())
-      return target.pathname === catalog.native && target.searchParams.get('localityId') === String(strelna.location.id)
+      return target.pathname === catalog.api && target.searchParams.get('localityId') === String(strelna.location.id)
     })
     await page.getByRole('combobox', { name: 'Населённый пункт', exact: true }).fill('Стрельна')
     await page.getByRole('option', { name: /п\. Стрельна · Петродворцовый/ }).click()
-    const nativeResponse = await nativeFiltered
-    assert.equal(nativeResponse.status(), 200)
-    assert.equal(new URL(nativeResponse.url()).searchParams.get('filter_city'), '')
+    assert.equal((await strelnaFiltered).status(), 200)
     await page.locator('tbody').getByText(strelna.project.name, { exact: true }).waitFor()
     assert.equal(await page.locator('tbody').getByText(pushkin.project.name, { exact: true }).count(), 0)
-    assert.match(await page.locator('tbody').innerText(), /Петродворцовый район/)
-    assert.equal(new URL(page.url()).searchParams.get('legacy'), '1')
-    if (catalog.key === 'apartment') {
-      await page.getByRole('combobox', { name: 'ЖК', exact: true }).fill(strelna.project.name)
-      await page.getByRole('option', { name: new RegExp(strelna.project.name) }).waitFor()
-    }
   }
   const bindingUrl = `/api/v1/complexes/${pushkin.project.id}/locations/`
   const bindings = { locations: [

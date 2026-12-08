@@ -11,15 +11,15 @@ function passwordResetTokenRoutes() {
   return (
     <Routes>
       <Route
-        path="/password/reset/:userIdentifier/:token"
+        path="/users/password/reset/:userIdentifier/:token"
         element={<PasswordResetTokenPage />}
       />
       <Route
-        path="/password/reset/confirm"
+        path="/users/password/reset/confirm"
         element={<h1>Форма нового пароля</h1>}
       />
       <Route
-        path="/password/reset"
+        path="/users/password/reset"
         element={<h1>Запрос новой ссылки</h1>}
       />
     </Routes>
@@ -39,7 +39,7 @@ describe('PasswordResetTokenPage', () => {
       return Response.json({ valid: true })
     })
     vi.stubGlobal('fetch', fetchMock)
-    renderWithProviders(passwordResetTokenRoutes(), { initialRoute: '/password/reset/encoded-user/safe-token' })
+    renderWithProviders(passwordResetTokenRoutes(), { initialRoute: '/users/password/reset/encoded-user/safe-token' })
     const retry = await screen.findByRole('button', { name: 'Повторить' })
     expect(screen.getByRole('heading', { name: 'Не удалось проверить ссылку' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Ссылка не работает' })).not.toBeInTheDocument()
@@ -55,7 +55,7 @@ describe('PasswordResetTokenPage', () => {
     ))
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(passwordResetTokenRoutes(), {
-      initialRoute: '/password/reset/encoded-user/safe-token',
+      initialRoute: '/users/password/reset/encoded-user/safe-token',
     })
 
     expect(await screen.findByRole('heading', {
@@ -87,7 +87,7 @@ describe('PasswordResetTokenPage', () => {
       { status: 400, headers: { 'Content-Type': 'application/json' } },
     )))
     renderWithProviders(passwordResetTokenRoutes(), {
-      initialRoute: '/password/reset/encoded-user/expired-token',
+      initialRoute: '/users/password/reset/encoded-user/expired-token',
     })
 
     expect(await screen.findByRole('heading', {
@@ -97,7 +97,7 @@ describe('PasswordResetTokenPage', () => {
       'Ссылка для восстановления недействительна или устарела.',
     )
     expect(screen.getByRole('link', { name: 'Запросить новую ссылку' }))
-      .toHaveAttribute('href', '/password/reset')
+      .toHaveAttribute('href', '/users/password/reset')
     expect(screen.queryByRole('link', { name: 'Прежняя версия восстановления' })).not.toBeInTheDocument()
   })
 })

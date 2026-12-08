@@ -27,8 +27,8 @@ const authenticatedSession: Session = {
 function registrationRoutes() {
   return (
     <Routes>
-      <Route path="/register" element={<RegistrationPage />} />
-      <Route path="/login" element={<h1>Вход после регистрации</h1>} />
+      <Route path="/users/register" element={<RegistrationPage />} />
+      <Route path="/users/login" element={<h1>Вход после регистрации</h1>} />
       <Route path="/" element={<h1>Главная</h1>} />
     </Routes>
   )
@@ -45,7 +45,7 @@ async function fillRequiredFields(user: ReturnType<typeof userEvent.setup>) {
 
 describe('RegistrationPage', () => {
   it('renders accessible account fields with React login navigation', () => {
-    renderWithProviders(registrationRoutes(), { initialRoute: '/register' })
+    renderWithProviders(registrationRoutes(), { initialRoute: '/users/register' })
 
     expect(screen.getByRole('heading', { name: 'Регистрация' }))
       .toBeInTheDocument()
@@ -59,14 +59,14 @@ describe('RegistrationPage', () => {
     )
     expect(screen.queryByRole('link', { name: 'Прежняя версия регистрации' })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Войти' }))
-      .toHaveAttribute('href', '/login')
+      .toHaveAttribute('href', '/users/login')
   })
 
   it('shows a field error when password confirmation does not match', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
-    renderWithProviders(registrationRoutes(), { initialRoute: '/register' })
+    renderWithProviders(registrationRoutes(), { initialRoute: '/users/register' })
 
     await fillRequiredFields(user)
     await user.clear(screen.getByLabelText('Подтверждение пароля'))
@@ -85,7 +85,7 @@ describe('RegistrationPage', () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
-    renderWithProviders(registrationRoutes(), { initialRoute: '/register' })
+    renderWithProviders(registrationRoutes(), { initialRoute: '/users/register' })
 
     await fillRequiredFields(user)
     await user.click(screen.getByLabelText('Я агент недвижимости'))
@@ -105,7 +105,7 @@ describe('RegistrationPage', () => {
       { status: 201, headers: { 'Content-Type': 'application/json' } },
     ))
     vi.stubGlobal('fetch', fetchMock)
-    renderWithProviders(registrationRoutes(), { initialRoute: '/register' })
+    renderWithProviders(registrationRoutes(), { initialRoute: '/users/register' })
 
     await fillRequiredFields(user)
     await user.click(screen.getByRole('button', {
@@ -142,7 +142,7 @@ describe('RegistrationPage', () => {
       }),
       { status: 400, headers: { 'Content-Type': 'application/json' } },
     )))
-    renderWithProviders(registrationRoutes(), { initialRoute: '/register' })
+    renderWithProviders(registrationRoutes(), { initialRoute: '/users/register' })
 
     await fillRequiredFields(user)
     await user.click(screen.getByRole('button', {
@@ -160,7 +160,7 @@ describe('RegistrationPage', () => {
     queryClient.setQueryData(['session'], authenticatedSession)
 
     renderWithProviders(registrationRoutes(), {
-      initialRoute: '/register',
+      initialRoute: '/users/register',
       queryClient,
     })
 

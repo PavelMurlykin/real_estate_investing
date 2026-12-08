@@ -333,7 +333,7 @@ function MetroLineLabel({ name, color }: { name: string; color?: string | null }
 }
 
 export function LocationDictionaryPage() {
-  const { dictionaryKey } = useParams()
+  const { dictionaryKey = 'regions' } = useParams()
   if (dictionaryKey === 'regions' || dictionaryKey === 'districts' || dictionaryKey === 'cities' || dictionaryKey === 'localities') {
     return <CanonicalLocationDictionaryPage key={dictionaryKey} dictionaryKey={dictionaryKey === 'cities' ? 'localities' : dictionaryKey} />
   }

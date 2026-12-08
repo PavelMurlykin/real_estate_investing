@@ -7,7 +7,10 @@ export async function assertTableStyles(page) {
       if (!table.getBoundingClientRect().height) continue
       const name = table.caption?.textContent.trim() ?? 'Таблица'
       const region = table.parentElement
-      const horizontalPadding = table.classList.contains('property-catalog-table') ? '8px' : '16px'
+      const compactLocationTable = table.classList.contains('location-catalog-table')
+        && matchMedia('(max-width: 720px)').matches
+      const horizontalPadding = compactLocationTable ? '6.4px'
+        : table.classList.contains('property-catalog-table') ? '8px' : '16px'
       if (!region.classList.contains('table-scroll-area') || region.getAttribute('tabindex') !== '0' || !region.getAttribute('aria-label')) failures.push(name + ': inaccessible scrolling')
       for (const heading of table.querySelectorAll('thead th')) {
         const style = getComputedStyle(heading)

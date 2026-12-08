@@ -132,12 +132,12 @@ describe('DeveloperListPage', () => {
     })
 
     expect(screen.getByRole('link', { name: 'Добавить застройщика' }))
-      .toHaveAttribute('href', '/developers/new')
+      .toHaveAttribute('href', '/property/developers/create')
     expect(
       screen.getByRole('link', {
         name: 'Редактировать: Северный девелопер',
       }),
-    ).toHaveAttribute('href', '/developers/7/edit')
+    ).toHaveAttribute('href', '/property/developers/7/update')
     expect(screen.queryByRole('heading', { name: 'Импорт реестра ЕРЗ' }))
       .not.toBeInTheDocument()
   })

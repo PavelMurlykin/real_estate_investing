@@ -138,8 +138,8 @@ def test_developer_program_list_is_public_filtered_and_query_efficient(
     assert row['mortgageProgramName'] == 'Семейная ипотека'
     assert row['interestRate'] == '4.30'
     assert row['detailUrl'] == (
-        '/developer-programs/'
-        f"{developer_program_catalog['developer_program'].pk}"
+        '/bank/developer-programs/'
+        f"{developer_program_catalog['developer_program'].pk}/"
     )
 
 

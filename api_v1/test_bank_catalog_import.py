@@ -159,23 +159,3 @@ def test_prepared_catalog_imports_and_can_be_reused(administrator):
         assert response.json() == {'created': 0, 'updated': 0, 'unchanged': size}
     assert Bank.objects.exclude(logo_url='').count() == 30
     assert BankProgram.objects.count() == len(catalog['offers'])
-
-
-@pytest.mark.django_db
-def test_legacy_program_tab_imports_catalog(administrator, catalog):
-    """Keep the Django upload on the selected tab with its success message."""
-    catalog_url = reverse('bank:catalog')
-    bank_tab = administrator.get(f'{catalog_url}?model=bank&legacy=1')
-    programs_tab = administrator.get(f'{catalog_url}?model=mortgage_program&legacy=1')
-    assert 'Импорт банков' in bank_tab.content.decode()
-    assert 'Импорт ипотечных программ' in programs_tab.content.decode()
-
-    Bank.objects.create(name='Тестовый банк')
-    response = administrator.post(catalog_url, {
-        'action': 'import_catalog',
-        'model': 'mortgage_program',
-        'file': SimpleUploadedFile('catalog.json', json.dumps(catalog).encode()),
-    }, follow=True)
-    assert response.status_code == 200
-    assert 'Импорт завершён.' in response.content.decode()
-    assert BankProgram.objects.count() == 1

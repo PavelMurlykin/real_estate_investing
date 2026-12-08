@@ -228,7 +228,7 @@ function ProfileForm({ profile }: { profile: UserProfile }) {
         >
           {profileMutation.isPending ? 'Сохраняем…' : 'Сохранить профиль'}
         </button>
-        <Link className="button button--secondary" to="/password/change">
+        <Link className="button button--secondary" to="/users/password/change">
           Сменить пароль
         </Link>
       </div>
@@ -249,7 +249,7 @@ export function ProfilePage() {
     return <ErrorState isRetrying={sessionQuery.isFetching} onRetry={() => sessionQuery.refetch()} />
   }
   if (!sessionQuery.data?.isAuthenticated) {
-    return <Navigate replace to="/login?next=%2Fapp%2Fprofile" />
+    return <Navigate replace to="/users/login?next=%2Fusers%2Fprofile%2Fedit" />
   }
   if (profileQuery.isLoading) return <PageLoadingState />
   if (profileQuery.isError || !profileQuery.data) {

@@ -42,7 +42,7 @@ const bankDirectory: BankListResponse = {
       minimumInterestRate: '5.90',
       isActive: true,
       updatedAt: '2026-01-11T10:00:00Z',
-      detailUrl: '/banks/7',
+      detailUrl: '/bank/banks/7',
       legacyDetailUrl: '/bank/banks/7/',
     },
   ],
@@ -85,7 +85,7 @@ describe('BankListPage', () => {
     renderWithProviders(<BankListPage />, { queryClient: createDirectoryQueryClient() })
     const table = within(screen.getByRole('table'))
     await user.click(table.getByLabelText('Ипотечные программы — Северный банк'))
-    expect(table.getByRole('link', { name: 'Семейная ипотека' })).toHaveAttribute('href', '/mortgage-programs/9')
+    expect(table.getByRole('link', { name: 'Семейная ипотека' })).toHaveAttribute('href', '/bank/mortgage-programs/9')
     expect(table.getByText('от 5,9% · взнос от 20,1% · до 30 лет')).toBeVisible()
   })
 
@@ -102,7 +102,7 @@ describe('BankListPage', () => {
     expect(screen.getAllByText('от 5,9%')).toHaveLength(1)
     expect(
       screen.getAllByRole('link', { name: 'Северный банк' })[0],
-    ).toHaveAttribute('href', '/banks/7')
+    ).toHaveAttribute('href', '/bank/banks/7')
     expect(screen.queryByRole('link', { name: 'Добавить банк' }))
       .not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Прежняя версия' })).not.toBeInTheDocument()
@@ -115,7 +115,7 @@ describe('BankListPage', () => {
     const fetchMock = vi.fn(async () => Response.json(bankDirectory))
     vi.stubGlobal('fetch', fetchMock)
     renderWithProviders(<BankListPage />, {
-      initialRoute: '/banks?status=inactive',
+      initialRoute: '/bank?status=inactive',
       queryClient: createDirectoryQueryClient(),
     })
 
@@ -141,9 +141,9 @@ describe('BankListPage', () => {
     })
 
     expect(screen.getByRole('link', { name: 'Добавить банк' }))
-      .toHaveAttribute('href', '/banks/new')
+      .toHaveAttribute('href', '/bank/banks/create')
     expect(screen.getByRole('link', { name: 'Редактировать: Северный банк' }))
-      .toHaveAttribute('href', '/banks/7/edit')
+      .toHaveAttribute('href', '/bank/banks/7/edit')
   })
 
   it('explains a protected developer-program link on delete', async () => {
