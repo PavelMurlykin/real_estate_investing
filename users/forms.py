@@ -1,15 +1,49 @@
+import logging
+
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import (
     AuthenticationForm,
+    PasswordResetForm,
     UserChangeForm,
     UserCreationForm,
 )
 from django.core.exceptions import ValidationError
+from django.core.mail import EmailMessage
+from django.urls import reverse
 
 from .utils import normalize_phone_number
 
 User = get_user_model()
+logger = logging.getLogger(__name__)
+
+
+class ApplicationPasswordResetForm(PasswordResetForm):
+    """Use Django's reset tokens with the application's plain-text email."""
+
+    def send_mail(
+        self, subject_template_name, email_template_name, context,
+        from_email, to_email, html_email_template_name=None,
+    ):
+        """Send the reset URL for the React password flow."""
+        reset_path = reverse('users:password_reset_confirm', kwargs={
+            'uidb64': context['uid'], 'token': context['token'],
+        })
+        protocol, domain = context['protocol'], context['domain']
+        reset_url = f'{protocol}://{domain}{reset_path}'
+        site_name = context['site_name']
+        body = (
+            'Вы получили это письмо, потому что был запрошен сброс пароля '
+            f'для аккаунта на сайте {site_name}.\n\n'
+            f'Перейдите по ссылке, чтобы задать новый пароль:\n{reset_url}\n\n'
+            'Если вы не запрашивали смену пароля, просто проигнорируйте это письмо.\n'
+        )
+        subject = ''.join(f'Сброс пароля на {site_name}'.splitlines())
+        message = EmailMessage(subject, body, from_email, [to_email])
+        try:
+            message.send()
+        except Exception:
+            logger.exception('Failed to send password reset email to user %s', context['user'].pk)
 
 
 class UserRegistrationForm(UserCreationForm):
@@ -35,46 +69,6 @@ class UserRegistrationForm(UserCreationForm):
             'is_real_estate_agent',
             'agency_name',
         )
-
-    def __init__(self, *args, **kwargs):
-        """Описание метода __init__.
-
-        Инициализирует экземпляр класса и подготавливает его внутреннее
-        состояние.
-
-        Аргументы:
-            *args: Входной параметр, влияющий на работу метода.
-            **kwargs: Входной параметр, влияющий на работу метода.
-
-        Возвращает:
-            None: Заполняет атрибуты текущего экземпляра.
-        """
-        super().__init__(*args, **kwargs)
-        for field_name in self.fields:
-            existing_class = self.fields[field_name].widget.attrs.get(
-                'class', ''
-            )
-            combined = f'{existing_class} form-control'.strip()
-            self.fields[field_name].widget.attrs['class'] = ' '.join(
-                combined.split()
-            )
-
-        self.fields['first_name'].label = 'Имя'
-        self.fields['last_name'].label = 'Фамилия'
-        self.fields['email'].label = 'Email'
-        self.fields['phone_number'].label = 'Телефон'
-        self.fields['is_real_estate_agent'].label = 'Я агент недвижимости'
-        self.fields['agency_name'].label = 'Название агентства'
-        self.fields['password1'].label = 'Пароль'
-        self.fields['password2'].label = 'Подтверждение пароля'
-
-        self.fields['is_real_estate_agent'].widget.attrs['class'] = (
-            'form-check-input'
-        )
-        self.fields['email'].widget.attrs['autocomplete'] = 'email'
-        self.fields['phone_number'].widget.attrs['autocomplete'] = 'tel'
-        self.fields['password1'].widget.attrs['autocomplete'] = 'new-password'
-        self.fields['password2'].widget.attrs['autocomplete'] = 'new-password'
 
     def clean_email(self):
         """Описание метода clean_email.
@@ -151,42 +145,6 @@ class UserProfileForm(forms.ModelForm):
             'agency_name',
         )
 
-    def __init__(self, *args, **kwargs):
-        """Описание метода __init__.
-
-        Инициализирует экземпляр класса и подготавливает его внутреннее
-        состояние.
-
-        Аргументы:
-            *args: Входной параметр, влияющий на работу метода.
-            **kwargs: Входной параметр, влияющий на работу метода.
-
-        Возвращает:
-            None: Заполняет атрибуты текущего экземпляра.
-        """
-        super().__init__(*args, **kwargs)
-        for field_name in self.fields:
-            existing_class = self.fields[field_name].widget.attrs.get(
-                'class', ''
-            )
-            combined = f'{existing_class} form-control'.strip()
-            self.fields[field_name].widget.attrs['class'] = ' '.join(
-                combined.split()
-            )
-
-        self.fields['first_name'].label = 'Имя'
-        self.fields['last_name'].label = 'Фамилия'
-        self.fields['email'].label = 'Email'
-        self.fields['phone_number'].label = 'Телефон'
-        self.fields['is_real_estate_agent'].label = 'Я агент недвижимости'
-        self.fields['agency_name'].label = 'Название агентства'
-
-        self.fields['is_real_estate_agent'].widget.attrs['class'] = (
-            'form-check-input'
-        )
-        self.fields['email'].widget.attrs['autocomplete'] = 'email'
-        self.fields['phone_number'].widget.attrs['autocomplete'] = 'tel'
-
     def clean_email(self):
         """Описание метода clean_email.
 
@@ -246,35 +204,6 @@ class UserLoginForm(AuthenticationForm):
     """
 
     username = forms.CharField(label='Email или телефон')
-
-    def __init__(self, request=None, *args, **kwargs):
-        """Описание метода __init__.
-
-        Инициализирует экземпляр класса и подготавливает его внутреннее
-        состояние.
-
-        Аргументы:
-            request: Входной параметр, влияющий на работу метода.
-            *args: Входной параметр, влияющий на работу метода.
-            **kwargs: Входной параметр, влияющий на работу метода.
-
-        Возвращает:
-            None: Заполняет атрибуты текущего экземпляра.
-        """
-        super().__init__(request, *args, **kwargs)
-        for field_name in self.fields:
-            existing_class = self.fields[field_name].widget.attrs.get(
-                'class', ''
-            )
-            combined = f'{existing_class} form-control'.strip()
-            self.fields[field_name].widget.attrs['class'] = ' '.join(
-                combined.split()
-            )
-
-        self.fields['username'].widget.attrs['autocomplete'] = 'username'
-        self.fields['password'].widget.attrs['autocomplete'] = (
-            'current-password'
-        )
 
 
 class UserAdminCreationForm(UserCreationForm):

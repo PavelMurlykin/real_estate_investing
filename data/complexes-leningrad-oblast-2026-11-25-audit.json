@@ -1,0 +1,594 @@
+{
+  "version": 2,
+  "metadata": {
+    "region": "Ленинградская область",
+    "prepared_on": "2026-11-25",
+    "coverage": "Жилые комплексы, подтверждённые итоговой сверкой и отсутствовавшие в каталоге RealtyFlow.",
+    "source_registries": [
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+    ],
+    "notes": [
+      "Партия содержит корпуса, по которым удалось подтвердить ввод с 2020 года или текущее строительство.",
+      "Точные даты ввода взяты из разрешений. Плановые сроки указаны кварталом при наличии актуального подтверждения.",
+      "Если класс в ЕИСЖС не подтверждён, использовано опубликованное описание проекта. Обозначение «эконом» приведено к классу «Эконом»."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:lo:duet-novosele",
+      "name": "Дуэт",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "developer": "ООО СЗ Жил-Строй Новоселье",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в городском посёлке Новоселье.",
+      "buildings": [
+        {
+          "number": "18",
+          "address": "Ленинградская область, Новоселье, Центральная улица, дом 18",
+          "commissioningDate": "2023-10-04"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/43347"
+      ],
+      "notes": "Разрешение 47-14-112-2023."
+    },
+    {
+      "key": "ru:complex:lo:vanino",
+      "name": "Ванино",
+      "location": {
+        "fias_id": "300deaa9-c677-4b8b-8a97-8e1c311f08c1"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Малоэтажный жилой комплекс в деревне Узигонты. Перечисленные жилые дома достроил областной фонд.",
+      "buildings": [
+        {
+          "number": "Олимпийская 5 к. 1",
+          "address": "Ленинградская область, деревня Узигонты, Олимпийская улица, дом 5, корпус 1",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Олимпийская 5 к. 2",
+          "address": "Ленинградская область, деревня Узигонты, Олимпийская улица, дом 5, корпус 2",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Олимпийская 5 к. 3",
+          "address": "Ленинградская область, деревня Узигонты, Олимпийская улица, дом 5, корпус 3",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Олимпийская 5 к. 4",
+          "address": "Ленинградская область, деревня Узигонты, Олимпийская улица, дом 5, корпус 4",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Прибалтийская 4 к. 1",
+          "address": "Ленинградская область, деревня Узигонты, Прибалтийская улица, дом 4, корпус 1",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Прибалтийская 4 к. 2",
+          "address": "Ленинградская область, деревня Узигонты, Прибалтийская улица, дом 4, корпус 2",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Прибалтийская 4 к. 3",
+          "address": "Ленинградская область, деревня Узигонты, Прибалтийская улица, дом 4, корпус 3",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Прибалтийская 4 к. 4",
+          "address": "Ленинградская область, деревня Узигонты, Прибалтийская улица, дом 4, корпус 4",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Прибалтийская 5 к. 1",
+          "address": "Ленинградская область, деревня Узигонты, Прибалтийская улица, дом 5, корпус 1",
+          "commissioningDate": "2023-12-28"
+        },
+        {
+          "number": "Прибалтийская 5 к. 2",
+          "address": "Ленинградская область, деревня Узигонты, Прибалтийская улица, дом 5, корпус 2",
+          "commissioningDate": "2023-12-28"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://lenoblfond.ru/glavnaya/",
+        "https://lenoblfond.ru/wp-content/uploads/2020/10/Zaklyuchenie-ekspertizy-Vanino-5-8.pdf",
+        "https://spbguru.ru/novostroyki/244-vanino"
+      ],
+      "notes": "Разрешения 47-14-173-2023, 47-14-174-2023 и 47-14-175-2023. Класс указан по описанию проекта."
+    },
+    {
+      "key": "ru:complex:lo:brown-house-family",
+      "name": "Браун Хаус Фэмили",
+      "location": {
+        "fias_id": "1b0b169c-5a79-48b7-b340-8b64e560f080"
+      },
+      "developer": "ООО СЗ Черника Север",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный жилой дом в деревне Новое Девяткино.",
+      "buildings": [
+        {
+          "number": "11",
+          "address": "Ленинградская область, деревня Новое Девяткино, Арсенальная улица, дом 11",
+          "commissioningDate": "2024-01-10"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/48146",
+        "https://www.sk-tda.ru/objects/zhk-braun-haus-femili/"
+      ],
+      "notes": "Разрешение 47-07-002-2024."
+    },
+    {
+      "key": "ru:complex:lo:anninskiy-park",
+      "name": "Аннинский парк",
+      "location": {
+        "fias_id": "a1d0fb1e-54fe-4301-8d1e-2fde641afd6e"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в деревне Куттузи. Дом 5 достроен при участии областного фонда.",
+      "buildings": [
+        {
+          "number": "5",
+          "address": "Ленинградская область, деревня Куттузи, Уланская улица, дом 1",
+          "commissioningDate": "2024-01-31"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--p1aee.xn--p1ai/projects/p-2284/",
+        "https://www.bn.ru/zhiloy-kompleks-anninsky-park/"
+      ],
+      "notes": "Разрешение 47-14-005-2024. Класс нормализован из опубликованного обозначения «эконом»."
+    },
+    {
+      "key": "ru:complex:lo:oranzh-romanovka",
+      "name": "Оранж",
+      "location": {
+        "fias_id": "b2fa82b5-f00b-4565-8e86-e319e1e6e6ca"
+      },
+      "developer": "ООО ЛОСК 1",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Многоквартирный жилой дом в посёлке Романовка.",
+      "buildings": [
+        {
+          "number": "33",
+          "address": "Ленинградская область, посёлок Романовка, дом 33",
+          "commissioningDate": "2024-03-13"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/27100"
+      ],
+      "notes": "В ЕИСЖС и областном реестре указано разрешение 47-07-014-2024."
+    },
+    {
+      "key": "ru:complex:lo:yuventa",
+      "name": "Ювента",
+      "location": {
+        "fias_id": "7db77c8e-fb17-4f25-999b-95732a3baef5"
+      },
+      "developer": "ООО Цертус",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Буграх, в районе Нижней улицы.",
+      "buildings": [
+        {
+          "number": "2",
+          "address": "Ленинградская область, Бугры, Нижняя улица, дом 5, корпус 2",
+          "commissioningDate": "2024-03-27"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/25574",
+        "https://zhk-yuventa-posbugry-spb-i.cian.ru/"
+      ],
+      "notes": "Разрешение 47-07-019-2024. В ЕИСЖС дом опубликован под названием «п. Бугры». Класс указан по описанию жилого комплекса."
+    },
+    {
+      "key": "ru:complex:lo:desyatkino-2",
+      "name": "Десяткино 2.0",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Три жилых корпуса на улице Шувалова в Мурино, достроенные областным фондом.",
+      "buildings": [
+        {
+          "number": "Шувалова 30",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 30",
+          "commissioningDate": "2024-04-27"
+        },
+        {
+          "number": "Шувалова 32",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 32",
+          "commissioningDate": "2024-04-27"
+        },
+        {
+          "number": "3",
+          "address": "Ленинградская область, Мурино, улица Шувалова, дом 28",
+          "commissioningDate": "2024-08-30"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://lenoblfond.ru/uvazhaemye-dolshhiki-zhk-ryabinovyj-sad-2-3-2-2/",
+        "https://epp.genproc.gov.ru/ru/proc_47/mass-media/news/main/e4068327/",
+        "https://spb.1000novostroek.ru/zhk-lo/desyatkino-20"
+      ],
+      "notes": "Разрешения 47-07-029-2024 и 47-07-073-2024. Класс нормализован из опубликованного обозначения «эконом»."
+    },
+    {
+      "key": "ru:complex:lo:novaya-stranitsa",
+      "name": "Новая страница",
+      "location": {
+        "fias_id": "459dca99-04ff-44fb-af9f-7e2100ec28ac"
+      },
+      "developer": "ООО СЗ СК ЛЭНД",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на улице Просвещения в Коммунаре.",
+      "buildings": [
+        {
+          "number": "2",
+          "address": "Ленинградская область, Коммунар, улица Просвещения, дом 2",
+          "commissioningDate": "2024-05-30"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/51892"
+      ],
+      "notes": "Разрешение 47-24-038-2024."
+    },
+    {
+      "key": "ru:complex:lo:solntse-sosnovyy-bor",
+      "name": "Солнце",
+      "location": {
+        "fias_id": "f4a4b31f-9f0a-4fdb-804c-d67661085eb4"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Солнечной улице в Сосновом Бору. В партии учтён дом 38.",
+      "buildings": [
+        {
+          "number": "38",
+          "address": "Ленинградская область, Сосновый Бор, Солнечная улица, дом 38",
+          "commissioningDate": "2024-06-14"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/29521",
+        "https://pn.ru/buildings/solntse"
+      ],
+      "notes": "Разрешение 47-15-045-2024. В областном реестре встречается написание «Соннце»."
+    },
+    {
+      "key": "ru:complex:lo:pixel-kommunar",
+      "name": "PIXEL",
+      "location": {
+        "fias_id": "459dca99-04ff-44fb-af9f-7e2100ec28ac"
+      },
+      "developer": "ООО Петроресурс-С-Пб",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Железнодорожной улице в Коммунаре. В ранней документации использовано название «Зелёная планета».",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Ленинградская область, Коммунар, Железнодорожная улица, дом 41, корпус 1",
+          "commissioningDate": "2024-07-29"
+        },
+        {
+          "number": "2",
+          "address": "Ленинградская область, Коммунар, Железнодорожная улица, дом 41, корпус 2",
+          "commissioningDate": "2024-12-13"
+        },
+        {
+          "number": "3",
+          "address": "Ленинградская область, Коммунар, Железнодорожная улица, дом 41, корпус 3",
+          "commissioningDate": "2024-12-13"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/29201",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/29203"
+      ],
+      "notes": "Разрешения 47-24-060-2024 и 47-24-113-2024."
+    },
+    {
+      "key": "ru:complex:lo:udacha-novoe-devyatkino",
+      "name": "Удача",
+      "location": {
+        "fias_id": "1b0b169c-5a79-48b7-b340-8b64e560f080"
+      },
+      "developer": "ООО «Специализированный застройщик „Вектор“»",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Главной улице в деревне Новое Девяткино.",
+      "buildings": [
+        {
+          "number": "2",
+          "address": "Ленинградская область, деревня Новое Девяткино, Главная улица, дом 2",
+          "commissioningDate": "2024-09-02"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/43353",
+        "https://isk-vita.ru/luck-permit/shablon_ddu_vektor_udacha.pdf"
+      ],
+      "notes": "Разрешение 47-07-074-2024. ИНН застройщика 7810757627."
+    },
+    {
+      "key": "ru:complex:lo:ryabinovyy-sad",
+      "name": "Рябиновый сад",
+      "location": {
+        "fias_id": "24c8fd3a-100b-4d7b-a170-c054a2f395b9"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в деревне Янино-2. Дома достроены областным фондом.",
+      "buildings": [
+        {
+          "number": "Рябиновая 30",
+          "address": "Ленинградская область, деревня Янино-2, Рябиновая улица, дом 30",
+          "commissioningDate": "2024-09-13"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/23119",
+        "https://lenoblfond.ru/uvazhaemye-dolshhiki-zhk-ryabinovyj-sad-2-3-2/"
+      ],
+      "notes": "Разрешение на ввод указанного дома 47-07-077-2024."
+    },
+    {
+      "key": "ru:complex:lo:novyy-mir-vsevolozhsk",
+      "name": "Новый мир",
+      "location": {
+        "fias_id": "c70a5280-c482-4f6e-801a-cdd6851eab50"
+      },
+      "developer": "ООО СЗ Инвестстрой корпорация",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Северной улице во Всеволожске.",
+      "buildings": [
+        {
+          "number": "20",
+          "address": "Ленинградская область, Всеволожск, Северная улица, дом 20",
+          "commissioningDate": "2024-09-16"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/47749",
+        "https://invsc.ru/"
+      ],
+      "notes": "Разрешение 47-07-079-2024."
+    },
+    {
+      "key": "ru:complex:lo:polis-lavriki",
+      "name": "Полис ЛАВрики",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО СЗ Лавр",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Ручьёвском проспекте в Мурино.",
+      "buildings": [
+        {
+          "number": "Первая очередь",
+          "address": "Ленинградская область, Мурино, Ручьёвский проспект, дом 20",
+          "commissioningDate": "2024-09-24"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44644",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44645"
+      ],
+      "notes": "Разрешение 47-07-081-2024. Включена жилая часть первой очереди."
+    },
+    {
+      "key": "ru:complex:lo:romashki",
+      "name": "Ромашки",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Романтика",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на шоссе в Лаврики, Мурино.",
+      "buildings": [
+        {
+          "number": "3",
+          "address": "Ленинградская область, Мурино, шоссе в Лаврики, ЖК «Ромашки», корпус 3",
+          "commissioningDate": "2023-05-31"
+        },
+        {
+          "number": "4.1",
+          "address": "Ленинградская область, Мурино, шоссе в Лаврики, дом 93",
+          "commissioningDate": "2024-11-08"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/35917",
+        "https://romashki-official.ru/"
+      ],
+      "notes": "Даты ввода по разрешениям 47-07-053-2023 и 47-07-095-2024."
+    },
+    {
+      "key": "ru:complex:lo:verevo-siti",
+      "name": "Верево Сити",
+      "location": {
+        "fias_id": "75eeb581-89d6-4e88-b846-34cec0707743"
+      },
+      "developer": "ООО НФСК специализированный застройщик",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в деревне Малое Верево Гатчинского округа. В партии учтена пятая очередь.",
+      "buildings": [
+        {
+          "number": "Пятая очередь",
+          "address": "Ленинградская область, деревня Малое Верево, Сиреневая улица, дом 25, корпус 1",
+          "commissioningDate": "2024-12-24"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/51285",
+        "https://verevocity.ru/"
+      ],
+      "notes": "Разрешение 47-23-120-2024. Адрес по реестру Госстройнадзора и сайту застройщика."
+    },
+    {
+      "key": "ru:complex:lo:tridevyatkino-tsarstvo",
+      "name": "Тридевяткино царство",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Мурино на шоссе в Лаврики. В документах также использовалось название «999-но».",
+      "buildings": [
+        {
+          "number": "78 к. 1",
+          "address": "Ленинградская область, Мурино, шоссе в Лаврики, дом 78, корпус 1",
+          "commissioningDate": "2024-07-18"
+        },
+        {
+          "number": "78 к. 3",
+          "address": "Ленинградская область, Мурино, шоссе в Лаврики, дом 78, корпус 3",
+          "commissioningDate": "2024-07-18"
+        },
+        {
+          "number": "78 к. 2",
+          "address": "Ленинградская область, Мурино, шоссе в Лаврики, дом 78, корпус 2",
+          "commissioningDate": "2024-12-27"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://lenoblfond.ru/informatsiya-dlya-dolshhikov-zhk-tridevyatoe-tsarstvo/",
+        "https://spb.novostroyki.org/zhk_tridevyatkino_carstvo/"
+      ],
+      "notes": "Разрешения 47-07-055-2024 и 47-07-128-2024. Класс нормализован из опубликованного обозначения «эконом»."
+    },
+    {
+      "key": "ru:complex:lo:kirovskiy-posad",
+      "name": "Кировский посад",
+      "location": {
+        "fias_id": "a1535e5e-c151-431a-a4c4-954d4545e37a"
+      },
+      "developer": "ООО СЗ Арго-Инвест 3",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Новой улице в Кировске.",
+      "buildings": [
+        {
+          "number": "10.1",
+          "address": "Ленинградская область, Кировск, Новая улица, дом 31",
+          "commissioningDate": "2024-12-27"
+        },
+        {
+          "number": "10.2",
+          "address": "Ленинградская область, Кировск, Новая улица, дом 33",
+          "commissioningDate": "2024-12-27"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/53883",
+        "https://kirovskposad.ru/"
+      ],
+      "notes": "Разрешение 47-16-129-2024."
+    },
+    {
+      "key": "ru:complex:lo:fotograf-murino",
+      "name": "Фотограф",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО СЗ Мавис-Строй",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Мурино, ранее известный как «Ленинградская перспектива» и «Квартал в Мурино».",
+      "buildings": [
+        {
+          "number": "23 к. 1",
+          "address": "Ленинградская область, Мурино, проспект Авиаторов Балтики, дом 23, корпус 1",
+          "commissioningDate": "2025-11-28"
+        },
+        {
+          "number": "23 к. 3",
+          "address": "Ленинградская область, Мурино, проспект Авиаторов Балтики, дом 23, корпус 3",
+          "commissioningDate": "2025-11-28"
+        },
+        {
+          "number": "23 к. 4",
+          "address": "Ленинградская область, Мурино, проспект Авиаторов Балтики, дом 23, корпус 4",
+          "commissioningDate": "2025-11-28"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/49562",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/49561"
+      ],
+      "notes": "Разрешения 47-07-094-2025 и 47-07-095-2025."
+    },
+    {
+      "key": "ru:complex:lo:kapralskiy",
+      "name": "Капральский",
+      "location": {
+        "fias_id": "1b0b169c-5a79-48b7-b340-8b64e560f080"
+      },
+      "developer": "ООО СЗ Решение",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Лесной улице в деревне Новое Девяткино.",
+      "buildings": [
+        {
+          "number": "19",
+          "address": "Ленинградская область, деревня Новое Девяткино, Лесная улица, дом 19",
+          "commissioningDate": "2025-10-15"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+        "https://5754747.ru/news/otkryta-novaya-glava-zhk-kapralskiy-sdan/"
+      ],
+      "notes": "Разрешение 47-07-077-2025. Коммерческое название подтверждено застройщиком."
+    }
+  ]
+}

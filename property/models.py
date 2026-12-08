@@ -2,10 +2,11 @@
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.functional import cached_property
 from django.urls import reverse
 
 from core.models import BaseModel
-from location.models import District, Metro, Region
+from location.models import District, Location, Metro, Region
 
 from .validators import validate_property_image_upload
 
@@ -37,6 +38,10 @@ class Developer(BaseModel):
         related_name='developers',
         blank=True,
         verbose_name='Регионы',
+    )
+    region_locations = models.ManyToManyField(
+        Location, through='DeveloperRegion', through_fields=('developer', 'location'),
+        related_name='working_developers', blank=True, verbose_name='Регионы работы',
     )
     legal_address = models.TextField(
         blank=True, null=True, verbose_name='Юридический адрес'
@@ -89,7 +94,13 @@ class DeveloperRegion(BaseModel):
         on_delete=models.PROTECT,
         related_name='developer_links',
         verbose_name='Регион',
+        null=True, blank=True,
     )
+    location = models.ForeignKey(
+        Location, null=True, blank=True, on_delete=models.PROTECT,
+        related_name='developer_region_links', verbose_name='Регион Location',
+    )
+    legacy_region_name = models.CharField(max_length=100, blank=True)
 
     class Meta(BaseModel.Meta):
         """Метаданные связи застройщика и региона."""
@@ -99,6 +110,14 @@ class DeveloperRegion(BaseModel):
         verbose_name_plural = 'Регионы застройщиков'
         ordering = ['developer__name', 'region__name']
         constraints = [
+            models.CheckConstraint(
+                condition=models.Q(region__isnull=False) | models.Q(location__isnull=False),
+                name='developer_region_has_territory',
+            ),
+            models.UniqueConstraint(
+                fields=['developer', 'location'], condition=models.Q(region__isnull=True),
+                name='unique_canonical_only_developer_region',
+            ),
             models.UniqueConstraint(
                 fields=['developer', 'region'],
                 name='unique_developer_region',
@@ -196,6 +215,10 @@ class RealEstateComplex(BaseModel):
     Справочник ЖК.
     """
 
+    source_key = models.CharField(
+        max_length=255, null=True, blank=True, unique=True, editable=False,
+        verbose_name='Ключ источника',
+    )
     name = models.CharField(max_length=255, verbose_name='ЖК')
     description = models.TextField(
         blank=True, null=True, verbose_name='Описание'
@@ -223,7 +246,7 @@ class RealEstateComplex(BaseModel):
         Developer, on_delete=models.PROTECT, verbose_name='Застройщик'
     )
     district = models.ForeignKey(
-        District, on_delete=models.PROTECT, verbose_name='Район'
+        District, null=True, blank=True, on_delete=models.PROTECT, verbose_name='Район'
     )
     real_estate_class = models.ForeignKey(
         RealEstateClass, on_delete=models.PROTECT, verbose_name='Класс ЖК'
@@ -256,9 +279,80 @@ class RealEstateComplex(BaseModel):
             return ''
         return self.photo.name.rsplit('/', 1)[-1]
 
+    @cached_property
+    def primary_location(self):
+        """Return the primary territory through its single source of truth."""
+        from .location_context import primary_location
+
+        return primary_location(self)
+
+    @cached_property
+    def geography(self):
+        """Resolve locality labels and optional original catalog identities."""
+        from .location_context import location_context
+
+        return location_context(self)
+
     def __str__(self):
         """Возвращает название ЖК."""
         return self.name
+
+
+class RealEstateComplexLocation(BaseModel):
+    """Attach precise territories while retaining all legacy complex identities."""
+
+    real_estate_complex = models.ForeignKey(
+        RealEstateComplex, on_delete=models.CASCADE, related_name='location_links',
+    )
+    location = models.ForeignKey(Location, on_delete=models.PROTECT, related_name='complex_links')
+    is_primary = models.BooleanField(default=False)
+    is_historical = models.BooleanField(default=False, db_index=True)
+
+    class Meta:
+        """Allow multiple territories but only one primary display location."""
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['real_estate_complex', 'location'], name='unique_complex_location',
+            ),
+            models.UniqueConstraint(
+                fields=['real_estate_complex'], condition=models.Q(is_primary=True),
+                name='unique_primary_complex_location',
+            ),
+            models.CheckConstraint(
+                condition=models.Q(is_primary=False) | models.Q(is_historical=False),
+                name='primary_complex_location_is_current',
+            ),
+        ]
+
+
+class RealEstateComplexPhoto(BaseModel):
+    """One gallery photograph, with the main photo selected on the complex."""
+
+    real_estate_complex = models.ForeignKey(
+        RealEstateComplex, on_delete=models.CASCADE, related_name='photos',
+        verbose_name='ЖК',
+    )
+    image = models.ImageField(
+        upload_to='property/complexes/gallery/',
+        validators=[validate_property_image_upload], verbose_name='Фотография',
+    )
+    checksum = models.CharField(max_length=64, null=True, blank=True)
+
+    class Meta(BaseModel.Meta):
+        """Keep each uploaded image once within a complex."""
+
+        ordering = ['pk']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['real_estate_complex', 'checksum'],
+                name='unique_complex_photo_checksum',
+            ),
+        ]
+
+    def __str__(self):
+        """Describe the complex and image filename."""
+        return f'{self.real_estate_complex}: {self.image.name}'
 
 
 class TransportAccessibilityType(BaseModel):
@@ -383,6 +477,19 @@ class RealEstateComplexBuilding(BaseModel):
     real_estate_complex = models.ForeignKey(
         RealEstateComplex, on_delete=models.CASCADE, verbose_name='ЖК'
     )
+    complex_location = models.ForeignKey(
+        RealEstateComplexLocation, null=True, blank=True, on_delete=models.PROTECT,
+        related_name='buildings', verbose_name='Территория корпуса',
+    )
+
+    @cached_property
+    def geography(self):
+        """Resolve an explicit territory or inherit the complex's primary location."""
+        from .location_context import location_context
+
+        if self.complex_location_id:
+            return location_context(self.real_estate_complex, self.complex_location.location)
+        return self.real_estate_complex.geography
 
     class Meta(BaseModel.Meta):
         """
@@ -408,7 +515,11 @@ class RealEstateComplexBuilding(BaseModel):
         return self.number
 
     def clean(self):
+        """Validate ownership of the territory and existing date/quarter rules."""
         super().clean()
+        if (self.complex_location_id
+                and self.complex_location.real_estate_complex_id != self.real_estate_complex_id):
+            raise ValidationError({'complex_location': 'Выберите территорию этого ЖК.'})
         self._clean_period_fields(
             'commissioning',
             'Укажите либо точную дату ввода в эксплуатацию, либо год и квартал.',

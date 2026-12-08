@@ -1,0 +1,209 @@
+{
+  "version": 2,
+  "metadata": {
+    "prepared_on": "2026-11-23",
+    "region": "Москва",
+    "region_code": "77",
+    "coverage": "Подтверждённая часть проектов FORMA и Донстрой. Полнота по региону и по корпусам отдельных ЖК не установлена.",
+    "notes": [
+      "Список включает введённые с 2020 года и строящиеся корпуса.",
+      "Публикации застройщиков могут подтверждать статус ввода без точной даты РВЭ."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:msk:soul",
+      "name": "Соул",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "FORMA",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал на Часовой улице в районе Аэропорт. Корпуса 1 и 2 введены в эксплуатацию в январе 2026 года. Строительство квартала продолжается.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Москва, Часовая улица, дом 32",
+          "commissioningDate": "2026-01-15"
+        },
+        {
+          "number": "2",
+          "address": "Москва, Часовая улица, дом 32",
+          "commissioningDate": "2026-01-15"
+        }
+      ],
+      "sources": [
+        "https://soul.forma.ru/news/start-prodazh-proekta-soul",
+        "https://soul.forma.ru/news/pervaya-ochered-soul-poluchila-razreshenie-navvod-vekspluataciyu",
+        "https://admin-forma.forma.ru/static/output/documents/Soul/137/1768474455228-%D0%A0%D0%92%20%D0%A7%D0%B0%D1%81%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%8D%D1%82%D0%B0%D0%BF%201.1.pdf"
+      ],
+      "notes": "Дата и общий адрес корпусов 1 и 2 взяты из разрешения № 77-09-013006-2026."
+    },
+    {
+      "key": "ru:complex:msk:moments",
+      "name": "Моментс",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "FORMA",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал в Щукине, рядом с парком Покровское-Стрешнево. Первая очередь введена в эксплуатацию в январе 2026 года, вторая строится.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Москва, район Щукино, ЖК «Моментс», первая очередь"
+        },
+        {
+          "number": "2.1",
+          "address": "Москва, район Щукино, ЖК «Моментс», корпус 2.1",
+          "keyHandoverDate": "2027-08-30"
+        },
+        {
+          "number": "2.2",
+          "address": "Москва, район Щукино, ЖК «Моментс», корпус 2.2",
+          "keyHandoverDate": "2027-08-30"
+        },
+        {
+          "number": "2.3",
+          "address": "Москва, район Щукино, ЖК «Моментс», корпус 2.3",
+          "keyHandoverDate": "2027-08-30"
+        }
+      ],
+      "sources": [
+        "https://moments.forma.ru/",
+        "https://moments.forma.ru/about",
+        "https://moments.forma.ru/news/pervaya-ochered-kvartala-moments-poluchila-razreshenie-navvod-vekspluataciyu",
+        "https://moments.forma.ru/news/zavershilas-peredacha-kvartir-vpervoj-ocheredi"
+      ],
+      "notes": "Первая очередь состоит из одной башни. Точная дата её разрешения на ввод требует проверки. Для корпусов второй очереди указан плановый срок передачи ключей."
+    },
+    {
+      "key": "ru:complex:msk:tatum",
+      "name": "Татум",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "FORMA",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Строящийся жилой квартал на улице Обручева, рядом со станциями Калужская и Воронцовская.",
+      "buildings": [
+        {
+          "number": "1",
+          "address": "Москва, улица Обручева, дом 27, площадка ЖК «Татум»"
+        }
+      ],
+      "sources": [
+        "https://tatum.forma.ru/",
+        "https://forma.ru/market/projects/tatum",
+        "https://forma.ru/new/nachalos-vozvedenie-monolitnoj-konstrukcii-kvartala-tatum"
+      ],
+      "notes": "Строительство корпуса 1 подтверждено отчётом о монолитных работах. Ближайший заявленный срок сдачи квартала — III квартал 2029 года."
+    },
+    {
+      "key": "ru:complex:msk:simvol",
+      "name": "Символ",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "Донстрой",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс в Лефортове. Корпуса 19, 20, 22, 23 и 28–31 введены в эксплуатацию по сообщениям застройщика за 2023–2026 годы.",
+      "buildings": [
+        {
+          "number": "19",
+          "address": "Москва, район Лефортово, ЖК «Символ», корпус 19"
+        },
+        {
+          "number": "20",
+          "address": "Москва, район Лефортово, ЖК «Символ», корпус 20"
+        },
+        {
+          "number": "22",
+          "address": "Москва, район Лефортово, ЖК «Символ», корпус 22"
+        },
+        {
+          "number": "23",
+          "address": "Москва, район Лефортово, ЖК «Символ», корпус 23"
+        },
+        {
+          "number": "28",
+          "address": "Москва, район Лефортово, ЖК «Символ», корпус 28"
+        },
+        {
+          "number": "29",
+          "address": "Москва, район Лефортово, ЖК «Символ», корпус 29"
+        },
+        {
+          "number": "30",
+          "address": "Москва, район Лефортово, ЖК «Символ», корпус 30"
+        },
+        {
+          "number": "31",
+          "address": "Москва, район Лефортово, ЖК «Символ», корпус 31"
+        }
+      ],
+      "sources": [
+        "https://donstroy.moscow/press/news/v-2021-godu-kompaniya-donstroy-prodala-6-528-kvartir/",
+        "https://stage-1.donstroy.moscow/press/news/donstroy-poluchil-razreshenie-na-vvod-dvukh-korpusov-v-proekte-simvol/",
+        "https://donstroy.moscow/press/news/kvartal-nezavisimost-v-simvole-vveden-v-ekspluatatsiyu/",
+        "https://tr-dev.donstroy.moscow/press/news/donstroy-vvyel-v-ekspluatatsiyu-chetyre-korpusa-simvola/"
+      ],
+      "notes": "Статус ввода подтверждён официальными сообщениями застройщика. Даты публикаций не записаны как даты разрешений."
+    },
+    {
+      "key": "ru:complex:msk:serdtse-stolitsy",
+      "name": "Сердце Столицы",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "Донстрой",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс на Шелепихинской набережной. Строительство завершено после ввода последнего, десятого корпуса в 2023 году.",
+      "buildings": [
+        {
+          "number": "9",
+          "address": "Москва, Шелепихинская набережная, ЖК «Сердце Столицы», корпус 9"
+        },
+        {
+          "number": "10",
+          "address": "Москва, Шелепихинская набережная, дом 34, корпус 5"
+        }
+      ],
+      "sources": [
+        "https://donstroy.moscow/press/news/v-2021-godu-kompaniya-donstroy-prodala-6-528-kvartir/",
+        "https://donstroy.moscow/press/news/donstroy-vvel-v-ekspluatatsiyu-v-ramenkakh-bolee-384-tys-kv-m-nedvizhimosti/",
+        "https://donstroy.moscow/press/news/donstroy-poluchil-rnv-na-desyatyy-korpus-proekta-serdtse-stolitsy/"
+      ],
+      "notes": "Включены корпуса 9 и 10, по которым подтверждён ввод после 2020 года. Точные даты разрешений не указаны."
+    },
+    {
+      "key": "ru:complex:msk:sobytie",
+      "name": "Событие",
+      "location": {
+        "fias_id": "0c5b2444-70a0-4932-980c-b4dc0d3f02b5"
+      },
+      "developer": "Донстрой",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал бизнес- и премиум-класса на Мосфильмовской улице в Раменках. Пятый квартал введён в эксплуатацию в 2025 году.",
+      "buildings": [
+        {
+          "number": "5.1",
+          "address": "Москва, Мосфильмовская улица, ЖК «Событие», пятый квартал, корпус 1"
+        }
+      ],
+      "sources": [
+        "https://donstroy.moscow/objects/sobytie/",
+        "https://donstroy.moscow/press/news/v-2021-godu-kompaniya-donstroy-prodala-6-528-kvartir/",
+        "https://donstroy.moscow/press/news/pyatyy-kvartal-sobytiya-vvedyen-v-ekspluatatsiyu/",
+        "https://donstroy.moscow/objects/sobytie/plans/quarter5/korpus51/section2/floor30/flat300501555/"
+      ],
+      "notes": "Номер 5.1 объединяет номер квартала и корпуса из карточек застройщика. Для всего комплекса выбран класс «Бизнес» по официальному описанию смешанного сегмента."
+    }
+  ]
+}

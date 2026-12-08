@@ -1,0 +1,989 @@
+{
+  "version": 2,
+  "metadata": {
+    "region": "Ленинградская область",
+    "prepared_on": "2026-11-27",
+    "coverage": "ЖК, отсутствие которых в RealtyFlow и ввод с 2020 года либо строительство подтверждены при сверке с официальными источниками.",
+    "source_registries": [
+      "https://xn--80az8a.xn--d1aqf.xn--p1ai/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+      "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+    ],
+    "notes": [
+      "Дата ввода относится к указанному дому. Если подтверждено строительство, плановая дата приведена только при подтверждении квартала.",
+      "Класс «Эконом» соответствует обозначению «Типовой» в ЕИСЖС."
+    ],
+    "resolved_aliases": [
+      {
+        "canonical_key": "ru:complex:lo:iq-gatchina",
+        "canonical_catalog": "complexes-leningrad-oblast-2026-11-27-eiszh.json",
+        "superseded_entry": {
+          "key": "ru:complex:lo:yu-gatchina",
+          "name": "Ю Гатчина",
+          "location": {
+            "fias_id": "d193a2f8-4ea1-406a-ba9a-698ae19caeb7"
+          },
+          "developer": "ООО СЗ УК Петрокоминвест",
+          "real_estate_class": "Комфорт",
+          "real_estate_type": "Новостройка",
+          "description": "Жилой комплекс «Ю Гатчина». Ленинградская область, Гатчина.",
+          "buildings": [
+            {
+              "number": "ЕИСЖС 69420",
+              "address": "Ленинградская область, Гатчина, ЖК «Ю Гатчина», дом ЕИСЖС 69420"
+            }
+          ],
+          "sources": [
+            "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/69420"
+          ],
+          "notes": "Дом ЕИСЖС 69420: строительство подтверждено ЕИСЖС, проектная декларация № 47-001357."
+        }
+      }
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:lo:severnyy-meridian",
+      "name": "Северный меридиан",
+      "location": {
+        "fias_id": "7db77c8e-fb17-4f25-999b-95732a3baef5"
+      },
+      "developer": "ООО СЗ Еврострой",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Северный меридиан». Ленинградская область, Бугры.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 52464",
+          "address": "Ленинградская область, Бугры, ЖК «Северный меридиан», дом ЕИСЖС 52464",
+          "commissioningDate": "2026-08-24"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/52464",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 52464: разрешение на ввод № 47-07-065-2026."
+    },
+    {
+      "key": "ru:complex:lo:novye-lavriki",
+      "name": "Новые Лаврики",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО СЗ Самолет-Лаврики",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Новые Лаврики». Ленинградская область, Мурино.",
+      "buildings": [
+        {
+          "number": "Корпус 1",
+          "address": "Ленинградская область, Мурино, ЖК «Новые Лаврики», дом ЕИСЖС 48521",
+          "commissioningDate": "2025-12-15"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/48521",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 48521: разрешение на ввод № 47-07-103-2025."
+    },
+    {
+      "key": "ru:complex:lo:murino-park",
+      "name": "Мурино Парк",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Оникс",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Мурино Парк». Ленинградская область, Мурино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 20168",
+          "address": "Ленинградская область, Мурино, ЖК «Мурино Парк», дом ЕИСЖС 20168",
+          "commissioningDate": "2022-03-21"
+        },
+        {
+          "number": "ЕИСЖС 20170",
+          "address": "Ленинградская область, Мурино, ЖК «Мурино Парк», дом ЕИСЖС 20170",
+          "commissioningDate": "2022-03-22"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/20168",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/20170",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 20168: разрешение на ввод № 47-RU47504307-062К-2018. Дом ЕИСЖС 20170: разрешение на ввод № 47-RU47504307-062К-2018."
+    },
+    {
+      "key": "ru:complex:lo:kraski-leta",
+      "name": "Краски лета",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Краски лета",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Краски лета». Ленинградская область, Мурино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 32943",
+          "address": "Ленинградская область, Мурино, ЖК «Краски лета», дом ЕИСЖС 32943",
+          "commissioningDate": "2020-10-08"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/32943",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/"
+      ],
+      "notes": "Дом ЕИСЖС 32943: разрешение на ввод № 47-RU47504307-90-2014."
+    },
+    {
+      "key": "ru:complex:lo:zarechnyy-park",
+      "name": "Заречный парк",
+      "location": {
+        "fias_id": "1b0b169c-5a79-48b7-b340-8b64e560f080"
+      },
+      "developer": "ООО СЗ Инвестальянс",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Заречный парк». Ленинградская область, Новое Девяткино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 47089",
+          "address": "Ленинградская область, Новое Девяткино, ЖК «Заречный парк», дом ЕИСЖС 47089",
+          "commissioningDate": "2024-12-13"
+        },
+        {
+          "number": "ЕИСЖС 52384",
+          "address": "Ленинградская область, Новое Девяткино, ЖК «Заречный парк», дом ЕИСЖС 52384",
+          "commissioningDate": "2025-09-18"
+        },
+        {
+          "number": "ЕИСЖС 52861",
+          "address": "Ленинградская область, Новое Девяткино, ЖК «Заречный парк», дом ЕИСЖС 52861",
+          "commissioningDate": "2026-05-05"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/47089",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/52384",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/52861",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 47089: разрешение на ввод № 47-07-114-2024. Дом ЕИСЖС 52384: разрешение на ввод № 47-07-066-2025. Дом ЕИСЖС 52861: разрешение на ввод № 47-07-26-2026."
+    },
+    {
+      "key": "ru:complex:lo:kapralskiy-bereg",
+      "name": "Капральский Берег",
+      "location": {
+        "fias_id": "1b0b169c-5a79-48b7-b340-8b64e560f080"
+      },
+      "developer": "ООО СЗ Крокус",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Капральский Берег». Ленинградская область, Новое Девяткино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 70351",
+          "address": "Ленинградская область, Новое Девяткино, ЖК «Капральский Берег», дом ЕИСЖС 70351",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 1
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/70351"
+      ],
+      "notes": "Дом ЕИСЖС 70351: строительство подтверждено ЕИСЖС, проектная декларация № 47-001369."
+    },
+    {
+      "key": "ru:complex:lo:yanila-kantri",
+      "name": "Янила Кантри",
+      "location": {
+        "fias_id": "6434dbe8-6886-48f7-8ce3-3a90288fc28f"
+      },
+      "developer": "ООО СЗ ЛСТ Девелопмент",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Янила Кантри». Ленинградская область, Янино-1.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 38101",
+          "address": "Ленинградская область, Янино-1, ЖК «Янила Кантри», дом ЕИСЖС 38101",
+          "commissioningDate": "2022-08-31"
+        },
+        {
+          "number": "ЕИСЖС 39020",
+          "address": "Ленинградская область, Янино-1, ЖК «Янила Кантри», дом ЕИСЖС 39020",
+          "commissioningDate": "2023-05-05"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/38101",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/39020",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/"
+      ],
+      "notes": "Дом 38101 относится к «Янила Кантри», дом 39020 — к следующей очереди «Янила Кантри Клаб». Даты ввода 31.08.2022 и 05.05.2023 по разрешениям № 47-RU47504109-106К-2020 и № 47-07-041-2023."
+    },
+    {
+      "key": "ru:complex:lo:materik",
+      "name": "Материк",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Петрострой",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Материк». Ленинградская область, Мурино.",
+      "buildings": [
+        {
+          "number": "Секции Д, Е, Ж",
+          "address": "Ленинградская область, Мурино, ЖК «Материк», дом ЕИСЖС 21835",
+          "commissioningDate": "2022-12-30"
+        },
+        {
+          "number": "Секции В, Г",
+          "address": "Ленинградская область, Мурино, Воронцовский бульвар, дом 19, корпус 1",
+          "commissioningDate": "2021-07-06"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/21835",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/21836",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 21835: разрешение на ввод № 47-07-065-2022. Дом ЕИСЖС 21836: разрешение на ввод № 47-RU47504307-084К-2016."
+    },
+    {
+      "key": "ru:complex:lo:rozhdestvenskiy-kvartal",
+      "name": "Рождественский квартал",
+      "location": {
+        "fias_id": "06ed1fcc-e8f7-4375-a557-4cf5b95280eb"
+      },
+      "developer": "ООО Сзохта",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Рождественский квартал». Ленинградская область, Скотное.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 53612",
+          "address": "Ленинградская область, Скотное, ЖК «Рождественский квартал», дом ЕИСЖС 53612",
+          "commissioningDate": "2026-05-14"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/53612",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 53612: разрешение на ввод № 47-07-029-2026."
+    },
+    {
+      "key": "ru:complex:lo:okhtinskie-vysoty",
+      "name": "Охтинские высоты",
+      "location": {
+        "fias_id": "c8119beb-dcd2-4970-8268-86526ea08e42"
+      },
+      "developer": "ООО СЗ Новое Измерение Мистолово",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Охтинские высоты». Ленинградская область, Мистолово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 63379",
+          "address": "Ленинградская область, Мистолово, ЖК «Охтинские высоты», дом ЕИСЖС 63379"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/63379"
+      ],
+      "notes": "Дом ЕИСЖС 63379: строительство подтверждено ЕИСЖС, проектная декларация № 47-001254."
+    },
+    {
+      "key": "ru:complex:lo:eko-siti",
+      "name": "Эко-Сити",
+      "location": {
+        "fias_id": "c8119beb-dcd2-4970-8268-86526ea08e42"
+      },
+      "developer": "ООО СЗ Измайловский",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Эко-Сити». Ленинградская область, Мистолово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 13447",
+          "address": "Ленинградская область, Мистолово, ЖК «Эко-Сити», дом ЕИСЖС 13447",
+          "commissioningDate": "2020-01-10"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/13447",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/"
+      ],
+      "notes": "Ввод 10.01.2020 по разрешению № 47-RU47504302-016К-2016, в реестре первоначальный застройщик ООО «Карелия Девелопмент». Для карточки использован застройщик дома из ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:sertolovo-park",
+      "name": "Сертолово Парк",
+      "location": {
+        "fias_id": "79b806cd-e36c-48fc-b82c-8cbb5cfd9450"
+      },
+      "developer": "ООО СЗ Алгоритм Сертолово",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Сертолово Парк». Ленинградская область, Сертолово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 48054",
+          "address": "Ленинградская область, Сертолово, ЖК «Сертолово Парк», дом ЕИСЖС 48054",
+          "commissioningDate": "2025-09-09"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/48054",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 48054: разрешение на ввод № 47-08-060-2025."
+    },
+    {
+      "key": "ru:complex:lo:finskiy-kvartal",
+      "name": "Финский квартал",
+      "location": {
+        "fias_id": "70c7dd11-0cfc-4feb-9b0d-236dadcb1ee3"
+      },
+      "developer": "ООО СЗ Развитие Вектор",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Финский квартал». Ленинградская область, Лупполово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 61991",
+          "address": "Ленинградская область, Лупполово, ЖК «Финский квартал», дом ЕИСЖС 61991"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/61991"
+      ],
+      "notes": "Дом ЕИСЖС 61991: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:panorama-yukki",
+      "name": "Панорама Юкки",
+      "location": {
+        "fias_id": "70c7dd11-0cfc-4feb-9b0d-236dadcb1ee3"
+      },
+      "developer": "ООО СЗ Развитие Вектор",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Панорама Юкки». Ленинградская область, Лупполово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 61992",
+          "address": "Ленинградская область, Лупполово, ЖК «Панорама Юкки», дом ЕИСЖС 61992",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 2
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/61992"
+      ],
+      "notes": "Дом ЕИСЖС 61992: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:shotlandiya",
+      "name": "Шотландия",
+      "location": {
+        "fias_id": "06ed1fcc-e8f7-4375-a557-4cf5b95280eb"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Шотландия». Ленинградская область, Скотное.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 17779",
+          "address": "Ленинградская область, Скотное, ЖК «Шотландия», дом ЕИСЖС 17779",
+          "commissioningDate": "2023-05-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17779",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/"
+      ],
+      "notes": "Дом ЕИСЖС 17779: разрешение на ввод № 47-07-048-2023."
+    },
+    {
+      "key": "ru:complex:lo:garmoniya",
+      "name": "Эко-квартал Гармония",
+      "location": {
+        "fias_id": "ab287028-29c0-4fb9-bcb7-fc44ffd4b4ac"
+      },
+      "developer": "ООО СЗ Экострой",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Эко-квартал Гармония». Ленинградская область, Разбегаево.",
+      "buildings": [
+        {
+          "number": "Корпус 1.1",
+          "address": "Ленинградская область, Разбегаево, ЖК «Эко-квартал Гармония», дом ЕИСЖС 52458",
+          "commissioningDate": "2026-01-19"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/52458",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 52458: разрешение на ввод № 47-14-001-2026."
+    },
+    {
+      "key": "ru:complex:lo:point-toksovo",
+      "name": "Point Токсово",
+      "location": {
+        "fias_id": "6ead31ca-3aaf-4c5f-916b-4bfb82858644"
+      },
+      "developer": "ООО СЗ Серебряный ручей 2",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Point Токсово». Ленинградская область, Хиттолово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 59893",
+          "address": "Ленинградская область, Хиттолово, ЖК «Point Токсово», дом ЕИСЖС 59893"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/59893"
+      ],
+      "notes": "Дом ЕИСЖС 59893: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:nevskaya-istoriya",
+      "name": "Невская История",
+      "location": {
+        "fias_id": "21c207c8-7ba1-4ea9-920e-6a3ad08b0fd3"
+      },
+      "developer": "ООО Леноблстрой 47",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Невская История». Ленинградская область, Невская Дубровка.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 40253",
+          "address": "Ленинградская область, Невская Дубровка, ЖК «Невская История», дом ЕИСЖС 40253",
+          "commissioningDate": "2023-07-10"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/40253",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/"
+      ],
+      "notes": "Дом ЕИСЖС 40253: разрешение на ввод № 47-07-072-2023."
+    },
+    {
+      "key": "ru:complex:lo:murinskie-vysoty",
+      "name": "Муринские высоты",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО СЗЛК",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Муринские высоты». Ленинградская область, Мурино.",
+      "buildings": [
+        {
+          "number": "Корпус 2",
+          "address": "Ленинградская область, Мурино, ЖК «Муринские высоты», дом ЕИСЖС 13893",
+          "commissioningDate": "2020-10-19"
+        },
+        {
+          "number": "ЕИСЖС 13894",
+          "address": "Ленинградская область, Мурино, ЖК «Муринские высоты», дом ЕИСЖС 13894",
+          "commissioningDate": "2020-12-03"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/13893",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/13894",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/"
+      ],
+      "notes": "Дом ЕИСЖС 13893: разрешение на ввод № 47-RU47504307-142К-2016. Дом ЕИСЖС 13894: разрешение на ввод № 47-RU47504307-142К-2016."
+    },
+    {
+      "key": "ru:complex:lo:cds-severnyy",
+      "name": "ЦДС Северный",
+      "location": {
+        "fias_id": "d73506c5-015c-4c39-929a-696ea8144e16"
+      },
+      "developer": "ООО Инвесткапитал",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «ЦДС Северный». Ленинградская область, Мурино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 17396",
+          "address": "Ленинградская область, Мурино, ЖК «ЦДС Северный», дом ЕИСЖС 17396",
+          "commissioningDate": "2022-10-24"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17396",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 17396: разрешение на ввод № 47-RU47504307-012-2022."
+    },
+    {
+      "key": "ru:complex:lo:yolkki-village",
+      "name": "Yolkki Village",
+      "location": {
+        "fias_id": "06ed1fcc-e8f7-4375-a557-4cf5b95280eb"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Yolkki Village». Ленинградская область, Скотное.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 25919",
+          "address": "Ленинградская область, Скотное, Рождественская улица, дом 2, корпус 1",
+          "commissioningDate": "2023-05-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/25919",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/"
+      ],
+      "notes": "Дом ЕИСЖС 25919: разрешение на ввод № 47-07-050-2023."
+    },
+    {
+      "key": "ru:complex:lo:annino-city",
+      "name": "Аннино Сити",
+      "location": {
+        "fias_id": "e48a1d26-f32a-4b9c-8aed-a1c40277191d"
+      },
+      "developer": "ООО Спец Транс Сервис Специализированный Застройщик",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Аннино Сити». Ленинградская область, Аннино.",
+      "buildings": [
+        {
+          "number": "Корпус 8",
+          "address": "Ленинградская область, Аннино, улица Якова Золина, дом 34",
+          "commissioningDate": "2025-12-29"
+        },
+        {
+          "number": "ЕИСЖС 55423",
+          "address": "Ленинградская область, Аннино, ЖК «Аннино Сити», дом ЕИСЖС 55423",
+          "commissioningDate": "2025-12-29"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55426",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55423",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 55426: разрешение на ввод № 47-14-121-2025. Дом ЕИСЖС 55423: разрешение на ввод № 47-14-120-2025."
+    },
+    {
+      "key": "ru:complex:lo:vorontsovskiy",
+      "name": "Воронцовский квартал",
+      "location": {
+        "fias_id": "1b0b169c-5a79-48b7-b340-8b64e560f080"
+      },
+      "developer": "ООО СЗ Воронцовский",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Воронцовский квартал». Ленинградская область, Новое Девяткино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 52192",
+          "address": "Ленинградская область, Новое Девяткино, ЖК «Воронцовский квартал», дом ЕИСЖС 52192",
+          "commissioningDate": "2026-09-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/52192"
+      ],
+      "notes": "Дом ЕИСЖС 52192: разрешение на ввод № 06-02-4239/2026-2."
+    },
+    {
+      "key": "ru:complex:lo:lovo",
+      "name": "LOVO",
+      "location": {
+        "fias_id": "79b806cd-e36c-48fc-b82c-8cbb5cfd9450"
+      },
+      "developer": "ООО СЗ Дибуновская",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «LOVO». Ленинградская область, Сертолово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 19457",
+          "address": "Ленинградская область, Сертолово, улица Ларина, дом 11",
+          "commissioningDate": "2025-12-25"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/19457",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Дата и номер разрешения № 47-08-115-2025 приведены по реестру Ленинградской области. Дата совпадает с ЕИСЖС, где отличается код района в номере разрешения."
+    },
+    {
+      "key": "ru:complex:lo:edelveyss-vyborg",
+      "name": "Эдельвейс",
+      "location": {
+        "fias_id": "a4a3e3af-ce5a-4eba-9aae-36c350fa7fec"
+      },
+      "developer": "ООО СЗ Сервис Плюс",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Эдельвейс». Ленинградская область, Выборг.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 54649",
+          "address": "Ленинградская область, Выборг, ЖК «Эдельвейс», дом ЕИСЖС 54649",
+          "commissioningDate": "2026-06-18"
+        },
+        {
+          "number": "ЕИСЖС 54647",
+          "address": "Ленинградская область, Выборг, ЖК «Эдельвейс», дом ЕИСЖС 54647",
+          "commissioningDate": "2026-06-18"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/54649",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/54647",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 54649: разрешение на ввод № 47-01-041-2026. Дом ЕИСЖС 54647: разрешение на ввод № 47-01-041-2026."
+    },
+    {
+      "key": "ru:complex:lo:novyy-gorod-vyborg",
+      "name": "Новый город",
+      "location": {
+        "fias_id": "a4a3e3af-ce5a-4eba-9aae-36c350fa7fec"
+      },
+      "developer": "ООО СЗ Унистрой",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Новый город». Ленинградская область, Выборг.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 55454",
+          "address": "Ленинградская область, Выборг, 2-я Южная улица, дом 6",
+          "commissioningDate": "2025-12-29"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55454",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 55454: разрешение на ввод № 47-01-122-2025."
+    },
+    {
+      "key": "ru:complex:lo:malaya-finlyandiya",
+      "name": "Малая Финляндия",
+      "location": {
+        "fias_id": "a4a3e3af-ce5a-4eba-9aae-36c350fa7fec"
+      },
+      "developer": "ООО Капстрой",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Малая Финляндия». Ленинградская область, Выборг.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 41271",
+          "address": "Ленинградская область, Выборг, ЖК «Малая Финляндия», дом ЕИСЖС 41271",
+          "commissioningDate": "2023-12-26"
+        },
+        {
+          "number": "ЕИСЖС 41270",
+          "address": "Ленинградская область, Выборг, ЖК «Малая Финляндия», дом ЕИСЖС 41270",
+          "commissioningDate": "2023-12-26"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/41271",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/41270",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/"
+      ],
+      "notes": "Дом ЕИСЖС 41271: разрешение на ввод № 47-01-167-2023. Дом ЕИСЖС 41270: разрешение на ввод № 47-01-167-2023."
+    },
+    {
+      "key": "ru:complex:lo:art-park",
+      "name": "Арт Парк",
+      "location": {
+        "fias_id": "c90b9fd4-f0ad-4a04-8473-5e81fe1a0333"
+      },
+      "developer": "ООО СЗ Алгоритм Девелопмент",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Арт Парк». Ленинградская область, Щеглово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 64794",
+          "address": "Ленинградская область, Щеглово, улица Генерала Щеглова, дом 3",
+          "commissioningDate": "2026-07-08"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/64794",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2026-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 64794: разрешение на ввод № 47-07-052-2026."
+    },
+    {
+      "key": "ru:complex:lo:algoritm-kvinta",
+      "name": "Алгоритм Квинта",
+      "location": {
+        "fias_id": "c90b9fd4-f0ad-4a04-8473-5e81fe1a0333"
+      },
+      "developer": "ООО СЗ Алгоритм Девелопмент",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Алгоритм Квинта». Ленинградская область, Щеглово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 73027",
+          "address": "Ленинградская область, Щеглово, ЖК «Алгоритм Квинта», дом ЕИСЖС 73027"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/73027"
+      ],
+      "notes": "Дом ЕИСЖС 73027: строительство подтверждено ЕИСЖС, проектная декларация № 47-001427."
+    },
+    {
+      "key": "ru:complex:lo:ogonki",
+      "name": "Огоньки",
+      "location": {
+        "fias_id": "c70a5280-c482-4f6e-801a-cdd6851eab50"
+      },
+      "developer": "ООО СЗ Южное",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Огоньки». Ленинградская область, Всеволожск.",
+      "buildings": [
+        {
+          "number": "Очередь 1, корпус 1",
+          "address": "Ленинградская область, Всеволожск, Взлётная улица, дом 14",
+          "commissioningDate": "2025-12-29"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/58317",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 58317: разрешение на ввод № 47-07-123-2025."
+    },
+    {
+      "key": "ru:complex:lo:nevskiy-bereg",
+      "name": "Невский берег",
+      "location": {
+        "fias_id": "21c207c8-7ba1-4ea9-920e-6a3ad08b0fd3"
+      },
+      "developer": "ООО СЗ Ленжилстрой 47",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Невский берег». Ленинградская область, Невская Дубровка.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 52064",
+          "address": "Ленинградская область, Невская Дубровка, Невская улица, дом 2",
+          "commissioningDate": "2024-12-23"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/52064",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2024-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 52064: разрешение на ввод № 47-07-119-2024."
+    },
+    {
+      "key": "ru:complex:lo:nege-eco",
+      "name": "Эко-квартал Нега",
+      "location": {
+        "fias_id": "1b0b169c-5a79-48b7-b340-8b64e560f080"
+      },
+      "developer": "ООО СЗ Зенит",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Эко-квартал Нега». Ленинградская область, Новое Девяткино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 56469",
+          "address": "Ленинградская область, Новое Девяткино, ЖК «Эко-квартал Нега», дом ЕИСЖС 56469",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 3
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/56469"
+      ],
+      "notes": "Дом ЕИСЖС 56469: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:vsev-gorod",
+      "name": "Всевгород",
+      "location": {
+        "fias_id": "b2fa82b5-f00b-4565-8e86-e319e1e6e6ca"
+      },
+      "developer": "ООО СЗ Романовка 1",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Всевгород». Ленинградская область, Романовка.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 64665",
+          "address": "Ленинградская область, Романовка, ЖК «Всевгород», дом ЕИСЖС 64665"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/64665"
+      ],
+      "notes": "Дом ЕИСЖС 64665: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:evropeyskiy-park",
+      "name": "Европейский парк",
+      "location": {
+        "fias_id": "98cd19c4-e172-4fa3-a81d-7caedeec669b"
+      },
+      "developer": "ООО СЗ Инвестторг 6-1",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Европейский парк». Ленинградская область, Кудрово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 4951",
+          "address": "Ленинградская область, Кудрово, ЖК «Европейский парк», дом ЕИСЖС 4951",
+          "commissioningDate": "2023-06-05"
+        },
+        {
+          "number": "ЕИСЖС 4952",
+          "address": "Ленинградская область, Кудрово, ЖК «Европейский парк», дом ЕИСЖС 4952",
+          "commissioningDate": "2022-04-29"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/4951",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/4952",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/"
+      ],
+      "notes": "Дом ЕИСЖС 4951: разрешение на ввод № 47-07-058-2023. Дом ЕИСЖС 4952: разрешение на ввод № 47-RU47504303-039К-2017."
+    },
+    {
+      "key": "ru:complex:lo:geometriya",
+      "name": "Геометрия",
+      "location": {
+        "fias_id": "98cd19c4-e172-4fa3-a81d-7caedeec669b"
+      },
+      "developer": "ООО СЗ Инвестторг 6-3",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Геометрия». Ленинградская область, Кудрово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 4950",
+          "address": "Ленинградская область, Кудрово, ЖК «Геометрия», дом ЕИСЖС 4950",
+          "commissioningDate": "2022-04-29"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/4950",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 4950: разрешение на ввод № 47-RU47504303-157К-2016."
+    },
+    {
+      "key": "ru:complex:lo:svetlo",
+      "name": "СветЛО",
+      "location": {
+        "fias_id": "c70a5280-c482-4f6e-801a-cdd6851eab50"
+      },
+      "developer": "ООО СЗ Мельничный Ручей",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «СветЛО». Ленинградская область, Всеволожск.",
+      "buildings": [
+        {
+          "number": "Корпус 7",
+          "address": "Ленинградская область, Всеволожск, ЖК «СветЛО», дом ЕИСЖС 66711"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/66711"
+      ],
+      "notes": "Дом ЕИСЖС 66711: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:storony-sveta-2",
+      "name": "Стороны света-2",
+      "location": {
+        "fias_id": "7db77c8e-fb17-4f25-999b-95732a3baef5"
+      },
+      "developer": "ООО СЗ Янино",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Стороны света-2». Ленинградская область, Бугры.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 55580",
+          "address": "Ленинградская область, Бугры, ЖК «Стороны света-2», дом ЕИСЖС 55580",
+          "commissioningDate": "2025-12-19"
+        },
+        {
+          "number": "ЕИСЖС 55582",
+          "address": "Ленинградская область, Бугры, ЖК «Стороны света-2», дом ЕИСЖС 55582",
+          "commissioningDate": "2025-12-19"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55580",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/55582",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/"
+      ],
+      "notes": "Дом ЕИСЖС 55580: разрешение на ввод № 47-07-106-2025. Дом ЕИСЖС 55582: разрешение на ввод № 47-07-106-2025."
+    },
+    {
+      "key": "ru:complex:lo:dubrova-na-neve",
+      "name": "Дубровка на Неве",
+      "location": {
+        "fias_id": "21c207c8-7ba1-4ea9-920e-6a3ad08b0fd3"
+      },
+      "developer": "ООО Невский Форт",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Дубровка на Неве». Ленинградская область, Невская Дубровка.",
+      "buildings": [
+        {
+          "number": "Корпус 9",
+          "address": "Ленинградская область, Невская Дубровка, Советская улица, корпус 9",
+          "commissioningDate": "2020-06-30"
+        },
+        {
+          "number": "Корпус 10",
+          "address": "Ленинградская область, Невская Дубровка, Советская улица, корпус 10",
+          "commissioningDate": "2020-06-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/30013",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/30014",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/"
+      ],
+      "notes": "Дом ЕИСЖС 30013: разрешение на ввод № 47-RU47504102-011-2016. Дом ЕИСЖС 30014: разрешение на ввод № 47-RU47504102-011-2016."
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "version": 2,
+  "metadata": {
+    "region": "Ленинградская область",
+    "prepared_on": "2026-11-27",
+    "coverage": "Дополнение по карточкам жилых домов ЕИСЖС и опубликованным разрешениям. Полная пообъектная выгрузка ЕИСЖС недоступна.",
+    "source_registries": [
+      "https://xn--80az8a.xn--d1aqf.xn--p1ai/"
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:lo:shcheglovskaya-usadba",
+      "name": "Щегловская усадьба",
+      "location": {
+        "fias_id": "c90b9fd4-f0ad-4a04-8473-5e81fe1a0333"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Ленинградской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Щегловская усадьба». Ленинградская область, посёлок Щеглово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 17787",
+          "address": "Ленинградская область, посёлок Щеглово, ЖК «Щегловская усадьба», дом ЕИСЖС 17787",
+          "commissioningDate": "2022-12-30"
+        },
+        {
+          "number": "ЕИСЖС 17788",
+          "address": "Ленинградская область, посёлок Щеглово, ЖК «Щегловская усадьба», дом ЕИСЖС 17788",
+          "commissioningDate": "2022-12-30"
+        },
+        {
+          "number": "ЕИСЖС 17789",
+          "address": "Ленинградская область, посёлок Щеглово, ЖК «Щегловская усадьба», дом ЕИСЖС 17789",
+          "commissioningDate": "2022-12-30"
+        },
+        {
+          "number": "ЕИСЖС 17790",
+          "address": "Ленинградская область, посёлок Щеглово, ЖК «Щегловская усадьба», дом ЕИСЖС 17790",
+          "commissioningDate": "2022-12-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17787",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17788",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17789",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17790"
+      ],
+      "notes": "Дом 17787: разрешение на ввод № 47-07-064-2022. Дом 17788: разрешение на ввод № 47-07-064-2022. Дом 17789: разрешение на ввод № 47-07-064-2022. Дом 17790: разрешение на ввод № 47-07-064-2022."
+    },
+    {
+      "key": "ru:complex:lo:ekografiya",
+      "name": "Экография",
+      "location": {
+        "fias_id": "9d922e60-ae6e-434e-9bc7-19fe46f17d9a"
+      },
+      "developer": "ООО СЗ Охта Групп - Петергоф",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Экография». Ленинградская область, деревня Ольгино, Ломоносовский район.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 54463",
+          "address": "Ленинградская область, деревня Ольгино, Ломоносовский район, ЖК «Экография», дом ЕИСЖС 54463"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/54463"
+      ],
+      "notes": "Дом 54463: строится по данным карточки ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:kvartal-uyutnyy-novosele",
+      "name": "Квартал Уютный",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "developer": "ООО СЗ Проект-Строй Новоселье",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Квартал Уютный». Ленинградская область, Новоселье, Ломоносовский район.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 64400",
+          "address": "Ленинградская область, Новоселье, Ломоносовский район, ЖК «Квартал Уютный», дом ЕИСЖС 64400"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/64400"
+      ],
+      "notes": "Дом 64400: строится по данным карточки ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:lo:grona-lund",
+      "name": "Grona Lund",
+      "location": {
+        "fias_id": "c90b9fd4-f0ad-4a04-8473-5e81fe1a0333"
+      },
+      "developer": "ООО СЗ Грёна Лунд",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Grona Lund». Ленинградская область, Всеволожский район, посёлок Щеглово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 3641",
+          "address": "Ленинградская область, Всеволожский район, посёлок Щеглово, ЖК «Grona Lund», дом ЕИСЖС 3641",
+          "commissioningYear": 2026,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "ЕИСЖС 3640",
+          "address": "Ленинградская область, посёлок Щеглово, улица Рябиновая Роща, дом 4, корпус 6",
+          "commissioningYear": 2021,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/3641",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/3640"
+      ],
+      "notes": "Дом 3641: строится по данным карточки ЕИСЖС. Ввод дома ЕИСЖС 3640 указан в IV квартале 2021 года. Плановый ввод дома ЕИСЖС 3641 указан в IV квартале 2026 года."
+    },
+    {
+      "key": "ru:complex:lo:arhitektor-kudrovo",
+      "name": "Архитектор",
+      "location": {
+        "fias_id": "98cd19c4-e172-4fa3-a81d-7caedeec669b"
+      },
+      "developer": "ООО СЗ ЛСТ Девелопмент",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Архитектор». Ленинградская область, Кудрово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 34373",
+          "address": "Ленинградская область, г. Кудрово",
+          "commissioningYear": 2021,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/34373",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8/%D1%81%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2-2021/%D0%BA%D1%83%D0%B4%D1%80%D0%BE%D0%B2%D0%BE/"
+      ],
+      "notes": "Дом 34373. Введён в эксплуатацию по данным ЕИСЖС в IV квартале 2021 года."
+    },
+    {
+      "key": "ru:complex:lo:tallinskiy-park",
+      "name": "Таллинский парк",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "developer": "ООО СЗ Строй-Эксперт",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Таллинский парк». Ленинградская область, Новоселье.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 67171",
+          "address": "Ленинградская область, Городской поселок Новоселье",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "ЕИСЖС 72369",
+          "address": "Ленинградская область, Городской поселок Новоселье",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/67171",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8/%D1%81%D1%82%D1%80%D0%BE%D1%8F%D1%89%D0%B8%D0%B5%D1%81%D1%8F/%D0%BB%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/72369"
+      ],
+      "notes": "Дом 67171. Строится по данным ЕИСЖС. Плановый ввод — IV квартал 2027 года. Дом 72369. Строится по данным ЕИСЖС. Плановый ввод — IV квартал 2028 года."
+    },
+    {
+      "key": "ru:complex:lo:dogma-yukki",
+      "name": "Догма Юкки",
+      "location": {
+        "fias_id": "5bbcc18f-8c45-413a-95ca-3319c2f5838d"
+      },
+      "developer": "ООО СЗ Догма-7",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Догма Юкки». Ленинградская область, Порошкино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 71095",
+          "address": "Ленинградская область, Деревня Порошкино",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "ЕИСЖС 71096",
+          "address": "Ленинградская область, Деревня Порошкино",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 4
+        },
+        {
+          "number": "ЕИСЖС 69351",
+          "address": "Ленинградская область, Деревня Порошкино",
+          "commissioningYear": 2028,
+          "commissioningQuarter": 3
+        },
+        {
+          "number": "ЕИСЖС 72215",
+          "address": "Ленинградская область, Деревня Порошкино",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 2
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/71095",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8/%D1%81%D1%82%D1%80%D0%BE%D1%8F%D1%89%D0%B8%D0%B5%D1%81%D1%8F/%D0%BB%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/71096",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/69351",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/72215"
+      ],
+      "notes": "Дом 71095. Строится по данным ЕИСЖС. Плановый ввод — IV квартал 2028 года. Дом 71096. Строится по данным ЕИСЖС. Плановый ввод — IV квартал 2028 года. Дом 69351. Строится по данным ЕИСЖС. Плановый ввод — III квартал 2028 года. Дом 72215. Строится по данным ЕИСЖС. Плановый ввод — II квартал 2029 года. По второй очереди застройщик — ООО СЗ Д Проект-9."
+    },
+    {
+      "key": "ru:complex:lo:rauni-tosno",
+      "name": "Рауни",
+      "location": {
+        "fias_id": "165119d1-6555-4473-8b90-46ec517b4076"
+      },
+      "developer": "ООО СЗ ТСК-1",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Рауни». Ленинградская область, Тосно, улица Тотмина.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 68059",
+          "address": "Ленинградская область, Город Тосно, Улица Тотмина",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/68059",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8/%D1%81%D1%82%D1%80%D0%BE%D1%8F%D1%89%D0%B8%D0%B5%D1%81%D1%8F/%D0%BB%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C/"
+      ],
+      "notes": "Дом 68059. Строится по данным ЕИСЖС. Плановый ввод — IV квартал 2027 года."
+    },
+    {
+      "key": "ru:complex:lo:mistola-hills",
+      "name": "Mistola Hills",
+      "location": {
+        "fias_id": "c8119beb-dcd2-4970-8268-86526ea08e42"
+      },
+      "developer": "ООО Карелия Девелопмент",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Малоэтажный жилой комплекс в деревне Мистолово Всеволожского района Ленинградской области.",
+      "buildings": [
+        {
+          "number": "4-1",
+          "address": "Ленинградская область, д. Мистолово, ул. Горная, дом 27, корпус 2",
+          "commissioningDate": "2020-01-10"
+        },
+        {
+          "number": "4-2",
+          "address": "Ленинградская область, д. Мистолово, ул. Горная, дом 27, корпус 4",
+          "commissioningDate": "2020-01-10"
+        },
+        {
+          "number": "4-3",
+          "address": "Ленинградская область, д. Мистолово, ул. Горная, дом 27, корпус 5",
+          "commissioningDate": "2020-01-10"
+        },
+        {
+          "number": "4-4",
+          "address": "Ленинградская область, д. Мистолово, ул. Горная, дом 27, корпус 6",
+          "commissioningDate": "2020-01-10"
+        }
+      ],
+      "sources": [
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/"
+      ],
+      "notes": "Вторая очередь. Разрешение на ввод № 47-RU47504302-016К-2016 от 10 января 2020 года."
+    },
+    {
+      "key": "ru:complex:lo:eta-village-novosele",
+      "name": "ETA Village Новоселье",
+      "developer": "ООО СЗ Городские кварталы",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «ETA Village Новоселье». Ленинградская область, Новоселье.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 32662",
+          "address": "Ленинградская область, Новоселье, ЖК «ETA Village Новоселье», дом ЕИСЖС 32662",
+          "commissioningDate": "2021-07-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/32662"
+      ],
+      "notes": "Разрешение на ввод № 47-RU47511103-039К-2019."
+    },
+    {
+      "key": "ru:complex:lo:vysshiy-pilotazh",
+      "name": "Высший пилотаж",
+      "developer": "ООО «Специализированный застройщик „Лидер“»",
+      "location": {
+        "fias_id": "d193a2f8-4ea1-406a-ba9a-698ae19caeb7"
+      },
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Высший пилотаж». Ленинградская область, Гатчина, улица Красных Военлётов.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 27096",
+          "address": "Ленинградская область, Гатчина, улица Красных Военлётов, ЖК «Высший пилотаж», дом ЕИСЖС 27096",
+          "commissioningDate": "2020-09-21"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/27096",
+        "https://xn--80adlciagfn4aivt1fzb.xn--p1ai/view/"
+      ],
+      "notes": "Разрешение на ввод № 47-RU47506102-110К-2018."
+    },
+    {
+      "key": "ru:complex:lo:brusnika-v-novosele",
+      "name": "Брусника в Новоселье",
+      "developer": "ООО Выдача Ключей",
+      "location": {
+        "fias_id": "f25d6f40-8448-4500-a419-20072912d8d4"
+      },
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Брусника в Новоселье». Ленинградская область, Новоселье.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 67179",
+          "address": "Ленинградская область, Новоселье, ЖК «Брусника в Новоселье», дом ЕИСЖС 67179",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 2
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/67179",
+        "https://spbguru.ru/novostroyki/5198-zhk-brusnika-v-novoselye/photos"
+      ],
+      "notes": "Дом ЕИСЖС 67179 строится. Плановый ввод — II квартал 2027 года."
+    },
+    {
+      "key": "ru:complex:lo:yamburg-haus",
+      "name": "Ямбург Хаус",
+      "developer": "ООО СЗ Элит.Строй",
+      "location": {
+        "fias_id": "ef14bc6b-dd76-4264-bb40-c0fd8a60985b"
+      },
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Ямбург Хаус». Ленинградская область, Кингисепп.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 70159",
+          "address": "Ленинградская область, Кингисепп, ЖК «Ямбург Хаус», дом ЕИСЖС 70159"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/70159",
+        "https://yond.group/yamburg-house/"
+      ],
+      "notes": "Дом ЕИСЖС 70159 строится."
+    },
+    {
+      "key": "ru:complex:lo:iq-gatchina",
+      "name": "IQ Гатчина",
+      "location": {
+        "fias_id": "d193a2f8-4ea1-406a-ba9a-698ae19caeb7"
+      },
+      "developer": "ГК Ленстройтрест",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал «IQ Гатчина» на улице Чехова. Застройщик также использует название «Ю Гатчина». Пятая очередь введена в 2025 году, шестая строится. ЕИСЖС указывает плановый ввод в IV квартале 2027 года.\n\nШестая очередь: ID ЕИСЖС 69420, юридический застройщик ООО «СЗ УК Петрокоминвест».",
+      "buildings": [
+        {
+          "number": "6 очередь",
+          "address": "Ленинградская область, г. Гатчина, улица Чехова, ЖК «IQ Гатчина», шестая очередь",
+          "commissioningYear": 2027,
+          "commissioningQuarter": 4,
+          "keyHandoverDate": "2028-12-27"
+        }
+      ],
+      "sources": [
+        "https://iq-gatchina.ru/",
+        "https://6543210.ru/kompaniya/press_centr/gk_lenstroytrest_otkryvaet_prodazhi_v_finalnoy_ocheredi_zhk_iq_gatchina/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2020/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2021/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/vydannye-razresheniya-v-2022-godu/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/2023-god/",
+        "https://kgsn.lenobl.ru/ru/deyatelnost/vydacha-razreshenij-na-stroitelstvo-i-na-vvod-obektov-v-ekspluataciyu/razresheniya-vydannye-v-2025-godu/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/69420",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BA/%D0%B6%D0%BA-%D1%8E-%D0%B3%D0%B0%D1%82%D1%87%D0%B8%D0%BD%D0%B0-69420/"
+      ],
+      "notes": "Дом ЕИСЖС 69420 связан с карточкой шестой очереди. Источник планового срока — результат проверки ЕИСЖС от 3 октября 2026 года и проектная декларация № 47-001357."
+    }
+  ]
+}

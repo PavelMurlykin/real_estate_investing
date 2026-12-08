@@ -11,6 +11,7 @@ from core.views import health_check
 urlpatterns = [
     path('health/', health_check, name='health_check'),
     path('admin/', admin.site.urls),
+    path('api/v1/', include('api_v1.urls', namespace='api_v1')),
     path('users/', include('users.urls', namespace='users')),
     path('', include('homepage.urls')),
     path('locations/', include('location.urls', namespace='location')),
@@ -19,7 +20,10 @@ urlpatterns = [
     path('api/', include('property.api_urls')),
     path('mortgage/', include('mortgage.urls', namespace='mortgage')),
     path('customers/', include('customer.urls', namespace='customer')),
+    path('', include('react_frontend.urls', namespace='react_frontend')),
 ]
+
+handler404 = 'react_frontend.views.frontend_not_found'
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

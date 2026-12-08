@@ -32,6 +32,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-real_estate_investing_password}
       DB_HOST: db
       DB_PORT: 5432
+      GAR_CACHE_DIRECTORY: /app/location-import-cache
     depends_on:
       db:
         condition: service_healthy
@@ -40,12 +41,43 @@ services:
     volumes:
       - staticfiles:/app/staticfiles
       - mediafiles:/app/media
+      - location_import_cache:/app/location-import-cache
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=5).read()"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 30s
+
+  location-import-worker:
+    build: .
+    restart: unless-stopped
+    entrypoint: []
+    command: ["python", "manage.py", "process_location_imports"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DJANGO_SETTINGS_MODULE: real_estate_investing.settings
+      DISABLE_KEY_RATE_SCHEDULER: "1"
+      SECRET_KEY: ${SECRET_KEY:-unsafe-compose-development-secret-key-change-me}
+      DB_NAME: ${DB_NAME:-real_estate_investing}
+      DB_USER: ${DB_USER:-real_estate_investing}
+      DB_PASSWORD: ${DB_PASSWORD:-real_estate_investing_password}
+      DB_HOST: db
+      DB_PORT: 5432
+      GAR_CACHE_DIRECTORY: /app/location-import-cache
+    depends_on:
+      web:
+        condition: service_healthy
+    volumes:
+      - location_import_cache:/app/location-import-cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.path.getmtime('/tmp/location-import-worker-heartbeat') < 120"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
 
   nginx:
     image: nginx:1.27-alpine
@@ -70,3 +102,4 @@ volumes:
   postgres_data:
   staticfiles:
   mediafiles:
+  location_import_cache:

@@ -4,7 +4,7 @@ from decimal import Decimal
 from django.test import SimpleTestCase
 
 from trench_mortgage.models import Trench, TrenchMortgageCalculation
-from trench_mortgage.views import (
+from trench_mortgage.calculations import (
     _calculate_months_remaining,
     _calculate_trench_mortgage,
     _parse_trench_inputs,

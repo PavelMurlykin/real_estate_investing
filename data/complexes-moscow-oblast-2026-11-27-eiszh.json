@@ -1,0 +1,264 @@
+{
+  "version": 2,
+  "metadata": {
+    "region": "Московская область",
+    "prepared_on": "2026-11-27",
+    "coverage": "Дополнение по карточкам жилых домов ЕИСЖС и опубликованным разрешениям. Полная пообъектная выгрузка ЕИСЖС недоступна.",
+    "source_registries": [
+      "https://xn--80az8a.xn--d1aqf.xn--p1ai/",
+      "https://minzhil.mosreg.ru/"
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:mo:yauza-park-mytishchi",
+      "name": "Яуза парк",
+      "location": {
+        "fias_id": "5f290be7-14ff-4ccd-8bc8-2871a9ca9d5f"
+      },
+      "developer": "ООО СЗ НМ-Консалт",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Яуза парк». Московская область, Мытищи.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 50158",
+          "address": "Московская область, Город Мытищи, Улица Колонцова",
+          "commissioningYear": 2025,
+          "commissioningQuarter": 3
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/50158",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8/%D1%81%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2-2025/%D0%BC%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C/"
+      ],
+      "notes": "Дом 50158. Введён в эксплуатацию по данным ЕИСЖС в III квартале 2025 года."
+    },
+    {
+      "key": "ru:complex:mo:dolina-yauzy",
+      "name": "Долина Яузы",
+      "location": {
+        "fias_id": "5f290be7-14ff-4ccd-8bc8-2871a9ca9d5f"
+      },
+      "developer": "ООО СЗ Спутник",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Долина Яузы». Московская область, Мытищи.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 48247",
+          "address": "Московская область, Город Мытищи",
+          "commissioningYear": 2025,
+          "commissioningQuarter": 1
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/48247",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8/%D1%81%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2-2025/%D0%BC%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C/"
+      ],
+      "notes": "Дом 48247. Введён в эксплуатацию по данным ЕИСЖС в I квартале 2025 года."
+    },
+    {
+      "key": "ru:complex:mo:kiovo-lobnya",
+      "name": "Киово",
+      "location": {
+        "fias_id": "67c493d4-d141-407e-868b-dafc289503f3"
+      },
+      "developer": "ООО СЗ НВ - 5",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Киово». Московская область, Лобня.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 73461",
+          "address": "Московская область, Город Лобня, Проезд Свободный, д. 3",
+          "commissioningYear": 2029,
+          "commissioningQuarter": 4
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/73461",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8/%D0%BE%D1%82-%D0%B7%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%89%D0%B8%D0%BA%D0%B0-%D0%BD%D0%BE%D0%B2%D0%BE%D0%B5-%D0%B2%D1%80%D0%B5%D0%BC%D1%8F-%D0%B4%D0%B5%D0%B2%D0%B5%D0%BB%D0%BE%D0%BF%D0%BC%D0%B5%D0%BD%D1%82/%D0%BB%D0%BE%D0%B1%D0%BD%D1%8F/"
+      ],
+      "notes": "Дом 73461. Строится по данным ЕИСЖС. Плановый ввод — IV квартал 2029 года."
+    },
+    {
+      "key": "ru:complex:mo:skolkovo-one",
+      "name": "Skolkovo ONE",
+      "location": {
+        "fias_id": "4e97f861-8b33-4f7b-ae94-695ec9d53f02"
+      },
+      "developer": "ООО СЗ Земельные Активы",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Skolkovo ONE». Московская область, Заречье.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 44330",
+          "address": "Московская область, Рабочий поселок Заречье",
+          "commissioningYear": 2025,
+          "commissioningQuarter": 3
+        },
+        {
+          "number": "ЕИСЖС 44331",
+          "address": "Московская область, Рабочий поселок Заречье",
+          "commissioningYear": 2025,
+          "commissioningQuarter": 3
+        },
+        {
+          "number": "ЕИСЖС 44332",
+          "address": "Московская область, Рабочий поселок Заречье",
+          "commissioningYear": 2025,
+          "commissioningQuarter": 3
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44330",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8/%D1%81%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2-2025/%D0%BC%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C/",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44331",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44332"
+      ],
+      "notes": "Дом 44330. Введён в эксплуатацию по данным ЕИСЖС в III квартале 2025 года. Дом 44331. Введён в эксплуатацию по данным ЕИСЖС в III квартале 2025 года. Дом 44332. Введён в эксплуатацию по данным ЕИСЖС в III квартале 2025 года."
+    },
+    {
+      "key": "ru:complex:mo:bereg-khimki",
+      "name": "Берег",
+      "location": {
+        "fias_id": "d76255c8-3173-4db5-a39b-badd3ebdf851"
+      },
+      "developer": "ООО СЗ Монтажстрой",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Берег». Московская область, Химки.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 63895",
+          "address": "Московская область, Химки, ЖК «Берег», дом ЕИСЖС 63895"
+        },
+        {
+          "number": "ЕИСЖС 63896",
+          "address": "Московская область, Химки, ЖК «Берег», дом ЕИСЖС 63896"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/63895",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/63896"
+      ],
+      "notes": "Дом 63895: строится по данным карточки ЕИСЖС. Дом 63896: строится по данным карточки ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:troitskaya-sloboda",
+      "name": "Троицкая Слобода",
+      "location": {
+        "fias_id": "7baaac39-aa31-4712-893d-51ef80124a86"
+      },
+      "developer": "ООО СЗ Берендей",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Троицкая Слобода». Московская область, Сергиев Посад.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 65463",
+          "address": "Московская область, Сергиев Посад, ЖК «Троицкая Слобода», дом ЕИСЖС 65463"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/65463"
+      ],
+      "notes": "Дом 65463: строится по данным карточки ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:ekograd-na-mikoyana",
+      "name": "Экоград на Микояна",
+      "developer": "ООО Фирма Гефест-ЛТД",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "location": {
+        "fias_id": "d76255c8-3173-4db5-a39b-badd3ebdf851"
+      },
+      "description": "Жилой комплекс в микрорайоне Сходня города Химки. Корпус 2 введён в эксплуатацию в январе 2020 года.",
+      "buildings": [
+        {
+          "number": "2",
+          "address": "Московская область, Химки, микрорайон Сходня, улица Микояна, дом 23, корпус 2",
+          "commissioningDate": "2020-01-10"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/24558"
+      ],
+      "notes": "Дата ввода корпуса 2 сверена по опубликованному разрешению."
+    },
+    {
+      "key": "ru:complex:mo:zagorodnyy-kvartal",
+      "name": "Загородный квартал",
+      "developer": "ООО СЗ Шереметьево-4",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "location": {
+        "fias_id": "d76255c8-3173-4db5-a39b-badd3ebdf851"
+      },
+      "description": "Жилой комплекс «Загородный квартал» в Химках. Включён жилой дом с опубликованным разрешением на ввод от июля 2020 года.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 26827",
+          "address": "Московская область, Химки, ЖК «Загородный квартал», дом ЕИСЖС 26827",
+          "commissioningDate": "2020-07-22"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/26827"
+      ],
+      "notes": "Разрешение на ввод № RU50-10-16224-2020."
+    },
+    {
+      "key": "ru:complex:mo:kvartal-saburovo",
+      "name": "Квартал Сабурово",
+      "location": {
+        "fias_id": "50aef21b-37b6-4b9d-a270-03a4dc7fb3ea"
+      },
+      "developer": "ООО СЗ Самолет-Сабурово-1",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой квартал около Сабурова в городском округе Красногорск. Два дома значатся строящимися в ЕИСЖС. Реестр сообщает о переносе сроков.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 49943",
+          "address": "Московская область, Сабурово, ЖК «Квартал Сабурово», дом ЕИСЖС 49943"
+        },
+        {
+          "number": "ЕИСЖС 50014",
+          "address": "Московская область, Сабурово, ЖК «Квартал Сабурово», дом ЕИСЖС 50014"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/49943",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/50014",
+        "https://realty.yandex.ru/moskva_i_moskovskaya_oblast/kupit/novostrojka/kvartal-saburovo-3243319/"
+      ],
+      "notes": "Сведения о строительстве сверены по проектным декларациям № 50-003722 и № 50-003723. Класс указан в карточке проекта."
+    },
+    {
+      "key": "ru:complex:mo:yuzhnaya-dolina",
+      "name": "Южная долина",
+      "location": {
+        "fias_id": "15d096d8-414a-483e-8488-278bf53b4b75"
+      },
+      "developer": "ООО СЗ К Проект",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Архитектурный пригород Южная долина» в посёлке Мещерино. Многоквартирный дом в 4-м районе введён в июле 2026 года.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 57490",
+          "address": "Московская область, посёлок Мещерино, район 4, дом ЕИСЖС 57490",
+          "commissioningDate": "2026-07-06"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D1%8B/%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3-%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BA/%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82/57490"
+      ],
+      "notes": "Разрешение на ввод № RU50-21-38466-2026. В карточке ЕИСЖС дом указан как типовой."
+    }
+  ]
+}

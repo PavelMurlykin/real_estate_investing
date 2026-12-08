@@ -1,90 +1,28 @@
 from django.urls import path
 
-from . import views
+from react_frontend.views import react_page
 
 app_name = 'property'
 
 urlpatterns = [
-    path(
-        'dictionaries/',
-        views.DictionaryCatalogView.as_view(),
-        name='dictionary_catalog',
-    ),
-    path(
-        'company-groups/',
-        views.CompanyGroupListView.as_view(),
-        name='company_group_list',
-    ),
-    path(
-        'company-groups/create/',
-        views.CompanyGroupCreateView.as_view(),
-        name='company_group_create',
-    ),
-    path(
-        'company-groups/<int:pk>/update/',
-        views.CompanyGroupUpdateView.as_view(),
-        name='company_group_update',
-    ),
-    path(
-        'company-groups/<int:pk>/delete/',
-        views.CompanyGroupDeleteView.as_view(),
-        name='company_group_delete',
-    ),
-    path(
-        'developers/', views.DeveloperListView.as_view(), name='developer_list'
-    ),
-    path(
-        'developers/create/',
-        views.DeveloperCreateView.as_view(),
-        name='developer_create',
-    ),
-    path(
-        'developers/import-registry/',
-        views.DeveloperRegistryImportView.as_view(),
-        name='developer_registry_import',
-    ),
-    path(
-        'developers/<int:pk>/update/',
-        views.DeveloperUpdateView.as_view(),
-        name='developer_update',
-    ),
-    path(
-        'developers/<int:pk>/delete/',
-        views.DeveloperDeleteView.as_view(),
-        name='developer_delete',
-    ),
-    path(
-        'complexes/',
-        views.RealEstateComplexListView.as_view(),
-        name='complex_list',
-    ),
-    path(
-        'complexes/create/',
-        views.RealEstateComplexCreateView.as_view(),
-        name='complex_create',
-    ),
-    path(
-        'complexes/<int:pk>/update/',
-        views.RealEstateComplexUpdateView.as_view(),
-        name='complex_update',
-    ),
-    path(
-        'complexes/<int:pk>/',
-        views.RealEstateComplexDetailView.as_view(),
-        name='complex_detail',
-    ),
-    path(
-        'complexes/<int:pk>/delete/',
-        views.RealEstateComplexDeleteView.as_view(),
-        name='complex_delete',
-    ),
-    path('', views.PropertyListView.as_view(), name='list'),
-    path('create/', views.PropertyCreateView.as_view(), name='create'),
-    path('<int:pk>/', views.PropertyDetailView.as_view(), name='detail'),
-    path(
-        '<int:pk>/update/', views.PropertyUpdateView.as_view(), name='update'
-    ),
-    path(
-        '<int:pk>/delete/', views.PropertyDeleteView.as_view(), name='delete'
-    ),
+    path('dictionaries/', react_page, name='dictionary_catalog'),
+    path('company-groups/', react_page, name='company_group_list'),
+    path('company-groups/create/', react_page, name='company_group_create'),
+    path('company-groups/<int:pk>/update/', react_page, name='company_group_update'),
+    path('company-groups/<int:pk>/delete/', react_page, name='company_group_delete'),
+    path('developers/', react_page, name='developer_list'),
+    path('developers/create/', react_page, name='developer_create'),
+    path('developers/import-registry/', react_page, name='developer_registry_import'),
+    path('developers/<int:pk>/update/', react_page, name='developer_update'),
+    path('developers/<int:pk>/delete/', react_page, name='developer_delete'),
+    path('complexes/', react_page, name='complex_list'),
+    path('complexes/create/', react_page, name='complex_create'),
+    path('complexes/<int:pk>/update/', react_page, name='complex_update'),
+    path('complexes/<int:pk>/', react_page, name='complex_detail'),
+    path('complexes/<int:pk>/delete/', react_page, name='complex_delete'),
+    path('', react_page, name='list'),
+    path('create/', react_page, name='create'),
+    path('<int:pk>/', react_page, name='detail'),
+    path('<int:pk>/update/', react_page, name='update'),
+    path('<int:pk>/delete/', react_page, name='delete'),
 ]

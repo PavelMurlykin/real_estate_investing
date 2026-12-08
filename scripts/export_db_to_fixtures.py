@@ -41,8 +41,6 @@ def _is_local_app(app_config) -> bool:
         return False
     if app_config.name.startswith('django.'):
         return False
-    if app_config.name.startswith('django_bootstrap5'):
-        return False
     return True
 
 

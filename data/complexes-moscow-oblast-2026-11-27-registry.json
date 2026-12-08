@@ -1,0 +1,1055 @@
+{
+  "version": 2,
+  "metadata": {
+    "region": "Московская область",
+    "prepared_on": "2026-11-27",
+    "coverage": "ЖК, отсутствие которых в RealtyFlow и ввод с 2020 года либо строительство подтверждены при сверке с официальными источниками.",
+    "source_registries": [
+      "https://xn--80az8a.xn--d1aqf.xn--p1ai/",
+      "https://minzhil.mosreg.ru/dokumenty/gosudarstvennye-uslugi/vydannye-razresheniya",
+      "https://minzhil.mosreg.ru/download/document/17025250",
+      "https://minzhil.mosreg.ru/download/document/16260652",
+      "https://minzhil.mosreg.ru/download/document/15462923",
+      "https://minzhil.mosreg.ru/download/document/16260653"
+    ],
+    "notes": [
+      "Дата ввода относится к указанному дому. Если подтверждено строительство, плановая дата приведена только при подтверждении квартала.",
+      "Класс «Эконом» соответствует обозначению «Типовой» в ЕИСЖС."
+    ]
+  },
+  "complexes": [
+    {
+      "key": "ru:complex:mo:vosem-klenov",
+      "name": "8 клёнов",
+      "location": {
+        "fias_id": "63fcf18a-365e-451f-baee-8d09ac50b773"
+      },
+      "developer": "ООО СЗ 8 Кленов",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «8 клёнов». Московская область, Красногорск.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 39566",
+          "address": "Московская область, Красногорск, ЖК «8 клёнов», дом ЕИСЖС 39566",
+          "commissioningDate": "2024-06-18"
+        },
+        {
+          "number": "Корпус 4",
+          "address": "Московская область, Красногорск, ЖК «8 клёнов», дом ЕИСЖС 39567",
+          "commissioningDate": "2024-06-18"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/39566",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/39567",
+        "https://minzhil.mosreg.ru/download/document/15462923"
+      ],
+      "notes": "Дом ЕИСЖС 39566: разрешение на ввод № RU50-11-27926-2024. Дом ЕИСЖС 39567: разрешение на ввод № RU50-11-27926-2024."
+    },
+    {
+      "key": "ru:complex:mo:divnoe",
+      "name": "Дивное",
+      "location": {
+        "fias_id": "a46dd154-edb6-4a41-b495-6744893733d5"
+      },
+      "developer": "ООО СЗ Дивное-Сити",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Дивное». Московская область, Ближние Прудищи.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 34827",
+          "address": "Московская область, Ближние Прудищи, ЖК «Дивное», дом ЕИСЖС 34827",
+          "commissioningDate": "2023-03-02"
+        },
+        {
+          "number": "Корпус 16",
+          "address": "Московская область, Ближние Прудищи, ЖК «Дивное», дом ЕИСЖС 28877",
+          "commissioningDate": "2022-07-14"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/34827",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/28877"
+      ],
+      "notes": "Дом ЕИСЖС 34827: разрешение на ввод № RU50-21-23433-2023. Дом ЕИСЖС 28877: разрешение на ввод № RU50-21-21889-2022."
+    },
+    {
+      "key": "ru:complex:mo:kvartal-strogino",
+      "name": "Квартал Строгино",
+      "location": {
+        "fias_id": "63fcf18a-365e-451f-baee-8d09ac50b773"
+      },
+      "developer": "ООО СЗ Самолет-Строгино Парк",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Квартал Строгино». Московская область, Красногорск.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 59505",
+          "address": "Московская область, Красногорск, ЖК «Квартал Строгино», дом ЕИСЖС 59505"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/59505"
+      ],
+      "notes": "Дом ЕИСЖС 59505: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:gorod-kurort-may",
+      "name": "Город-курорт Май",
+      "location": {
+        "fias_id": "aa323bc7-d5e9-4d1e-9ee3-19ddf98a8b89"
+      },
+      "developer": "ООО Лещ Констракшн",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Город-курорт Май». Московская область, Горки.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 12013",
+          "address": "Московская область, Горки, дом 21",
+          "commissioningDate": "2020-01-30"
+        },
+        {
+          "number": "ЕИСЖС 12011",
+          "address": "Московская область, Горки, дом 19",
+          "commissioningDate": "2020-03-10"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/12013",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/12011"
+      ],
+      "notes": "Дом ЕИСЖС 12013: разрешение на ввод № RU50-21-15264-2020. Дом ЕИСЖС 12011: разрешение на ввод № RU50-21-15491-2020."
+    },
+    {
+      "key": "ru:complex:mo:lukino-varino",
+      "name": "Лукино-Варино",
+      "location": {
+        "fias_id": "977398ca-8984-4787-9657-09a17df418b4"
+      },
+      "developer": "ООО СЗ Группа компаний СУ 22",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Лукино-Варино». Московская область, Свердловский.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 30972",
+          "address": "Московская область, Свердловский, ЖК «Лукино-Варино», дом ЕИСЖС 30972",
+          "commissioningDate": "2021-06-23"
+        },
+        {
+          "number": "ЕИСЖС 5813",
+          "address": "Московская область, Свердловский, ЖК «Лукино-Варино», дом ЕИСЖС 5813",
+          "commissioningDate": "2020-03-05"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/30972",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/5813"
+      ],
+      "notes": "Дом ЕИСЖС 30972: разрешение на ввод № RU50-14-18714-2021. Дом ЕИСЖС 5813: разрешение на ввод № RU50-14-15467-2020."
+    },
+    {
+      "key": "ru:complex:mo:novye-kotelniki",
+      "name": "Новые Котельники",
+      "location": {
+        "fias_id": "67488a01-ccb7-4638-bcad-117db0fbe9a3"
+      },
+      "developer": "ООО СЗ Котельники",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Новые Котельники». Московская область, Котельники.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 41764",
+          "address": "Московская область, Котельники, ЖК «Новые Котельники», дом ЕИСЖС 41764",
+          "commissioningDate": "2025-08-27"
+        },
+        {
+          "number": "Корпус 5",
+          "address": "Московская область, Котельники, ЖК «Новые Котельники», дом ЕИСЖС 30783",
+          "commissioningDate": "2022-02-07"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/41764",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/30783",
+        "https://minzhil.mosreg.ru/download/document/16260652",
+        "https://rusich.group/kotelniki/news/"
+      ],
+      "notes": "Дата ввода дома 41764 — 27.08.2025 по разрешению № RU50-22-33966-2025, дома 30783 — 07.02.2022 по разрешению № RU50-22-20735-2022. Проект «Новые Котельники» опубликован отдельно от соседнего проекта «Русич Котельники Парк»."
+    },
+    {
+      "key": "ru:complex:mo:novoe-biserovo-2",
+      "name": "Новое Бисерово 2",
+      "location": {
+        "fias_id": "5490aaaf-e325-4500-92aa-0e925f5fb367"
+      },
+      "developer": "ООО Акваспорт",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Новое Бисерово 2». Московская область, Бисерово.",
+      "buildings": [
+        {
+          "number": "Корпус 20",
+          "address": "Московская область, Бисерово, ЖК «Новое Бисерово 2», дом ЕИСЖС 22377",
+          "commissioningDate": "2022-03-11"
+        },
+        {
+          "number": "Корпус 18",
+          "address": "Московская область, Бисерово, ЖК «Новое Бисерово 2», дом ЕИСЖС 22375",
+          "commissioningDate": "2022-03-11"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/22377",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/22375"
+      ],
+      "notes": "Дом ЕИСЖС 22377: разрешение на ввод № RU50-16-21161-2022. Дом ЕИСЖС 22375: разрешение на ввод № RU50-16-21161-2022."
+    },
+    {
+      "key": "ru:complex:mo:oliva",
+      "name": "Олива",
+      "location": {
+        "fias_id": "05770a69-bc84-49bc-a52d-95c68de3714b"
+      },
+      "developer": "ООО СЗ Вн Город",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Олива». Московская область, Лесной Городок.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 58289",
+          "address": "Московская область, Лесной Городок, ЖК «Олива», дом ЕИСЖС 58289",
+          "commissioningDate": "2026-08-31"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/58289",
+        "https://minzhil.mosreg.ru/download/document/17025250"
+      ],
+      "notes": "Дом ЕИСЖС 58289: разрешение на ввод № RU50-20-39071-2026."
+    },
+    {
+      "key": "ru:complex:mo:lesnoy-kholmy",
+      "name": "Лесной",
+      "location": {
+        "fias_id": "a4fd50a6-2ebe-459c-adf4-96997de91ed2"
+      },
+      "developer": "ООО Холмы",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Лесной». Московская область, Холмы.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 32334",
+          "address": "Московская область, Холмы, ЖК «Лесной», дом ЕИСЖС 32334",
+          "commissioningDate": "2021-10-27"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/32334"
+      ],
+      "notes": "Дом ЕИСЖС 32334: разрешение на ввод № RU50-30-19842-2021."
+    },
+    {
+      "key": "ru:complex:mo:vremena-goda-aprelevka",
+      "name": "Времена года",
+      "location": {
+        "fias_id": "17b4ba8a-4300-44e4-bbf7-5f0a8118ddf5"
+      },
+      "developer": "ООО СЗ СтартСК",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Времена года». Московская область, Апрелевка.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 59184",
+          "address": "Московская область, Апрелевка, ЖК «Времена года», дом ЕИСЖС 59184",
+          "commissioningDate": "2026-02-25"
+        },
+        {
+          "number": "ЕИСЖС 59192",
+          "address": "Московская область, Апрелевка, ЖК «Времена года», дом ЕИСЖС 59192",
+          "commissioningDate": "2026-02-25"
+        },
+        {
+          "number": "ЕИСЖС 59201",
+          "address": "Московская область, Апрелевка, ЖК «Времена года», дом ЕИСЖС 59201",
+          "commissioningDate": "2026-02-25"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/59184",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/59192",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/59201",
+        "https://minzhil.mosreg.ru/download/document/17025250"
+      ],
+      "notes": "Дом ЕИСЖС 59184: разрешение на ввод № RU50-26-36866-2026. Дом ЕИСЖС 59192: разрешение на ввод № RU50-26-36868-2026. Дом ЕИСЖС 59201: разрешение на ввод № RU50-26-36867-2026."
+    },
+    {
+      "key": "ru:complex:mo:gogol-park",
+      "name": "Гоголь Парк",
+      "location": {
+        "fias_id": "427b4e19-f221-4abc-8904-81f7409c1ce3"
+      },
+      "developer": "ООО Специализированный застройщик Экострой",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Гоголь Парк». Московская область, Люберцы.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 47822",
+          "address": "Московская область, Люберцы, улица Гоголя, дом 3",
+          "commissioningDate": "2025-06-30"
+        },
+        {
+          "number": "ЕИСЖС 12092",
+          "address": "Московская область, Люберцы, ЖК «Гоголь Парк», дом ЕИСЖС 12092",
+          "commissioningDate": "2020-11-26"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/47822",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/12092",
+        "https://minzhil.mosreg.ru/download/document/16260652"
+      ],
+      "notes": "Дата ввода дома 47822 — 30.06.2025 по разрешению № RU50-22-33097-2025. Полное наименование застройщика приведено по разрешению. Дата ввода дома 12092 — 26.11.2020 по разрешению № RU50-22-17070-2020."
+    },
+    {
+      "key": "ru:complex:mo:liberty",
+      "name": "Liberty",
+      "location": {
+        "fias_id": "427b4e19-f221-4abc-8904-81f7409c1ce3"
+      },
+      "developer": "ООО СЗ Шоссейная",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Liberty». Московская область, Люберцы.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 44989",
+          "address": "Московская область, Люберцы, ЖК «Liberty», дом ЕИСЖС 44989",
+          "commissioningDate": "2024-11-15"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44989",
+        "https://minzhil.mosreg.ru/download/document/15462923"
+      ],
+      "notes": "Дом ЕИСЖС 44989: разрешение на ввод № RU50-22-29799-2024."
+    },
+    {
+      "key": "ru:complex:mo:pervyy-lermontovskiy",
+      "name": "Первый Лермонтовский",
+      "location": {
+        "fias_id": "427b4e19-f221-4abc-8904-81f7409c1ce3"
+      },
+      "developer": "ООО СЗ Юг Столицы",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Первый Лермонтовский». Московская область, Люберцы.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 44603",
+          "address": "Московская область, Люберцы, ЖК «Первый Лермонтовский», дом ЕИСЖС 44603",
+          "commissioningDate": "2024-09-25"
+        },
+        {
+          "number": "ЕИСЖС 40687",
+          "address": "Московская область, Люберцы, ЖК «Первый Лермонтовский», дом ЕИСЖС 40687",
+          "commissioningDate": "2023-12-26"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44603",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/40687",
+        "https://minzhil.mosreg.ru/download/document/15462923"
+      ],
+      "notes": "Дом ЕИСЖС 44603: разрешение на ввод № RU50-22-29143-2024. Дом ЕИСЖС 40687: разрешение на ввод № RU50-22-26064-2023."
+    },
+    {
+      "key": "ru:complex:mo:mikrorayon-krasnogorskiy",
+      "name": "Красногорский",
+      "location": {
+        "fias_id": "77580de0-05f8-45a5-af3e-5d99d687ad9f"
+      },
+      "developer": "ООО Град",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Красногорский». Московская область, Нахабино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 19204",
+          "address": "Московская область, Нахабино, ЖК «Красногорский», дом ЕИСЖС 19204",
+          "commissioningDate": "2022-12-30"
+        },
+        {
+          "number": "ЕИСЖС 8111",
+          "address": "Московская область, Нахабино, ЖК «Красногорский», дом ЕИСЖС 8111",
+          "commissioningDate": "2021-05-31"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/19204",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/8111"
+      ],
+      "notes": "Дом ЕИСЖС 19204: разрешение на ввод № RU50-11-23103-2022. Дом ЕИСЖС 8111: разрешение на ввод № RU50-11-18007-2021."
+    },
+    {
+      "key": "ru:complex:mo:skazka-pavlovskaya-sloboda",
+      "name": "Сказка",
+      "location": {
+        "fias_id": "dbdf3682-6461-443f-b7ab-7d00dc5dd927"
+      },
+      "developer": "ООО СЗ Маги",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Сказка». Московская область, Павловская Слобода.",
+      "buildings": [
+        {
+          "number": "Дом 44",
+          "address": "Московская область, Павловская Слобода, ЖК «Сказка», дом ЕИСЖС 35628",
+          "commissioningDate": "2023-12-24"
+        },
+        {
+          "number": "Дом 61",
+          "address": "Московская область, Павловская Слобода, ЖК «Сказка», дом ЕИСЖС 35635",
+          "commissioningDate": "2023-08-31"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/35628",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/35635"
+      ],
+      "notes": "Дом ЕИСЖС 35628: разрешение на ввод № RU50-08-26011-2023. Дом ЕИСЖС 35635: разрешение на ввод № RU50-08-24831-2023."
+    },
+    {
+      "key": "ru:complex:mo:molodyozhnyy-5",
+      "name": "Молодёжный-5",
+      "location": {
+        "fias_id": "d4dadcfd-355d-4fe9-963d-48ad122a7778"
+      },
+      "developer": "ООО СЗ Стройиндустрия",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Молодёжный-5». Московская область, Солнечногорск.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 50165",
+          "address": "Московская область, Солнечногорск, переулок Механизаторов",
+          "commissioningDate": "2024-09-27"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/50165",
+        "https://minzhil.mosreg.ru/download/document/15462923"
+      ],
+      "notes": "Дом ЕИСЖС 50165: разрешение на ввод № RU50-09-29194-2024."
+    },
+    {
+      "key": "ru:complex:mo:mishino",
+      "name": "Мишино",
+      "location": {
+        "fias_id": "d76255c8-3173-4db5-a39b-badd3ebdf851"
+      },
+      "developer": "ООО СЗ Ю-Инвест",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Мишино». Московская область, Химки.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 44893",
+          "address": "Московская область, Химки, ЖК «Мишино», дом ЕИСЖС 44893",
+          "commissioningDate": "2026-06-23"
+        },
+        {
+          "number": "ЕИСЖС 44675",
+          "address": "Московская область, Химки, ЖК «Мишино», дом ЕИСЖС 44675",
+          "commissioningDate": "2025-06-11"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44893",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/44675",
+        "https://minzhil.mosreg.ru/download/document/16260652",
+        "https://minzhil.mosreg.ru/download/document/17025250"
+      ],
+      "notes": "Дом ЕИСЖС 44893: разрешение на ввод № RU50-10-38259-2026. Дом ЕИСЖС 44675: разрешение на ввод № RU50-10-32803-2025."
+    },
+    {
+      "key": "ru:complex:mo:novoe-vidnoe",
+      "name": "Новое Видное",
+      "location": {
+        "fias_id": "aa323bc7-d5e9-4d1e-9ee3-19ddf98a8b89"
+      },
+      "developer": "ООО СЗ Самолет-Калиновка",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Новое Видное». Московская область, Горки.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 50891",
+          "address": "Московская область, Горки, ЖК «Новое Видное», дом ЕИСЖС 50891",
+          "commissioningDate": "2025-11-28"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/50891",
+        "https://minzhil.mosreg.ru/download/document/16260652"
+      ],
+      "notes": "Дом ЕИСЖС 50891: разрешение на ввод № RU50-21-35566-2025."
+    },
+    {
+      "key": "ru:complex:mo:malye-veshki",
+      "name": "Малые Вешки",
+      "location": {
+        "fias_id": "4754134c-5658-4064-926a-ffc5e581a6fb"
+      },
+      "developer": "ООО СЗ МИСУ",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Малые Вешки». Московская область, Вешки.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 47076",
+          "address": "Московская область, Вешки, ЖК «Малые Вешки», дом ЕИСЖС 47076",
+          "commissioningDate": "2025-04-25"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/47076",
+        "https://minzhil.mosreg.ru/download/document/16260652"
+      ],
+      "notes": "Дом ЕИСЖС 47076: разрешение на ввод № RU50-12-31907-2025."
+    },
+    {
+      "key": "ru:complex:mo:odintsovskie-kvartaly",
+      "name": "Одинцовские кварталы",
+      "location": {
+        "fias_id": "1d023f2a-034d-4dcb-a8aa-8ddb652f3e0a"
+      },
+      "developer": "АО СЗ Вектор Недвижимости",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Одинцовские кварталы». Московская область, Солманово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 51887",
+          "address": "Московская область, Солманово, ЖК «Одинцовские кварталы», дом ЕИСЖС 51887",
+          "commissioningDate": "2024-12-23"
+        },
+        {
+          "number": "ЕИСЖС 51856",
+          "address": "Московская область, Солманово, ЖК «Одинцовские кварталы», дом ЕИСЖС 51856",
+          "commissioningDate": "2024-12-23"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/51887",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/51856",
+        "https://minzhil.mosreg.ru/download/document/15462923"
+      ],
+      "notes": "Дом ЕИСЖС 51887: разрешение на ввод № RU50-20-30380-2024. Дом ЕИСЖС 51856: разрешение на ввод № RU50-20-30376-2024."
+    },
+    {
+      "key": "ru:complex:mo:futuro-park",
+      "name": "Футуро Парк",
+      "location": {
+        "fias_id": "bd35d894-43e2-46dc-9c05-4b7def81eaae"
+      },
+      "developer": "ООО Инвестлэнд",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Футуро Парк». Московская область, Покровское.",
+      "buildings": [
+        {
+          "number": "Корпус 66",
+          "address": "Московская область, Покровское, ЖК «Футуро Парк», дом ЕИСЖС 11024",
+          "commissioningDate": "2023-02-07"
+        },
+        {
+          "number": "Корпус 54",
+          "address": "Московская область, Покровское, ЖК «Футуро Парк», дом ЕИСЖС 11013",
+          "commissioningDate": "2022-05-05"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/11024",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/11013"
+      ],
+      "notes": "Дом ЕИСЖС 11024: разрешение на ввод № RU50-08-23294-2023. Дом ЕИСЖС 11013: разрешение на ввод № RU50-08-21477-2022."
+    },
+    {
+      "key": "ru:complex:mo:atlantis-mytishchi",
+      "name": "Атлантис",
+      "location": {
+        "fias_id": "5f290be7-14ff-4ccd-8bc8-2871a9ca9d5f"
+      },
+      "developer": "ООО СЗ Сервисвертикаль",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Атлантис». Московская область, Мытищи.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 43707",
+          "address": "Московская область, Мытищи, ЖК «Атлантис», дом ЕИСЖС 43707",
+          "commissioningDate": "2024-06-11"
+        },
+        {
+          "number": "ЕИСЖС 43879",
+          "address": "Московская область, Мытищи, ЖК «Атлантис», дом ЕИСЖС 43879",
+          "commissioningDate": "2024-04-11"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/43707",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/43879",
+        "https://minzhil.mosreg.ru/download/document/15462923"
+      ],
+      "notes": "Дом ЕИСЖС 43707: разрешение на ввод № RU50-12-27850-2024. Дом ЕИСЖС 43879: разрешение на ввод № RU50-12-27297-2024."
+    },
+    {
+      "key": "ru:complex:mo:tsvetochnyy-gorod",
+      "name": "Цветочный город",
+      "location": {
+        "fias_id": "5f290be7-14ff-4ccd-8bc8-2871a9ca9d5f"
+      },
+      "developer": "АО СЗ Стройтэкс-Недвижимость",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Цветочный город». Московская область, Мытищи.",
+      "buildings": [
+        {
+          "number": "Корпус 13",
+          "address": "Московская область, Мытищи, Яузская улица",
+          "commissioningDate": "2025-09-26"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/41180",
+        "https://minzhil.mosreg.ru/download/document/16260652"
+      ],
+      "notes": "Дом ЕИСЖС 41180: разрешение на ввод № RU50-12-34502-2025."
+    },
+    {
+      "key": "ru:complex:mo:mytishchi-city",
+      "name": "Мытищи Сити",
+      "location": {
+        "fias_id": "5f290be7-14ff-4ccd-8bc8-2871a9ca9d5f"
+      },
+      "developer": "ООО СЗ Ломоносов Девелопмент",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Мытищи Сити». Московская область, Мытищи.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 48266",
+          "address": "Московская область, Мытищи, ЖК «Мытищи Сити», дом ЕИСЖС 48266",
+          "commissioningDate": "2026-03-27"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/48266",
+        "https://minzhil.mosreg.ru/download/document/17025250"
+      ],
+      "notes": "Дом ЕИСЖС 48266: разрешение на ввод № RU50-12-37241-2026."
+    },
+    {
+      "key": "ru:complex:mo:dom-na-bakovke",
+      "name": "Дом на Баковке",
+      "location": {
+        "fias_id": "6ae8ad9e-aa6c-4849-92d8-8e637059c9b0"
+      },
+      "developer": "ООО Соцпромстрой",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Дом на Баковке». Московская область, Одинцово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 28287",
+          "address": "Московская область, Одинцово, ЖК «Дом на Баковке», дом ЕИСЖС 28287",
+          "commissioningDate": "2022-10-17"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/28287"
+      ],
+      "notes": "Дом ЕИСЖС 28287: разрешение на ввод № RU50-20-22463-2022."
+    },
+    {
+      "key": "ru:complex:mo:pokolenie-pervyh",
+      "name": "Поколение Первых",
+      "location": {
+        "fias_id": "819d6910-b4d1-474f-ad10-c1fa944dfca4"
+      },
+      "developer": "ООО СЗ Профи-Королев",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Поколение Первых». Московская область, Королёв.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 65455",
+          "address": "Московская область, Королёв, ЖК «Поколение Первых», дом ЕИСЖС 65455"
+        },
+        {
+          "number": "ЕИСЖС 72637",
+          "address": "Московская область, Королёв, ЖК «Поколение Первых», дом ЕИСЖС 72637"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/65455",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/72637",
+        "https://minzhil.mosreg.ru/download/document/16260653"
+      ],
+      "notes": "Дом ЕИСЖС 65455: строительство подтверждено ЕИСЖС, разрешение № RU50-45-31754-2025. Дом ЕИСЖС 72637: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:kvartal-31",
+      "name": "31 Квартал",
+      "location": {
+        "fias_id": "7f22cfa4-34fa-4fa0-bcb0-620cd8402cfa"
+      },
+      "developer": "ООО СЗ Профи-31",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «31 Квартал». Московская область, Пушкино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 56028",
+          "address": "Московская область, Пушкино, Ярославское шоссе",
+          "commissioningDate": "2026-06-05"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/56028",
+        "https://minzhil.mosreg.ru/download/document/17025250"
+      ],
+      "notes": "Дом ЕИСЖС 56028: разрешение на ввод № RU50-13-38087-2026."
+    },
+    {
+      "key": "ru:complex:mo:riga-hills",
+      "name": "Riga Hills",
+      "location": {
+        "fias_id": "823f53d9-cd50-4bc7-a66d-bf081c9544f1"
+      },
+      "developer": "ООО СЗ ЖК Яркий. Рига",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Riga Hills». Московская область, Бузланово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 53592",
+          "address": "Московская область, Бузланово, ЖК «Riga Hills», дом ЕИСЖС 53592",
+          "commissioningDate": "2026-06-19"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/53592",
+        "https://minzhil.mosreg.ru/download/document/17025250"
+      ],
+      "notes": "Дом ЕИСЖС 53592: разрешение на ввод № RU50-11-38225-2026."
+    },
+    {
+      "key": "ru:complex:mo:povarovo-molodyozhnyy-2",
+      "name": "Поварово Молодёжный-2",
+      "location": {
+        "fias_id": "83e806b6-987f-44a1-b710-8f1b922fa10e"
+      },
+      "developer": "ООО СЗ Стройиндустрия",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Поварово Молодёжный-2». Московская область, Поварово.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 62992",
+          "address": "Московская область, Поварово, Школьная улица"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/62992"
+      ],
+      "notes": "Дом ЕИСЖС 62992: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:maydanovo-park",
+      "name": "Майданово Парк",
+      "location": {
+        "fias_id": "2365151a-7a78-4af5-a8fb-a4faff856df5"
+      },
+      "developer": "ООО Компания Техностройолимп",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Майданово Парк». Московская область, Клин.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 17122",
+          "address": "Московская область, Клин, ЖК «Майданово Парк», дом ЕИСЖС 17122",
+          "commissioningDate": "2024-02-09"
+        },
+        {
+          "number": "ЕИСЖС 34709",
+          "address": "Московская область, Клин, ЖК «Майданово Парк», дом ЕИСЖС 34709",
+          "commissioningDate": "2023-04-05"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/17122",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/34709",
+        "https://minzhil.mosreg.ru/download/document/15462923"
+      ],
+      "notes": "Дом ЕИСЖС 17122: разрешение на ввод № RU50-03-26592-2024. Дом ЕИСЖС 34709: разрешение на ввод № RU50-03-23666-2023."
+    },
+    {
+      "key": "ru:complex:mo:krasnaya-gorka-podolsk",
+      "name": "Красная горка",
+      "location": {
+        "fias_id": "b22cf685-e391-42c8-aab5-a9aadb9193d4"
+      },
+      "developer": "ООО СЗ Восточный1",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Красная горка». Московская область, Подольск.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 59538",
+          "address": "Московская область, Подольск, Садовая улица, дом 14"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/59538"
+      ],
+      "notes": "Дом ЕИСЖС 59538: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:pushkar",
+      "name": "Пушкарь",
+      "location": {
+        "fias_id": "7f22cfa4-34fa-4fa0-bcb0-620cd8402cfa"
+      },
+      "developer": "Фонд защиты прав граждан — участников долевого строительства Московской области",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Пушкарь». Московская область, Пушкино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 45558",
+          "address": "Московская область, Пушкино, ЖК «Пушкарь», дом ЕИСЖС 45558",
+          "commissioningDate": "2023-08-09"
+        },
+        {
+          "number": "ЕИСЖС 45555",
+          "address": "Московская область, Пушкино, ЖК «Пушкарь», дом ЕИСЖС 45555",
+          "commissioningDate": "2023-08-09"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/45558",
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/45555"
+      ],
+      "notes": "Дом ЕИСЖС 45558: разрешение на ввод № RU50-13-24612-2023. Дом ЕИСЖС 45555: разрешение на ввод № RU50-13-24599-2023."
+    },
+    {
+      "key": "ru:complex:mo:ivanteevka-2020",
+      "name": "Ивантеевка 2020",
+      "location": {
+        "fias_id": "e12cf909-779a-4352-af51-7a2a07668f60"
+      },
+      "developer": "ООО СЗ Казачий торговый дом",
+      "real_estate_class": "Эконом",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Ивантеевка 2020». Московская область, Ивантеевка.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 14210",
+          "address": "Московская область, Ивантеевка, ЖК «Ивантеевка 2020», дом ЕИСЖС 14210",
+          "commissioningDate": "2024-12-10"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/14210",
+        "https://minzhil.mosreg.ru/download/document/15462923"
+      ],
+      "notes": "Дом ЕИСЖС 14210: разрешение на ввод № RU50-43-30139-2024."
+    },
+    {
+      "key": "ru:complex:mo:novaya-ivanteevka",
+      "name": "Новая Ивантеевка",
+      "location": {
+        "fias_id": "e12cf909-779a-4352-af51-7a2a07668f60"
+      },
+      "developer": "ООО СЗ Заводская-1",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Новая Ивантеевка». Московская область, Ивантеевка.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 62044",
+          "address": "Московская область, Ивантеевка, Заводская улица"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/62044"
+      ],
+      "notes": "Дом ЕИСЖС 62044: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:novoe-pavlovo",
+      "name": "Новое Павлово",
+      "location": {
+        "fias_id": "77580de0-05f8-45a5-af3e-5d99d687ad9f"
+      },
+      "developer": "ООО СЗ Сосновый Парк",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Новое Павлово». Московская область, Нахабино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 72027",
+          "address": "Московская область, Нахабино, ЖК «Новое Павлово», дом ЕИСЖС 72027"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/72027"
+      ],
+      "notes": "Дом ЕИСЖС 72027: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:kollektsiya",
+      "name": "Коллекция",
+      "location": {
+        "fias_id": "77580de0-05f8-45a5-af3e-5d99d687ad9f"
+      },
+      "developer": "ООО СЗ РКС-Нахабино",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Коллекция». Московская область, Нахабино.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 68196",
+          "address": "Московская область, Нахабино, ЖК «Коллекция», дом ЕИСЖС 68196"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/68196"
+      ],
+      "notes": "Дом ЕИСЖС 68196: строительство подтверждено ЕИСЖС."
+    },
+    {
+      "key": "ru:complex:mo:donskoy-kolomna",
+      "name": "Донской",
+      "location": {
+        "fias_id": "b367fb03-29f9-4dac-8d85-01595cfb6ad9"
+      },
+      "developer": "ООО СЗ РК-Газсетьсервис Коломна",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Донской». Московская область, Коломна.",
+      "buildings": [
+        {
+          "number": "Позиция 10",
+          "address": "Московская область, Коломна, ЖК «Донской», дом ЕИСЖС 57963",
+          "commissioningDate": "2026-02-06"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/57963",
+        "https://minzhil.mosreg.ru/download/document/17025250"
+      ],
+      "notes": "Дом ЕИСЖС 57963: разрешение на ввод № RU50-57-36651-2026."
+    },
+    {
+      "key": "ru:complex:mo:teatralnyy-ramenskoe",
+      "name": "Театральный",
+      "location": {
+        "fias_id": "a54506e0-5641-4d8c-b543-7bcce2c9887f"
+      },
+      "developer": "ООО СЗ Джи Три Ильинский",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Театральный». Московская область, Раменское.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 61266",
+          "address": "Московская область, Раменское, Театральная улица",
+          "commissioningDate": "2026-04-30"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/61266",
+        "https://minzhil.mosreg.ru/download/document/17025250"
+      ],
+      "notes": "Дом ЕИСЖС 61266: разрешение на ввод № RU50-23-37672-2026."
+    },
+    {
+      "key": "ru:complex:mo:frunzenskiy",
+      "name": "Фрунзенский",
+      "location": {
+        "fias_id": "d76255c8-3173-4db5-a39b-badd3ebdf851"
+      },
+      "developer": "ООО СЗ РКП",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Фрунзенский». Московская область, Химки.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 41332",
+          "address": "Московская область, Химки, ЖК «Фрунзенский», дом ЕИСЖС 41332",
+          "commissioningDate": "2026-04-10"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/41332",
+        "https://minzhil.mosreg.ru/download/document/17025250"
+      ],
+      "notes": "Дом ЕИСЖС 41332: разрешение на ввод № RU50-10-37427-2026."
+    },
+    {
+      "key": "ru:complex:mo:riverhouse-shchelkovo",
+      "name": "Риверхаус",
+      "location": {
+        "fias_id": "c38a33c1-8f16-4454-bbf4-656d6b8b1739"
+      },
+      "developer": "ООО СЗ ИЛП Владимир",
+      "real_estate_class": "Бизнес",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Риверхаус». Московская область, Щёлково.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 45959",
+          "address": "Московская область, Щёлково, Советская улица, дом 60",
+          "commissioningDate": "2023-07-20"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/45959"
+      ],
+      "notes": "Дом ЕИСЖС 45959: разрешение на ввод № RU50-14-24478-2023."
+    },
+    {
+      "key": "ru:complex:mo:polet-kupavna",
+      "name": "Полёт-Купавна",
+      "location": {
+        "fias_id": "d49d936b-188f-4186-b2db-47e4b36682d6"
+      },
+      "developer": "ООО СЗ Авангард Купавна",
+      "real_estate_class": "Комфорт",
+      "real_estate_type": "Новостройка",
+      "description": "Жилой комплекс «Полёт-Купавна». Московская область, Старая Купавна.",
+      "buildings": [
+        {
+          "number": "ЕИСЖС 33592",
+          "address": "Московская область, Старая Купавна, ЖК «Полёт-Купавна», дом ЕИСЖС 33592",
+          "commissioningDate": "2022-10-26"
+        }
+      ],
+      "sources": [
+        "https://xn--80az8a.xn--d1aqf.xn--p1ai/сервисы/каталог-новостроек/объект/33592"
+      ],
+      "notes": "Дом ЕИСЖС 33592: разрешение на ввод № RU50-16-22525-2022."
+    }
+  ]
+}

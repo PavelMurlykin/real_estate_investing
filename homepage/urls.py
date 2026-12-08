@@ -1,9 +1,9 @@
 from django.urls import path
 
-from . import views
+from react_frontend.views import react_page
 
 app_name = 'homepage'
 
 urlpatterns = [
-    path('', views.index, name='index'),
+    path('', react_page, name='index'),
 ]

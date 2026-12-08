@@ -4,6 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+GAR_CACHE_DIRECTORY = os.environ.get('GAR_CACHE_DIRECTORY', BASE_DIR / 'outputs' / 'gar-cache')
 load_dotenv(BASE_DIR / '.env')
 
 
@@ -42,7 +43,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django_bootstrap5',
+    'rest_framework',
+    'api_v1.apps.ApiV1Config',
+    'react_frontend.apps.ReactFrontendConfig',
     'users.apps.UsersConfig',
     'homepage.apps.HomepageConfig',
     'location.apps.LocationConfig',
@@ -65,19 +68,16 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'real_estate_investing.urls'
 
-TEMPLATES_DIR = BASE_DIR / 'templates'
-
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [TEMPLATES_DIR],
+        'DIRS': [],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'users.context_processors.application_roles',
             ],
         },
     },
@@ -180,3 +180,15 @@ DEFAULT_FROM_EMAIL = os.getenv(
     'DEFAULT_FROM_EMAIL',
     'webmaster@localhost',
 )
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework.authentication.SessionAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.AllowAny',
+    ),
+    'DEFAULT_RENDERER_CLASSES': (
+        'rest_framework.renderers.JSONRenderer',
+    ),
+}

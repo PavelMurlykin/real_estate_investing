@@ -1,14 +1,14 @@
 from django.conf import settings
+from django.db.models import OuterRef, Subquery
 from django.http import JsonResponse
 from django.urls import path
 from django.views.decorators.http import require_GET
 
-from location.models import City, District
+from location.legacy_catalog import legacy_choices
+from location.models import LegacyLocationMapping
 
 from .models import RealEstateComplex, RealEstateComplexBuilding
 
-CITY_API_FIELDS = ('id', 'name')
-DISTRICT_API_FIELDS = ('id', 'name')
 COMPLEX_API_FIELDS = (
     'id',
     'name',
@@ -56,6 +56,12 @@ def limited_json_response(queryset):
     )
 
 
+def legacy_choice_response(choices):
+    """Keep the flat old selector format and its configured limit."""
+    rows = choices.values_list('legacy_id', 'legacy_name')[:get_public_catalog_api_limit()]
+    return JsonResponse([{'id': identifier, 'name': name} for identifier, name in rows], safe=False)
+
+
 @require_GET
 def cities_api(request):
     """Return cities for a selected region."""
@@ -66,13 +72,8 @@ def cities_api(request):
     if error_response:
         return error_response
 
-    cities = City.objects.none()
-    if region_id is not None:
-        cities = City.objects.filter(region_id=region_id)
-
-    return limited_json_response(
-        cities.order_by('name').values(*CITY_API_FIELDS)
-    )
+    choices = legacy_choices('city', region_id=region_id)
+    return legacy_choice_response(choices if region_id is not None else choices.none())
 
 
 @require_GET
@@ -85,13 +86,8 @@ def districts_api(request):
     if error_response:
         return error_response
 
-    districts = District.objects.none()
-    if city_id is not None:
-        districts = District.objects.filter(city_id=city_id)
-
-    return limited_json_response(
-        districts.order_by('name').values(*DISTRICT_API_FIELDS)
-    )
+    choices = legacy_choices('district', city_id=city_id)
+    return legacy_choice_response(choices if city_id is not None else choices.none())
 
 
 @require_GET
@@ -125,9 +121,12 @@ def complexes_api(request):
     if error_response:
         return error_response
 
-    complexes = RealEstateComplex.objects.select_related(
-        'developer',
-        'district__city__region',
+    legacy_district = LegacyLocationMapping.objects.filter(
+        model_name='district', legacy_id=OuterRef('district_id'),
+    ).order_by()
+    complexes = RealEstateComplex.objects.annotate(
+        district__city_id=Subquery(legacy_district.values('legacy_city_id')[:1]),
+        district__city__region_id=Subquery(legacy_district.values('legacy_region_id')[:1]),
     )
     if not any((region_id, city_id, district_id, developer_id)):
         complexes = complexes.none()

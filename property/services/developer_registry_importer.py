@@ -5,8 +5,9 @@ from dataclasses import dataclass, field
 
 from django.db import transaction
 
-from location.models import Region
-from property.models import CompanyGroup, Developer, DeveloperRegion
+from location.models import LegacyLocationMapping, Location, LocationIdentifier
+from property.developer_locations import set_developer_regions
+from property.models import CompanyGroup, Developer
 
 from .developer_registry_client import (
     DEFAULT_DEVELOPER_REGISTRY_REGIONS,
@@ -217,6 +218,7 @@ class DeveloperRegistryImporter:
     def load_records(self, records, summary, dry_run=False):
         """Load normalized records into CompanyGroup and Developer models."""
         with transaction.atomic():
+            self.region_lookup = DeveloperRegionLookup()
             for record in records:
                 self.load_record(record, summary)
 
@@ -246,7 +248,7 @@ class DeveloperRegistryImporter:
             )
             summary.created_developers += 1
             summary.created_developer_region_links += (
-                sync_developer_regions(developer, record.source_regions)
+                sync_developer_regions(developer, record.source_regions, self.region_lookup, summary.errors)
             )
             return
 
@@ -258,6 +260,7 @@ class DeveloperRegistryImporter:
         created_region_links = sync_developer_regions(
             developer,
             record.source_regions,
+            self.region_lookup, summary.errors,
         )
         summary.created_developer_region_links += created_region_links
         if changed_fields:
@@ -471,57 +474,65 @@ def find_existing_developer(record):
     return None
 
 
-def sync_developer_regions(developer, source_region_codes):
-    """Create missing region links for the developer from source references."""
-    source_region_references = set(
-        normalize_region_references(*source_region_codes)
-    )
-    if not source_region_references:
+class DeveloperRegionLookup:
+    """Preload region identities once per import and reject ambiguous references."""
+
+    def __init__(self):
+        """Keep canonical identities and the legacy compatibility adapter separate."""
+        self.locations = {
+            row.pk: row for row in Location.objects.filter(
+                location_type__category='region',
+            ).prefetch_related('aliases')
+        }
+        self.mappings = {}
+        self.names = {}
+        self.codes = {}
+        for location in self.locations.values():
+            for label in [location.name, *(alias.name for alias in location.aliases.all())]:
+                self.names.setdefault(normalize_region_name(label), set()).add(location.pk)
+        for value, identifier in LocationIdentifier.objects.filter(
+            provider='ru-region-code', location_id__in=self.locations,
+        ).values_list('value', 'location_id'):
+            self.codes.setdefault(value, set()).add(identifier)
+        references = LegacyLocationMapping.objects.filter(
+            model_name='region', location_id__in=self.locations,
+        ).exclude(legacy_name='')
+        for legacy_id, identifier, name, legacy_code in references.values_list(
+            'legacy_id', 'location_id', 'legacy_name', 'legacy_code',
+        ):
+            self.mappings[legacy_id] = identifier
+            self.names.setdefault(normalize_region_name(name), set()).add(identifier)
+            for code in get_region_code_lookup_values(legacy_code):
+                self.codes.setdefault(code, set()).add(identifier)
+
+    def resolve(self, reference):
+        """Return a subject only when the reference identifies one location."""
+        codes = get_region_code_lookup_values(reference)
+        name = normalize_region_name(reference)
+        identifiers = set(self.names.get(name, set()))
+        identifiers.update(set().union(*(self.codes.get(code, set()) for code in codes)))
+        if len(identifiers) == 1:
+            return self.locations[next(iter(identifiers))]
+        return None
+
+
+def sync_developer_regions(developer, source_region_codes, lookup=None, errors=None):
+    """Add canonical working regions without deleting manual or historical links."""
+    lookup = lookup or DeveloperRegionLookup()
+    locations = {}
+    for reference in normalize_region_references(*source_region_codes):
+        location = lookup.resolve(reference)
+        if location:
+            locations[location.pk] = location
+        elif errors is not None:
+            message = f'Регион «{reference}» не сопоставлен однозначно; связь не добавлена.'
+            if message not in errors:
+                errors.append(message)
+    if not locations:
         return 0
-
-    region_codes = set()
-    region_names = set()
-    for region_reference in source_region_references:
-        region_codes.update(get_region_code_lookup_values(region_reference))
-        if not normalize_text(region_reference).isdigit():
-            region_names.add(normalize_region_name(region_reference))
-
-    region_ids = set()
-    if region_codes:
-        region_ids.update(
-            Region.objects.filter(code__in=region_codes).values_list(
-                'pk',
-                flat=True,
-            )
-        )
-    if region_names:
-        region_ids.update(
-            region.pk
-            for region in Region.objects.all()
-            if normalize_region_name(region.name) in region_names
-        )
-
-    if not region_ids:
-        return 0
-
-    existing_region_ids = set(
-        DeveloperRegion.objects.filter(
-            developer=developer,
-            region_id__in=region_ids,
-        ).values_list('region_id', flat=True)
+    return set_developer_regions(
+        developer, locations=locations.values(), additive=True, mappings=lookup.mappings,
     )
-    new_region_ids = region_ids - existing_region_ids
-    if not new_region_ids:
-        return 0
-
-    DeveloperRegion.objects.bulk_create(
-        [
-            DeveloperRegion(developer=developer, region_id=region_id)
-            for region_id in sorted(new_region_ids)
-        ],
-        ignore_conflicts=True,
-    )
-    return len(new_region_ids)
 
 
 def get_region_code_lookup_values(region_reference):

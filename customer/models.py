@@ -7,7 +7,8 @@ from django.utils import timezone
 
 from bank.models import KeyRate, MortgageProgram
 from core.models import BaseModel
-from location.models import City, District
+from location.models import City, District, Location, Region
+from location.presentation import geographic_label
 from property.models import ApartmentLayout
 
 
@@ -93,6 +94,32 @@ class Customer(BaseModel):
         blank=True,
         related_name='residence_customers',
         verbose_name='Город проживания',
+    )
+    residence_locality = models.ForeignKey(
+        Location, on_delete=models.PROTECT, null=True, blank=True,
+        related_name='resident_customers', verbose_name='Населённый пункт проживания',
+    )
+    residence_uses_canonical_location = models.BooleanField(default=False)
+    desired_region_location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, null=True, blank=True,
+        related_name='interested_region_customers', verbose_name='Регион покупки',
+    )
+    desired_district_location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, null=True, blank=True,
+        related_name='interested_district_customers', verbose_name='Административный район покупки',
+    )
+    desired_locality = models.ForeignKey(
+        Location, on_delete=models.PROTECT, null=True, blank=True,
+        related_name='interested_locality_customers', verbose_name='Населённый пункт покупки',
+    )
+    purchase_uses_canonical_locations = models.BooleanField(default=False)
+    desired_financial_region = models.ForeignKey(
+        Region, on_delete=models.PROTECT, null=True, blank=True,
+        related_name='interested_financial_customers', verbose_name='Регион ипотечных лимитов',
+    )
+    desired_financial_region_location = models.ForeignKey(
+        Location, on_delete=models.PROTECT, null=True, blank=True,
+        related_name='financial_region_customers', verbose_name='Регион ипотечных лимитов Location',
     )
 
     # Платежеспособность
@@ -254,6 +281,8 @@ class Customer(BaseModel):
         от контекста.
         """
         super().clean()
+        from .location_service import validate_customer_locations
+        validate_customer_locations(self)
 
         if not self.first_name or not self.first_name.strip():
             raise ValidationError(
@@ -302,7 +331,8 @@ class Customer(BaseModel):
             )
 
         if (
-            self.desired_city
+            not self.purchase_uses_canonical_locations
+            and self.desired_city
             and self.desired_district
             and self.desired_district.city_id != self.desired_city_id
         ):
@@ -429,16 +459,64 @@ class Customer(BaseModel):
         )
 
     def get_desired_region(self):
-        """Возвращает регион желаемого города покупки."""
+        """Resolve the preserved financial region independently of geographic IDs."""
+        if self.purchase_uses_canonical_locations:
+            return self.desired_financial_region
         if not self.desired_city_id:
             return None
         return self.desired_city.region
 
+    def get_legacy_financial_region_id(self):
+        """Return the old API identity and support profiles written before backfill."""
+        if self.purchase_uses_canonical_locations or self.desired_financial_region_id:
+            return self.desired_financial_region_id
+        return self.desired_city.region_id if self.desired_city_id else None
+
+    def get_financial_region(self):
+        """Resolve the financial region independently of the current purchase geography."""
+        if self.desired_financial_region_location_id:
+            return self.desired_financial_region_location_id, self.desired_financial_region_location.name
+        if hasattr(self, 'mapped_financial_region'):
+            mapped = self.mapped_financial_region or {}
+            return mapped.get('id'), mapped.get('name')
+        legacy_id = self.get_legacy_financial_region_id()
+        if legacy_id:
+            return Location.objects.filter(
+                location_type__category='region', legacy_mappings__model_name='region',
+                legacy_mappings__legacy_id=legacy_id,
+            ).values_list('pk', 'name').first() or (None, None)
+        return None, None
+
+    @property
+    def residence_display_name(self):
+        """Display current residence without reviving a cleared legacy city."""
+        locality = self.residence_locality if self.residence_uses_canonical_location else self.residence_city
+        return (geographic_label(locality) if self.residence_uses_canonical_location else locality.name) if locality else None
+
+    @property
+    def purchase_locality_display_name(self):
+        """Use current purchase locality or the unresolved legacy description."""
+        locality = self.desired_locality if self.purchase_uses_canonical_locations else self.desired_city
+        return locality.name if locality else None
+
+    @property
+    def purchase_district_display_name(self):
+        """Keep a cleared current district distinct from a retained snapshot."""
+        district = self.desired_district_location if self.purchase_uses_canonical_locations else self.desired_district
+        return district.name if district else None
+
+    @property
+    def purchase_region_display_name(self):
+        """Describe the chosen geographic region without exposing a financial key."""
+        region = self.desired_region_location if self.purchase_uses_canonical_locations else self.get_desired_region()
+        return region.name if region else None
+
     def get_preferential_credit_limit(self):
         """Возвращает максимальный лимит кредита среди выбранных льготных программ."""
-        region = self.get_desired_region()
+        financial_region_id, _ = self.get_financial_region()
+        legacy_region_id = self.get_legacy_financial_region_id()
         credit_limits = [
-            program.get_credit_limit(region)
+            program.get_credit_limit(region_location_id=financial_region_id, legacy_region_id=legacy_region_id)
             for program in self.preferential_programs.all()
             if program.is_preferential
         ]

@@ -21,6 +21,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+!frontend/src/shared/lib/
+!frontend/src/shared/lib/*.ts
 lib64/
 parts/
 sdist/
@@ -206,6 +208,7 @@ python_base_prompt.md
 !**/fixtures/.gitkeep
 !location/fixtures/init_metro_line.json
 !location/fixtures/init_metro.json
+!browser_acceptance/fixtures/developer-programs.xlsx
 
 # Local task notes
 ToDo.txt
@@ -213,3 +216,8 @@ todo.txt
 AGENTS.md
 media/
 outputs/
+
+# React build and local dependencies
+frontend/node_modules/
+frontend/coverage/
+static/react/

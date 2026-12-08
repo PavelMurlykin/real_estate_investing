@@ -1,32 +1,20 @@
 from django.urls import path
 
-from . import views
+from react_frontend.views import react_page
+
+from .views import CustomerCalculationsWordExportView
 
 app_name = 'customer'
 
 urlpatterns = [
-    path('', views.CustomerListView.as_view(), name='list'),
-    path('create/', views.CustomerCreateView.as_view(), name='create'),
-    path('<int:pk>/', views.CustomerDetailView.as_view(), name='detail'),
+    path('', react_page, name='list'),
+    path('create/', react_page, name='create'),
+    path('<int:pk>/', react_page, name='detail'),
     path(
         '<int:pk>/calculations/export-word/',
-        views.CustomerCalculationsWordExportView.as_view(),
+        CustomerCalculationsWordExportView.as_view(),
         name='calculations_export_word',
     ),
-    path(
-        '<int:pk>/update/', views.CustomerUpdateView.as_view(), name='update'
-    ),
-    path(
-        '<int:pk>/delete/', views.CustomerDeleteView.as_view(), name='delete'
-    ),
-    path(
-        'calculations/<int:pk>/delete/',
-        views.CustomerCalculationDeleteView.as_view(),
-        name='calculation_delete',
-    ),
-    path(
-        'trench-calculations/<int:pk>/delete/',
-        views.CustomerTrenchCalculationDeleteView.as_view(),
-        name='trench_calculation_delete',
-    ),
+    path('<int:pk>/update/', react_page, name='update'),
+    path('<int:pk>/delete/', react_page, name='delete'),
 ]
